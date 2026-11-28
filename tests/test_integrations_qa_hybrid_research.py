@@ -90,8 +90,17 @@ def test_hybrid_experiment_runner_and_research_engine(tmp_path: Path) -> None:
 def test_dashboard_api_endpoints() -> None:
     app = create_app(Path("."))
     client = TestClient(app)
+    html_res = client.get("/")
+    assert html_res.status_code == 200
+    assert "DOS AI STORYCRAFT" in html_res.text
     assert client.get("/api/health").status_code == 200
     assert client.get("/api/agents").json()["count"] >= 30
     assert client.get("/api/skills").json()["count"] >= 28
     assert client.get("/api/workflows").json()["count"] == 20
     assert "ffmpeg" in client.get("/api/integrations").json()["integrations"]
+    demos_res = client.get("/api/demos")
+    assert demos_res.status_code == 200
+    assert "demos" in demos_res.json()
+    proj_res = client.get("/api/projects")
+    assert proj_res.status_code == 200
+    assert "projects" in proj_res.json()

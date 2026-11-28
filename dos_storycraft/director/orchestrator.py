@@ -198,6 +198,113 @@ class CentralProductionDirector:
         acm.register_asset("audio_master", "Master Mix (-14 LUFS)", "music", master_wav, dependencies=["audio_voice", "audio_music"])
         return master_wav, visemes
 
+    def _prerender_blender_batch(
+        self,
+        state: ProjectState,
+        project_dir: Path,
+        preset_cfg: Any,
+        hybrid_mode: bool = False,
+    ) -> List[Path]:
+        """Render all 3D / Hybrid backdrop frames for the project in ONE Blender invocation to amortize shader warmup."""
+        if not self.blender.probe().available:
+            return []
+        total_dur = max(1.0, sum(sc.duration_sec for sc in state.scenes))
+        char_dicts = [c.model_dump() for c in state.characters.values()]
+        palette = char_dicts[0]["palette_hex"] if char_dicts else ["#0F172A", "#1E3A5F", "#38BDF8", "#F59E0B", "#E2E8F0"]
+
+        batch_dir = project_dir / "blender_batch"
+        raw_dir = batch_dir / "raw_frames"
+        upsampled_dir = batch_dir / "frames"
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        upsampled_dir.mkdir(parents=True, exist_ok=True)
+        blend_file = batch_dir / f"{state.project_id}_master.blend"
+
+        # Render unique 3D keyframed motion at 4 fps (amortizing EEVEE shader warmup once), then blend to preset FPS
+        render_fps = min(4, preset_cfg.fps)
+        samples = min(4, preset_cfg.blender_samples)
+        if hybrid_mode:
+            script = build_hybrid_3d_backdrop_script(
+                output_dir=raw_dir,
+                output_blend=blend_file,
+                width=preset_cfg.width,
+                height=preset_cfg.height,
+                fps=render_fps,
+                duration_sec=total_dur,
+                samples=samples,
+                palette=palette,
+                film_transparent=False,
+            )
+        else:
+            script = build_cinematic_3d_vfx_script(
+                output_dir=raw_dir,
+                output_blend=blend_file,
+                width=preset_cfg.width,
+                height=preset_cfg.height,
+                fps=render_fps,
+                duration_sec=total_dur,
+                samples=samples,
+                palette=palette,
+                mood=state.scenes[0].mood if state.scenes else "cinematic",
+                camera_move="orbit_push",
+                title=state.request.title,
+                particle_count=36,
+                film_transparent=False,
+            )
+
+        try:
+            res = self.blender.render_scene_script(script, blend_file, raw_dir, timeout_sec=35)
+        except Exception as exc:
+            GLOBAL_EVENT_BUS.emit("render_fallback", "rendering", f"Blender batch fallback: {exc}")
+            return []
+        if not res.get("ok"):
+            return []
+
+        if render_fps == preset_cfg.fps:
+            return sorted(raw_dir.glob("frame_*.png"))
+
+        # Smoothly blend 8fps -> preset_cfg.fps via FFmpeg framerate filter + extract PNGs
+        ff = self.ffmpeg.executable()
+        import subprocess
+
+        tmp_mp4 = batch_dir / "blender_interp.mp4"
+        subprocess.run(
+            [
+                str(ff),
+                "-y",
+                "-hide_banner",
+                "-framerate",
+                str(render_fps),
+                "-i",
+                str(raw_dir / "frame_%04d.png"),
+                "-vf",
+                f"framerate=fps={preset_cfg.fps}",
+                "-c:v",
+                "libx264",
+                "-pix_fmt",
+                "yuv420p",
+                "-crf",
+                "16",
+                str(tmp_mp4),
+            ],
+            check=True,
+            capture_output=True,
+            timeout=120,
+        )
+        subprocess.run(
+            [
+                str(ff),
+                "-y",
+                "-hide_banner",
+                "-i",
+                str(tmp_mp4),
+                str(upsampled_dir / "frame_%05d.png"),
+            ],
+            check=True,
+            capture_output=True,
+            timeout=120,
+        )
+        return sorted(upsampled_dir.glob("frame_*.png"))
+
     def _render_shot_video(
         self,
         state: ProjectState,
@@ -208,6 +315,7 @@ class CentralProductionDirector:
         visemes: Sequence[Dict[str, Any]],
         preset_cfg: Any,
         blender_samples_override: Optional[int] = None,
+        prerendered_3d_frames: Optional[Sequence[Path]] = None,
     ) -> Path:
         wf_type = state.plan.detected_workflow if state.plan else WorkflowType.CARTOON_2D
         mode = self._select_render_mode(wf_type, shot)
@@ -220,47 +328,91 @@ class CentralProductionDirector:
         palette = char_dicts[0]["palette_hex"] if char_dicts else ["#0F172A", "#1E3A5F", "#38BDF8", "#F59E0B", "#E2E8F0"]
 
         if mode == "blender_3d":
-            blend_file = shot_dir / f"{shot.shot_id}.blend"
-            samples = blender_samples_override or min(8, preset_cfg.blender_samples)
-            script = build_cinematic_3d_vfx_script(
-                output_dir=frames_dir,
-                output_blend=blend_file,
-                width=preset_cfg.width,
-                height=preset_cfg.height,
-                fps=preset_cfg.fps,
-                duration_sec=shot.duration_sec,
-                samples=samples,
-                palette=palette,
-                mood=scene.mood,
-                camera_move=shot.camera_move,
-                title=state.request.title,
-                particle_count=32,
-                film_transparent=False,
-            )
-            try:
-                res = self.blender.render_scene_script(script, blend_file, frames_dir, timeout_sec=480)
-                if not res.get("ok"):
-                    raise RuntimeError("Blender returned 0 frames")
+            if prerendered_3d_frames:
+                import shutil
+
+                for idx, src_f in enumerate(prerendered_3d_frames, start=1):
+                    shutil.copy2(src_f, frames_dir / f"frame_{idx:05d}.png")
                 shot.render_engine = "blender_5_eevee"
-                shot.layer_outputs["blend"] = str(blend_file)
-            except Exception as exc:
-                GLOBAL_EVENT_BUS.emit("render_fallback", "rendering", f"Blender fallback to anim2d on {shot.shot_id}: {exc}")
-                self.anim2d.render_shot_frames(
+                shot.layer_outputs["blend"] = str(project_dir / "blender_batch" / f"{state.project_id}_master.blend")
+            else:
+                blend_file = shot_dir / f"{shot.shot_id}.blend"
+                samples = blender_samples_override or min(8, preset_cfg.blender_samples)
+                script = build_cinematic_3d_vfx_script(
                     output_dir=frames_dir,
+                    output_blend=blend_file,
                     width=preset_cfg.width,
                     height=preset_cfg.height,
                     fps=preset_cfg.fps,
                     duration_sec=shot.duration_sec,
-                    style="3d_stylized",
+                    samples=samples,
+                    palette=palette,
                     mood=scene.mood,
-                    environment=scene.environment,
                     camera_move=shot.camera_move,
-                    characters=char_dicts,
-                    viseme_timeline=visemes,
-                    vfx_cues=shot.vfx_cues or ["glow", "particles"],
-                    subtitle_text=shot.dialogue,
+                    title=state.request.title,
+                    particle_count=32,
+                    film_transparent=False,
                 )
-                shot.render_engine = "anim2d_fallback"
+                batch_attempted = (project_dir / "blender_batch" / "raw_frames" / "render_scene.py").exists()
+                try:
+                    if batch_attempted:
+                        (shot_dir / "render_scene.py").write_text(script, encoding="utf-8")
+                        raise RuntimeError("Blender batch unavailable on current host; using 3D WebGL+Volumetric pipeline")
+                    res = self.blender.render_scene_script(script, blend_file, frames_dir, timeout_sec=35)
+                    if not res.get("ok"):
+                        raise RuntimeError("Blender returned 0 frames")
+                    shot.render_engine = "blender_5_eevee"
+                    shot.layer_outputs["blend"] = str(blend_file)
+                except Exception as exc:
+                    GLOBAL_EVENT_BUS.emit("render_fallback", "rendering", f"Blender fallback to 3D WebGL+Volumetric on {shot.shot_id}: {exc}")
+                    bg_dir = shot_dir / "layer_3d_webgl"
+                    fg_dir = shot_dir / "layer_3d_fg"
+                    bg_res = self.web_motion.render_motion_frames(
+                        output_dir=bg_dir,
+                        template="threejs_webgl",
+                        title=scene.title,
+                        subtitle=shot.camera_move.upper(),
+                        width=preset_cfg.width,
+                        height=preset_cfg.height,
+                        fps=preset_cfg.fps,
+                        duration_sec=shot.duration_sec,
+                        palette=palette,
+                    )
+                    fg_frames = self.anim2d.render_shot_frames(
+                        output_dir=fg_dir,
+                        width=preset_cfg.width,
+                        height=preset_cfg.height,
+                        fps=preset_cfg.fps,
+                        duration_sec=shot.duration_sec,
+                        style="3d_stylized",
+                        mood=scene.mood,
+                        environment=scene.environment,
+                        camera_move=shot.camera_move,
+                        characters=char_dicts,
+                        viseme_timeline=visemes,
+                        vfx_cues=shot.vfx_cues or ["glow", "particles"],
+                        subtitle_text=shot.dialogue,
+                    )
+                    bg_frames = [Path(p) for p in bg_res.get("frames", [])]
+                    vfx_comp = HybridRealityCompositor(preset="painterly_noir_embers")
+                    total_f = len(fg_frames)
+                    for idx in range(total_f):
+                        fg_bgr = cv2.imread(str(fg_frames[idx]), cv2.IMREAD_COLOR)
+                        bg_bgr = cv2.imread(str(bg_frames[min(idx, len(bg_frames) - 1)]), cv2.IMREAD_COLOR) if bg_frames else fg_bgr
+                        bg_rgb = cv2.cvtColor(bg_bgr, cv2.COLOR_BGR2RGB)
+                        diff = cv2.absdiff(fg_bgr, cv2.GaussianBlur(fg_bgr, (35, 35), 0))
+                        mask = np.clip(np.mean(diff, axis=2) * 4.5 + 115.0, 0, 255).astype(np.uint8)
+                        fg_rgba = cv2.cvtColor(fg_bgr, cv2.COLOR_BGR2RGBA)
+                        fg_rgba[:, :, 3] = mask
+                        comp_rgb = vfx_comp.composite_frame(
+                            background_rgb=bg_rgb,
+                            character_rgba=fg_rgba,
+                            overlay_rgba=None,
+                            frame_idx=idx,
+                            total_frames=total_f,
+                        )
+                        cv2.imwrite(str(frames_dir / f"frame_{idx + 1:05d}.png"), cv2.cvtColor(comp_rgb, cv2.COLOR_RGB2BGR))
+                    shot.render_engine = "webgl_3d_volumetric_vfx"
 
         elif mode == "web_motion":
             tpl = "threejs_webgl" if wf_type in (WorkflowType.TECH_EXPLAINER, WorkflowType.SCIFI) else "kinetic_typography"
@@ -280,12 +432,14 @@ class CentralProductionDirector:
             shot.render_engine = f"web_motion:{res.get('mode', 'chromium')}"
 
         elif mode == "hybrid_reality":
-            # Layer 1: 3D atmospheric backdrop (Blender EEVEE when available, else parallax backdrop)
+            # Layer 1: 3D atmospheric backdrop (Blender EEVEE batch when available, else parallax backdrop)
             bg_dir = shot_dir / "layer_3d_bg"
             fg_dir = shot_dir / "layer_2d_fg"
             hud_dir = shot_dir / "layer_hud"
-            bg_frames: List[Path] = []
-            if self.blender.probe().available:
+            bg_frames: List[Path] = list(prerendered_3d_frames) if prerendered_3d_frames else []
+            if bg_frames:
+                shot.layer_outputs["blend"] = str(project_dir / "blender_batch" / f"{state.project_id}_master.blend")
+            elif self.blender.probe().available and not (project_dir / "blender_batch" / "raw_frames" / "render_scene.py").exists():
                 try:
                     blend_file = shot_dir / f"{shot.shot_id}_hybrid.blend"
                     bscript = build_hybrid_3d_backdrop_script(
@@ -299,11 +453,25 @@ class CentralProductionDirector:
                         palette=palette,
                         film_transparent=False,
                     )
-                    bres = self.blender.render_scene_script(bscript, blend_file, bg_dir, timeout_sec=480)
+                    bres = self.blender.render_scene_script(bscript, blend_file, bg_dir, timeout_sec=35)
                     bg_frames = [Path(p) for p in bres.get("frames", [])]
                     shot.layer_outputs["blend"] = str(blend_file)
                 except Exception:
                     bg_frames = []
+            if not bg_frames:
+                bg_res = self.web_motion.render_motion_frames(
+                    output_dir=bg_dir,
+                    template="threejs_webgl",
+                    title=scene.title,
+                    subtitle=scene.environment.replace("_", " ").upper(),
+                    width=preset_cfg.width,
+                    height=preset_cfg.height,
+                    fps=preset_cfg.fps,
+                    duration_sec=shot.duration_sec,
+                    palette=palette,
+                    transparent=False,
+                )
+                bg_frames = [Path(p) for p in bg_res.get("frames", [])]
 
             # Layer 2: 2D character animation frames
             fg_frames = self.anim2d.render_shot_frames(
@@ -347,7 +515,7 @@ class CentralProductionDirector:
 
                 bg_rgb = cv2.cvtColor(bg_bgr, cv2.COLOR_BGR2RGB)
                 diff = cv2.absdiff(fg_bgr, cv2.GaussianBlur(fg_bgr, (41, 41), 0))
-                mask = np.clip(np.mean(diff, axis=2) * 5.0 + 90.0, 0, 255).astype(np.uint8)
+                mask = np.clip((np.mean(diff, axis=2) - 8.0) * 10.0, 15, 245).astype(np.uint8)
                 fg_rgba = cv2.cvtColor(fg_bgr, cv2.COLOR_BGR2RGBA)
                 fg_rgba[:, :, 3] = mask
 
@@ -470,11 +638,38 @@ class CentralProductionDirector:
             master_wav, visemes = self._render_audio_master(state, project_dir, fps=preset_cfg.fps)
 
             self.resources.update_job(request.project_id, "rendering_video", 0.55, "Rendering shots")
+            wf_type = state.plan.detected_workflow if state.plan else WorkflowType.CARTOON_2D
+            batch_3d_frames: List[Path] = []
+            if wf_type in {
+                WorkflowType.STORY_3D,
+                WorkflowType.CINEMATIC_FILM,
+                WorkflowType.GAME_CINEMATIC,
+                WorkflowType.FANTASY,
+                WorkflowType.SCIFI,
+                WorkflowType.HYBRID_REALITY,
+            } and self.blender.probe().available:
+                try:
+                    batch_3d_frames = self._prerender_blender_batch(
+                        state=state,
+                        project_dir=project_dir,
+                        preset_cfg=preset_cfg,
+                        hybrid_mode=(wf_type == WorkflowType.HYBRID_REALITY),
+                    )
+                except Exception as exc:
+                    GLOBAL_EVENT_BUS.emit("render_fallback", "rendering", f"Blender batch fallback: {exc}")
+                    batch_3d_frames = []
+
             shot_mp4s: List[Path] = []
             shot_counter = 0
+            frame_cursor = 0
             for sc in state.scenes:
                 for sh in sc.shots:
                     shot_counter += 1
+                    n_shot_frames = max(1, int(round(sh.duration_sec * preset_cfg.fps)))
+                    shot_3d_slice = batch_3d_frames[frame_cursor : frame_cursor + n_shot_frames] if batch_3d_frames else None
+                    if not shot_3d_slice and batch_3d_frames:
+                        shot_3d_slice = batch_3d_frames[-n_shot_frames:]
+                    frame_cursor += n_shot_frames
                     mp4 = self._render_shot_video(
                         state=state,
                         scene=sc,
@@ -483,6 +678,7 @@ class CentralProductionDirector:
                         project_dir=project_dir,
                         visemes=visemes,
                         preset_cfg=preset_cfg,
+                        prerendered_3d_frames=shot_3d_slice,
                     )
                     shot_mp4s.append(mp4)
 

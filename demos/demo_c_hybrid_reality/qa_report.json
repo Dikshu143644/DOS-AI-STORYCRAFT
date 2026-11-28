@@ -1,0 +1,122 @@
+{
+  "project_id": "demo_c_hybrid_reality",
+  "passed": true,
+  "overall_score": 99.56,
+  "checks": [
+    {
+      "check_name": "container_and_stream_integrity",
+      "passed": true,
+      "score": 100.0,
+      "details": "MP4 valid (640x360, codec=h264, size=6417834B)",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "duration_and_fps_accuracy",
+      "passed": true,
+      "score": 100.0,
+      "details": "duration=30.00s (target=30.0), fps=12.00",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "brightness_and_exposure",
+      "passed": true,
+      "score": 100.0,
+      "details": "Mean luma=53.18 (allowed [18.0, 238.0])",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "contrast_dynamic_range",
+      "passed": true,
+      "score": 95.57,
+      "details": "Luma std-dev=33.64 (min=16.0)",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "frame_sharpness",
+      "passed": true,
+      "score": 100.0,
+      "details": "Laplacian variance=500.36 (min=28.0)",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "motion_continuity",
+      "passed": true,
+      "score": 100.0,
+      "details": "Mean frame-to-frame delta=9.128 (min=0.25)",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "transition_detection",
+      "passed": true,
+      "score": 100.0,
+      "details": "Sampled 10 frame anchors; detected 0 shot transitions.",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "character_palette_consistency",
+      "passed": true,
+      "score": 100.0,
+      "details": "CharacterBible palette presence=0.931 (min=0.5)",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "audio_presence_and_levels",
+      "passed": true,
+      "score": 100.0,
+      "details": "RMS=-13.72 dBFS, non_silent_ratio=1.000",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "audio_clipping_and_av_sync",
+      "passed": true,
+      "score": 100.0,
+      "details": "clipped_ratio=0.00000, audio_dur=29.98s, video_dur=30.00s, drift=0.023s",
+      "remediation_agent": null,
+      "remediation_action": null
+    }
+  ],
+  "media_probe": {
+    "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\demo_c_hybrid_reality_final.mp4",
+    "exists": true,
+    "file_size": 6417834,
+    "duration": 30.0,
+    "width": 640,
+    "height": 360,
+    "fps": 12.0,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "has_video": true,
+    "has_audio": true,
+    "probe_tool": "ffmpeg",
+    "total_frames": 360,
+    "fps_cap": 12.0,
+    "sampled_frames": 10,
+    "mean_brightness": 53.18,
+    "mean_contrast": 33.64,
+    "mean_sharpness": 500.36,
+    "mean_motion_delta": 9.128,
+    "max_motion_delta": 10.452,
+    "transitions_detected": 0,
+    "palette_match_ratio": 0.931,
+    "audio_metrics": {
+      "valid": true,
+      "duration_sec": 29.977,
+      "sample_rate": 22050,
+      "rms_db": -13.72,
+      "peak_amplitude": 0.8964,
+      "clipped_ratio": 0.0,
+      "non_silent_ratio": 1.0
+    }
+  },
+  "revision_count": 0,
+  "created_at": "2026-11-28T12:45:51.328498+00:00"
+}

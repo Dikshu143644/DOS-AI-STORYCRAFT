@@ -53,6 +53,7 @@
             <div id="eventsList" class="log-box">Waiting for telemetry...</div>
           </div>
         </div>
+        <div id="projectInspector" class="card" style="display:none;"></div>
       </section>
 
       <section id="tab-create" class="tab-panel">
@@ -86,7 +87,15 @@
         </div>
       </section>
 
-      <section id="tab-agents" class="tab-panel"><div id="agentsGrid" class="cards-grid"></div></section>
+      <section id="tab-agents" class="tab-panel">
+        <div class="filter-bar">
+          <input type="search" id="agentSearch" placeholder="Filter agents by name, skill, or ID..." />
+          <select id="agentDeptFilter">
+            <option value="">All Departments</option>
+          </select>
+        </div>
+        <div id="agentsGrid" class="cards-grid"></div>
+      </section>
       <section id="tab-skills" class="tab-panel"><div id="skillsGrid" class="cards-grid"></div></section>
       <section id="tab-workflows" class="tab-panel"><div id="workflowsGrid" class="cards-grid"></div></section>
       <section id="tab-integrations" class="tab-panel"><div id="integrationsGrid" class="cards-grid"></div></section>

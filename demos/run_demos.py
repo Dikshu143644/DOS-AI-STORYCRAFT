@@ -46,15 +46,16 @@ def _export_demo_deliverables(project_dir: Path, demo_dir: Path, final_name: str
             if item.is_file():
                 _copy_if_exists(item, assets_dst / item.name)
 
-    # Copy .blend project files if produced
-    shots_src = project_dir / "shots"
-    if shots_src.exists():
-        pf_dst = demo_dir / "project_files"
-        pf_dst.mkdir(parents=True, exist_ok=True)
-        for blend in shots_src.rglob("*.blend"):
-            _copy_if_exists(blend, pf_dst / blend.name)
-        for pyf in shots_src.rglob("render_scene.py"):
-            _copy_if_exists(pyf, pf_dst / f"{pyf.parent.parent.name}_render_scene.py")
+    # Copy .blend project files if produced (in shots/ or blender_batch/)
+    pf_dst = demo_dir / "project_files"
+    pf_dst.mkdir(parents=True, exist_ok=True)
+    for sub_name in ("shots", "blender_batch"):
+        sub_dir = project_dir / sub_name
+        if sub_dir.exists():
+            for blend in sub_dir.rglob("*.blend"):
+                _copy_if_exists(blend, pf_dst / blend.name)
+            for pyf in sub_dir.rglob("render_scene.py"):
+                _copy_if_exists(pyf, pf_dst / f"{pyf.parent.parent.name}_render_scene.py")
 
     # Copy audio stems & final video
     _copy_if_exists(project_dir / "audio" / "master_audio.wav", demo_dir / "master_audio.wav")
@@ -62,7 +63,11 @@ def _export_demo_deliverables(project_dir: Path, demo_dir: Path, final_name: str
     _copy_if_exists(final_src, demo_dir / final_name)
 
 
-def run_all_demos(workspace_dir: Path | str = ".", include_3d: bool = True) -> List[dict]:
+def run_all_demos(
+    workspace_dir: Path | str = ".",
+    include_3d: bool = True,
+    only_demos: list[str] | None = None,
+) -> List[dict]:
     ws = Path(workspace_dir).resolve()
     director = CentralProductionDirector(ws)
     director.store = ProjectStateStore(ws / "projects")
@@ -127,6 +132,8 @@ def run_all_demos(workspace_dir: Path | str = ".", include_3d: bool = True) -> L
         )
 
     for item in specs:
+        if only_demos and item["demo_folder"] not in only_demos:
+            continue
         req: ProductionRequest = item["request"]
         print(f"=== Running {item['demo_folder']}: {req.title} ===")
         state = director.produce(req, render_media=True)
@@ -140,7 +147,7 @@ def run_all_demos(workspace_dir: Path | str = ".", include_3d: bool = True) -> L
             "title": req.title,
             "workflow": state.plan.detected_workflow.value if state.plan else None,
             "video": str(demo_dir / item["final_name"]),
-            "duration_sec": qa.media_probe.get("duration_sec") if qa else None,
+            "duration_sec": qa.media_probe.get("duration") if qa else None,
             "qa_passed": qa.passed if qa else None,
             "qa_score": qa.overall_score if qa else None,
             "agents_used": sorted({r.agent_id for r in state.agent_results}),

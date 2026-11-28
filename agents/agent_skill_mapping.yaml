@@ -1,0 +1,639 @@
+schema_version: "1.0"
+total_agents: 32
+domain_skill_root: "skills"
+tool_skill_root: "skills/tools"
+integration_root: "integrations"
+
+agents:
+  # ---------------------------------------------------------------------------
+  # Department: preproduction (6 agents)
+  # ---------------------------------------------------------------------------
+  creative_director:
+    agent_id: creative_director
+    name: "DOS Creative Director"
+    department: preproduction
+    domain_skills:
+      - skills/storyboarding
+      - skills/camera-direction
+      - skills/hybrid-animation
+      - skills/rendering
+    tool_skills:
+      - skills/tools/blender
+      - skills/tools/ffmpeg
+      - skills/tools/theatrejs
+      - skills/tools/threejs
+    integrations:
+      - integrations/blender
+      - integrations/ffmpeg
+      - integrations/theatrejs
+      - integrations/threejs
+    runtime_adapters:
+      - dos_storycraft/director/orchestrator.py
+    role_notes: "Orchestrates workflow classification, DAG stage ordering, and tool selection across all 16 upstream integrations."
+
+  storytelling:
+    agent_id: storytelling
+    name: "DOS Storytelling Agent"
+    department: preproduction
+    domain_skills:
+      - skills/storyboarding
+      - skills/dialogue-generation
+      - skills/video-editing
+    tool_skills:
+      - skills/tools/manim
+      - skills/tools/opentoonz
+      - skills/tools/ffmpeg
+    integrations:
+      - integrations/manim
+      - integrations/opentoonz
+      - integrations/ffmpeg
+    role_notes: "Authors multi-act scripts, SceneSpec/ShotSpec beats, and dialogue cues that drive downstream animation and audio tools."
+
+  character_design:
+    agent_id: character_design
+    name: "DOS Character Design Agent"
+    department: preproduction
+    domain_skills:
+      - skills/character-consistency
+      - skills/2d-character-animation
+      - skills/3d-character-animation
+      - skills/svg-animation
+    tool_skills:
+      - skills/tools/krita
+      - skills/tools/svgjs
+      - skills/tools/pencil2d
+      - skills/tools/blender
+    integrations:
+      - integrations/krita
+      - integrations/svgjs
+      - integrations/pencil2d
+      - integrations/blender
+    role_notes: "Builds CharacterBible profiles, locked hex palettes, and SVG/Krita turnaround sheets."
+
+  character_consistency:
+    agent_id: character_consistency
+    name: "DOS Character Consistency Agent"
+    department: preproduction
+    domain_skills:
+      - skills/character-consistency
+      - skills/color-grading
+    tool_skills:
+      - skills/tools/krita
+      - skills/tools/opentoonz
+      - skills/tools/svgjs
+    integrations:
+      - integrations/krita
+      - integrations/opentoonz
+      - integrations/svgjs
+    role_notes: "Enforces SHA-256 identity hashes, palette normalization, and proportion tolerances across 2D/3D tool exports."
+
+  environment_design:
+    agent_id: environment_design
+    name: "DOS Environment Design Agent"
+    department: preproduction
+    domain_skills:
+      - skills/procedural-environment-generation
+      - skills/cinematic-lighting
+      - skills/svg-animation
+    tool_skills:
+      - skills/tools/blender
+      - skills/tools/godot
+      - skills/tools/krita
+      - skills/tools/svgjs
+    integrations:
+      - integrations/blender
+      - integrations/godot
+      - integrations/krita
+      - integrations/svgjs
+    role_notes: "Designs scene worlds, atmospheric fog keys, parallax layers, and 3D/SVG environment layouts."
+
+  storyboard:
+    agent_id: storyboard
+    name: "DOS Storyboard Agent"
+    department: preproduction
+    domain_skills:
+      - skills/storyboarding
+      - skills/camera-direction
+      - skills/2d-character-animation
+    tool_skills:
+      - skills/tools/krita
+      - skills/tools/pencil2d
+      - skills/tools/opentoonz
+    integrations:
+      - integrations/krita
+      - integrations/pencil2d
+      - integrations/opentoonz
+    role_notes: "Renders multi-panel visual storyboards and camera blocking notes exportable to Krita, Pencil2D, or OpenToonz."
+
+  # ---------------------------------------------------------------------------
+  # Department: animation (7 agents)
+  # ---------------------------------------------------------------------------
+  cartoon:
+    agent_id: cartoon
+    name: "DOS Cartoon Agent"
+    department: animation
+    domain_skills:
+      - skills/cartoon-production
+      - skills/2d-character-animation
+      - skills/opentoonz-workflows
+      - skills/svg-animation
+    tool_skills:
+      - skills/tools/opentoonz
+      - skills/tools/synfig
+      - skills/tools/pencil2d
+      - skills/tools/svgjs
+    integrations:
+      - integrations/opentoonz
+      - integrations/synfig
+      - integrations/pencil2d
+      - integrations/svgjs
+    role_notes: "Configures squash-and-stretch, anticipation, smear frames, and bold ink weights for 2D cartoon pipelines."
+
+  anime:
+    agent_id: anime
+    name: "DOS Anime Agent"
+    department: animation
+    domain_skills:
+      - skills/anime-production
+      - skills/2d-character-animation
+      - skills/opentoonz-workflows
+      - skills/cinematic-lighting
+    tool_skills:
+      - skills/tools/opentoonz
+      - skills/tools/krita
+      - skills/tools/pencil2d
+      - skills/tools/ffmpeg
+    integrations:
+      - integrations/opentoonz
+      - integrations/krita
+      - integrations/pencil2d
+      - integrations/ffmpeg
+    role_notes: "Authors anime X-sheets (on-twos/on-ones sakuga), cel layers, speed lines, and rim-lit composite passes."
+
+  animation_2d:
+    agent_id: animation_2d
+    name: "DOS 2D Animation Agent"
+    department: animation
+    domain_skills:
+      - skills/2d-character-animation
+      - skills/svg-animation
+      - skills/opentoonz-workflows
+    tool_skills:
+      - skills/tools/synfig
+      - skills/tools/svgjs
+      - skills/tools/friction
+      - skills/tools/pencil2d
+    integrations:
+      - integrations/synfig
+      - integrations/svgjs
+      - integrations/friction
+      - integrations/pencil2d
+    role_notes: "Computes 2D skeletal/vector bezier curves, tweened rigs, and SVG motion-arc previews."
+
+  animation_3d:
+    agent_id: animation_3d
+    name: "DOS 3D Animation Agent"
+    department: animation
+    domain_skills:
+      - skills/3d-character-animation
+      - skills/blender-automation
+      - skills/motion-retargeting
+    tool_skills:
+      - skills/tools/blender
+      - skills/tools/godot
+      - skills/tools/threejs
+    integrations:
+      - integrations/blender
+      - integrations/godot
+      - integrations/threejs
+    role_notes: "Drives headless Blender 5.1.2 EEVEE/Workbench rigging and exports OpenUSD (.usda), glTF 2.0, and Godot .tscn scenes."
+
+  motion_capture:
+    agent_id: motion_capture
+    name: "DOS Motion Capture Agent"
+    department: animation
+    domain_skills:
+      - skills/motion-capture
+      - skills/motion-retargeting
+      - skills/3d-character-animation
+    tool_skills:
+      - skills/tools/freemocap
+      - skills/tools/blender
+      - skills/tools/godot
+    integrations:
+      - integrations/freemocap
+      - integrations/blender
+      - integrations/godot
+    role_notes: "Extracts 33-landmark pose tracks via MediaPipe 0.10.35 (FreeMoCap-compatible schema) and exports smoothed BVH retargeting clips."
+
+  explainer_video:
+    agent_id: explainer_video
+    name: "DOS Explainer Video Agent"
+    department: animation
+    domain_skills:
+      - skills/motion-graphics
+      - skills/svg-animation
+      - skills/camera-direction
+    tool_skills:
+      - skills/tools/manim
+      - skills/tools/svgjs
+      - skills/tools/friction
+      - skills/tools/theatrejs
+    integrations:
+      - integrations/manim
+      - integrations/svgjs
+      - integrations/friction
+      - integrations/theatrejs
+    role_notes: "Produces didactic beat decks, Manim Community .py explainer scripts, and clean SVG/Canvas diagram animations."
+
+  hybrid_reality:
+    agent_id: hybrid_reality
+    name: "DOS Hybrid Reality Agent"
+    department: animation
+    domain_skills:
+      - skills/hybrid-animation
+      - skills/2d-character-animation
+      - skills/blender-automation
+      - skills/node-compositing
+    tool_skills:
+      - skills/tools/blender
+      - skills/tools/natron
+      - skills/tools/threejs
+      - skills/tools/ffmpeg
+    integrations:
+      - integrations/blender
+      - integrations/natron
+      - integrations/threejs
+      - integrations/ffmpeg
+    role_notes: "Blends 2D inked characters with 3D Blender EEVEE backdrops, camera solves, shadow catchers, and occlusion mattes."
+
+  # ---------------------------------------------------------------------------
+  # Department: visual_fx (6 agents)
+  # ---------------------------------------------------------------------------
+  cinematography:
+    agent_id: cinematography
+    name: "DOS Cinematography Agent"
+    department: visual_fx
+    domain_skills:
+      - skills/camera-direction
+      - skills/cinematic-lighting
+      - skills/blender-automation
+    tool_skills:
+      - skills/tools/blender
+      - skills/tools/theatrejs
+      - skills/tools/threejs
+      - skills/tools/godot
+    integrations:
+      - integrations/blender
+      - integrations/theatrejs
+      - integrations/threejs
+      - integrations/godot
+    role_notes: "Assigns focal lengths, f-stops, camera rig trajectories, and 3-point/rim lighting presets across shots."
+
+  motion_graphics:
+    agent_id: motion_graphics
+    name: "DOS Motion Graphics Agent"
+    department: visual_fx
+    domain_skills:
+      - skills/motion-graphics
+      - skills/svg-animation
+    tool_skills:
+      - skills/tools/svgjs
+      - skills/tools/theatrejs
+      - skills/tools/friction
+      - skills/tools/threejs
+    integrations:
+      - integrations/svgjs
+      - integrations/theatrejs
+      - integrations/friction
+      - integrations/threejs
+    role_notes: "Generates kinetic typography, lower-thirds, HUDs, and timeline-choreographed SVG/WebGL overlays."
+
+  vfx:
+    agent_id: vfx
+    name: "DOS VFX Agent"
+    department: visual_fx
+    domain_skills:
+      - skills/fire-and-smoke-effects
+      - skills/node-compositing
+      - skills/blender-automation
+    tool_skills:
+      - skills/tools/blender
+      - skills/tools/natron
+      - skills/tools/effekseer
+      - skills/tools/ffmpeg
+    integrations:
+      - integrations/blender
+      - integrations/natron
+      - integrations/effekseer
+      - integrations/ffmpeg
+    role_notes: "Authors bloom, optical aberration, motion blur, and shader/compositor VFX pass definitions."
+
+  particle_effects:
+    agent_id: particle_effects
+    name: "DOS Particle Effects Agent"
+    department: visual_fx
+    domain_skills:
+      - skills/particle-simulations
+      - skills/fire-and-smoke-effects
+      - skills/blender-automation
+    tool_skills:
+      - skills/tools/effekseer
+      - skills/tools/blender
+      - skills/tools/threejs
+    integrations:
+      - integrations/effekseer
+      - integrations/blender
+      - integrations/threejs
+    role_notes: "Configures RAM-capped (<5,000 particles/emitter) embers, dust motes, rain, and magic sparks."
+
+  volumetric_simulation:
+    agent_id: volumetric_simulation
+    name: "DOS Volumetric Simulation Agent"
+    department: visual_fx
+    domain_skills:
+      - skills/volumetric-rendering
+      - skills/fire-and-smoke-effects
+      - skills/blender-automation
+    tool_skills:
+      - skills/tools/openvdb
+      - skills/tools/blender
+    integrations:
+      - integrations/openvdb
+      - integrations/blender
+    role_notes: "Builds sparse OpenVDB density configs and iGPU-safe EEVEE volumetric scatter/god-ray domains."
+
+  procedural_graphics:
+    agent_id: procedural_graphics
+    name: "DOS Procedural Graphics Agent"
+    department: visual_fx
+    domain_skills:
+      - skills/procedural-environment-generation
+      - skills/svg-animation
+      - skills/blender-automation
+    tool_skills:
+      - skills/tools/threejs
+      - skills/tools/blender
+      - skills/tools/svgjs
+      - skills/tools/manim
+    integrations:
+      - integrations/threejs
+      - integrations/blender
+      - integrations/svgjs
+      - integrations/manim
+    role_notes: "Generates deterministic procedural noise seeds, Geometry Nodes/Three.js shader params, and tileable SVG patterns."
+
+  # ---------------------------------------------------------------------------
+  # Department: post_audio (8 agents)
+  # ---------------------------------------------------------------------------
+  sound_design:
+    agent_id: sound_design
+    name: "DOS Sound Design Agent"
+    department: post_audio
+    domain_skills:
+      - skills/sound-effects
+      - skills/video-editing
+    tool_skills:
+      - skills/tools/ffmpeg
+    integrations:
+      - integrations/ffmpeg
+    runtime_adapters:
+      - dos_storycraft/integrations/audio_adapter.py
+      - dos_storycraft/integrations/external_adapters.py#AudacityAdapter
+    role_notes: "Spots foley, ambience, and SFX cues mastered to -14.0 LUFS / -1.0 dBTP via FFmpeg and NumPy/SciPy."
+
+  voice_dialogue:
+    agent_id: voice_dialogue
+    name: "DOS Voice and Dialogue Agent"
+    department: post_audio
+    domain_skills:
+      - skills/dialogue-generation
+      - skills/sound-effects
+    tool_skills:
+      - skills/tools/ffmpeg
+    integrations:
+      - integrations/ffmpeg
+    runtime_adapters:
+      - dos_storycraft/integrations/audio_adapter.py
+    role_notes: "Synthesizes neural speech via Edge-TTS (with offline formant fallback) and exports timed .srt subtitles."
+
+  lip_sync:
+    agent_id: lip_sync
+    name: "DOS Lip Sync Agent"
+    department: post_audio
+    domain_skills:
+      - skills/lip-synchronization
+      - skills/facial-animation
+    tool_skills:
+      - skills/tools/opentoonz
+      - skills/tools/synfig
+      - skills/tools/blender
+      - skills/tools/ffmpeg
+    integrations:
+      - integrations/opentoonz
+      - integrations/synfig
+      - integrations/blender
+      - integrations/ffmpeg
+    role_notes: "Generates Preston Blair viseme cue timelines (A-H, X) aligned to project FPS for 2D/3D mouths."
+
+  music_scoring:
+    agent_id: music_scoring
+    name: "DOS Music Scoring Agent"
+    department: post_audio
+    domain_skills:
+      - skills/music-synchronization
+      - skills/sound-effects
+    tool_skills:
+      - skills/tools/ffmpeg
+      - skills/tools/theatrejs
+    integrations:
+      - integrations/ffmpeg
+      - integrations/theatrejs
+    runtime_adapters:
+      - dos_storycraft/integrations/audio_adapter.py
+    role_notes: "Creates adaptive BPM/key music beds with automatic dialogue ducking windows and beat-sync markers."
+
+  video_editing:
+    agent_id: video_editing
+    name: "DOS Video Editing Agent"
+    department: post_audio
+    domain_skills:
+      - skills/video-editing
+      - skills/rendering
+    tool_skills:
+      - skills/tools/ffmpeg
+      - skills/tools/theatrejs
+    integrations:
+      - integrations/ffmpeg
+      - integrations/theatrejs
+    role_notes: "Assembles frame-accurate JSON and CMX 3600 .edl timelines with cross-dissolves and J/L audio cuts."
+
+  compositing:
+    agent_id: compositing
+    name: "DOS Compositing Agent"
+    department: post_audio
+    domain_skills:
+      - skills/node-compositing
+      - skills/hybrid-animation
+    tool_skills:
+      - skills/tools/natron
+      - skills/tools/ffmpeg
+      - skills/tools/blender
+    integrations:
+      - integrations/natron
+      - integrations/ffmpeg
+      - integrations/blender
+    role_notes: "Compiles 5-layer compositing DAGs, FFmpeg overlay filtergraphs, and Natron .ntp node-graph scripts."
+
+  color_grading:
+    agent_id: color_grading
+    name: "DOS Color Grading Agent"
+    department: post_audio
+    domain_skills:
+      - skills/color-grading
+      - skills/cinematic-lighting
+    tool_skills:
+      - skills/tools/ffmpeg
+      - skills/tools/natron
+      - skills/tools/krita
+    integrations:
+      - integrations/ffmpeg
+      - integrations/natron
+      - integrations/krita
+    role_notes: "Derives Rec.709 lift/gamma/gain presets, FFmpeg color filters, and valid 3D .cube LUTs."
+
+  rendering:
+    agent_id: rendering
+    name: "DOS Rendering Agent"
+    department: post_audio
+    domain_skills:
+      - skills/rendering
+      - skills/blender-automation
+      - skills/video-editing
+    tool_skills:
+      - skills/tools/blender
+      - skills/tools/ffmpeg
+      - skills/tools/threejs
+      - skills/tools/svgjs
+    integrations:
+      - integrations/blender
+      - integrations/ffmpeg
+      - integrations/threejs
+      - integrations/svgjs
+    role_notes: "Executes hardware-throttled Blender EEVEE, Headless Chromium, and FFmpeg H.264/AAC encoding queues."
+
+  # ---------------------------------------------------------------------------
+  # Department: studio_ops (5 agents)
+  # ---------------------------------------------------------------------------
+  quality_control:
+    agent_id: quality_control
+    name: "DOS Quality Control Agent"
+    department: studio_ops
+    domain_skills:
+      - skills/character-consistency
+      - skills/rendering
+      - skills/color-grading
+    tool_skills:
+      - skills/tools/ffmpeg
+      - skills/tools/blender
+    integrations:
+      - integrations/ffmpeg
+      - integrations/blender
+    role_notes: "Audits scene duration alignment, character hashes, asset integrity, hardware safety, and FFmpeg media probes."
+
+  research_innovation:
+    agent_id: research_innovation
+    name: "DOS Research and Innovation Agent"
+    department: studio_ops
+    domain_skills:
+      - skills/blender-automation
+      - skills/hybrid-animation
+      - skills/volumetric-rendering
+    tool_skills:
+      - skills/tools/blender
+      - skills/tools/threejs
+      - skills/tools/manim
+      - skills/tools/openvdb
+    integrations:
+      - integrations/blender
+      - integrations/threejs
+      - integrations/manim
+      - integrations/openvdb
+    role_notes: "Evaluates upstream updates, EEVEE/WebGL render acceleration, and open-source licensing boundaries."
+
+  software_integration:
+    agent_id: software_integration
+    name: "DOS Software Integration Agent"
+    department: studio_ops
+    domain_skills:
+      - skills/blender-automation
+      - skills/opentoonz-workflows
+      - skills/svg-animation
+    tool_skills:
+      - skills/tools/blender
+      - skills/tools/ffmpeg
+      - skills/tools/svgjs
+      - skills/tools/threejs
+      - skills/tools/theatrejs
+      - skills/tools/freemocap
+      - skills/tools/openvdb
+      - skills/tools/pencil2d
+      - skills/tools/effekseer
+      - skills/tools/synfig
+      - skills/tools/friction
+      - skills/tools/opentoonz
+      - skills/tools/natron
+      - skills/tools/godot
+      - skills/tools/krita
+      - skills/tools/manim
+    integrations:
+      - integrations/blender
+      - integrations/ffmpeg
+      - integrations/svgjs
+      - integrations/threejs
+      - integrations/theatrejs
+      - integrations/freemocap
+      - integrations/openvdb
+      - integrations/pencil2d
+      - integrations/effekseer
+      - integrations/synfig
+      - integrations/friction
+      - integrations/opentoonz
+      - integrations/natron
+      - integrations/godot
+      - integrations/krita
+      - integrations/manim
+    role_notes: "Probes all 16 tool adapters, resolves native vs project-export fallbacks, and reports capability matrices."
+
+  resource_management:
+    agent_id: resource_management
+    name: "DOS Resource Management Agent"
+    department: studio_ops
+    domain_skills:
+      - skills/rendering
+      - skills/blender-automation
+      - skills/particle-simulations
+    tool_skills:
+      - skills/tools/blender
+      - skills/tools/ffmpeg
+      - skills/tools/threejs
+    integrations:
+      - integrations/blender
+      - integrations/ffmpeg
+      - integrations/threejs
+    role_notes: "Profiles CPU, RAM (8 GB cap), and disk free space via ResourceManager to enforce safe render concurrency."
+
+  publishing_export:
+    agent_id: publishing_export
+    name: "DOS Publishing and Export Agent"
+    department: studio_ops
+    domain_skills:
+      - skills/rendering
+      - skills/video-editing
+    tool_skills:
+      - skills/tools/ffmpeg
+      - skills/tools/godot
+    integrations:
+      - integrations/ffmpeg
+      - integrations/godot
+    role_notes: "Packages approved deliverables, MP4/WebM transcodes, checksum manifests, and release documentation."

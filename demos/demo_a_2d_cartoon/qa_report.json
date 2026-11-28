@@ -1,0 +1,122 @@
+{
+  "project_id": "demo_a_2d_cartoon",
+  "passed": true,
+  "overall_score": 100.0,
+  "checks": [
+    {
+      "check_name": "container_and_stream_integrity",
+      "passed": true,
+      "score": 100.0,
+      "details": "MP4 valid (854x480, codec=h264, size=2260629B)",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "duration_and_fps_accuracy",
+      "passed": true,
+      "score": 100.0,
+      "details": "duration=30.00s (target=30.0), fps=15.00",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "brightness_and_exposure",
+      "passed": true,
+      "score": 100.0,
+      "details": "Mean luma=52.92 (allowed [18.0, 238.0])",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "contrast_dynamic_range",
+      "passed": true,
+      "score": 100.0,
+      "details": "Luma std-dev=48.94 (min=14.0)",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "frame_sharpness",
+      "passed": true,
+      "score": 100.0,
+      "details": "Laplacian variance=831.02 (min=25.0)",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "motion_continuity",
+      "passed": true,
+      "score": 100.0,
+      "details": "Mean frame-to-frame delta=1.737 (min=0.25)",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "transition_detection",
+      "passed": true,
+      "score": 100.0,
+      "details": "Sampled 10 frame anchors; detected 1 shot transitions.",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "character_palette_consistency",
+      "passed": true,
+      "score": 100.0,
+      "details": "CharacterBible palette presence=0.918 (min=0.55)",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "audio_presence_and_levels",
+      "passed": true,
+      "score": 100.0,
+      "details": "RMS=-13.75 dBFS, non_silent_ratio=1.000",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "audio_clipping_and_av_sync",
+      "passed": true,
+      "score": 100.0,
+      "details": "clipped_ratio=0.00000, audio_dur=29.98s, video_dur=30.00s, drift=0.023s",
+      "remediation_agent": null,
+      "remediation_action": null
+    }
+  ],
+  "media_probe": {
+    "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\demo_a_2d_cartoon_final.mp4",
+    "exists": true,
+    "file_size": 2260629,
+    "duration": 30.0,
+    "width": 854,
+    "height": 480,
+    "fps": 15.0,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "has_video": true,
+    "has_audio": true,
+    "probe_tool": "ffmpeg",
+    "total_frames": 450,
+    "fps_cap": 15.0,
+    "sampled_frames": 10,
+    "mean_brightness": 52.92,
+    "mean_contrast": 48.94,
+    "mean_sharpness": 831.02,
+    "mean_motion_delta": 1.737,
+    "max_motion_delta": 2.615,
+    "transitions_detected": 1,
+    "palette_match_ratio": 0.918,
+    "audio_metrics": {
+      "valid": true,
+      "duration_sec": 29.977,
+      "sample_rate": 22050,
+      "rms_db": -13.75,
+      "peak_amplitude": 0.9042,
+      "clipped_ratio": 0.0,
+      "non_silent_ratio": 1.0
+    }
+  },
+  "revision_count": 0,
+  "created_at": "2026-11-28T12:34:31.892146+00:00"
+}

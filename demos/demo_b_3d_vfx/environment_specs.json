@@ -1,0 +1,47 @@
+{
+  "luminous_workshop": {
+    "scene_id": "scene_1",
+    "mood": "curious",
+    "sky_hex": "#1E293B",
+    "midground_hex": "#3B82F6",
+    "accent_hex": "#93C5FD",
+    "fog_density": 0.18,
+    "horizon_ratio": 0.42,
+    "parallax_layers": [
+      "sky_dome",
+      "distant_silhouette",
+      "midground_architecture",
+      "foreground_framing"
+    ]
+  },
+  "kinetic_sky_corridor": {
+    "scene_id": "scene_2",
+    "mood": "energetic",
+    "sky_hex": "#311042",
+    "midground_hex": "#EC4899",
+    "accent_hex": "#22D3EE",
+    "fog_density": 0.25,
+    "horizon_ratio": 0.42,
+    "parallax_layers": [
+      "sky_dome",
+      "distant_silhouette",
+      "midground_architecture",
+      "foreground_framing"
+    ]
+  },
+  "golden_horizon_overlook": {
+    "scene_id": "scene_3",
+    "mood": "uplifting",
+    "sky_hex": "#1E3A5F",
+    "midground_hex": "#F59E0B",
+    "accent_hex": "#FDE68A",
+    "fog_density": 0.12,
+    "horizon_ratio": 0.42,
+    "parallax_layers": [
+      "sky_dome",
+      "distant_silhouette",
+      "midground_architecture",
+      "foreground_framing"
+    ]
+  }
+}

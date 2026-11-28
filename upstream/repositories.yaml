@@ -1,0 +1,280 @@
+schema_version: "1.0"
+inspected_at: "2026-11-28"
+default_sync_policy: pinned_manual_review
+
+repositories:
+  svgjs:
+    tool_id: svgjs
+    name: "SVG.js"
+    slug: "svgdotjs/svg.js"
+    category: motion_graphics
+    github_url: "https://github.com/svgdotjs/svg.js"
+    primary_upstream_url: "https://github.com/svgdotjs/svg.js"
+    upstream_mirror_status: primary_github
+    default_branch: master
+    latest_inspected_sha: "4b8809b1554c"
+    latest_inspected_date: "2026-08-04T07:47:41Z"
+    latest_release: "3.2.6"
+    stars: 11965
+    archived: false
+    description: "The lightweight library for manipulating and animating SVG"
+    sync_policy: pinned_manual_review
+
+  openvdb:
+    tool_id: openvdb
+    name: "OpenVDB"
+    slug: "AcademySoftwareFoundation/openvdb"
+    category: volumetric_vfx
+    github_url: "https://github.com/AcademySoftwareFoundation/openvdb"
+    primary_upstream_url: "https://github.com/AcademySoftwareFoundation/openvdb"
+    upstream_mirror_status: primary_github
+    default_branch: master
+    latest_inspected_sha: "f28614d90ce0"
+    latest_inspected_date: "2026-11-19T19:47:36Z"
+    latest_release: "v14.0.0"
+    stars: 3559
+    archived: false
+    description: "OpenVDB - Sparse volume data structure and tools"
+    sync_policy: pinned_manual_review
+
+  pencil2d:
+    tool_id: pencil2d
+    name: "Pencil2D"
+    slug: "pencil2d/pencil"
+    category: 2d_animation
+    github_url: "https://github.com/pencil2d/pencil"
+    primary_upstream_url: "https://github.com/pencil2d/pencil"
+    upstream_mirror_status: primary_github
+    default_branch: master
+    latest_inspected_sha: "7d1f71966952"
+    latest_inspected_date: "2026-11-23T07:01:21Z"
+    latest_release: "v0.7.2"
+    stars: 1934
+    archived: false
+    description: "Pencil2D is an easy, intuitive tool to make 2D hand-drawn animations. Pencil2D is open source and cross-platform."
+    sync_policy: pinned_manual_review
+
+  theatrejs:
+    tool_id: theatrejs
+    name: "Theatre.js"
+    slug: "theatre-js/theatre"
+    category: motion_graphics
+    github_url: "https://github.com/theatre-js/theatre"
+    primary_upstream_url: "https://github.com/theatre-js/theatre"
+    upstream_mirror_status: temporary_private_dev_notice
+    status_notice: "Theatre.js 1.0 development has temporarily moved to a private repository; public GitHub repo last committed 2024-04-11T09:35:04Z (SHA 6ea82b938ea4, latest_release null). OSS terms remain Apache-2.0 (@theatre/core) and AGPL-3.0 (@theatre/studio)."
+    default_branch: main
+    latest_inspected_sha: "6ea82b938ea4"
+    latest_inspected_date: "2024-04-11T09:35:04Z"
+    latest_release: null
+    stars: 13132
+    archived: false
+    description: "Motion design editor for the web"
+    sync_policy: pinned_manual_review
+
+  effekseer:
+    tool_id: effekseer
+    name: "Effekseer"
+    slug: "effekseer/Effekseer"
+    category: particle_vfx
+    github_url: "https://github.com/effekseer/Effekseer"
+    primary_upstream_url: "https://github.com/effekseer/Effekseer"
+    upstream_mirror_status: primary_github
+    default_branch: master
+    latest_inspected_sha: "b5700082b49b"
+    latest_inspected_date: "2026-10-30T11:30:16Z"
+    latest_release: "1808"
+    stars: 2263
+    archived: false
+    description: "Particle effect creation tool and runtime (GitHub API description field is null)."
+    sync_policy: pinned_manual_review
+
+  synfig:
+    tool_id: synfig
+    name: "Synfig Studio"
+    slug: "synfig/synfig"
+    category: 2d_vector_animation
+    github_url: "https://github.com/synfig/synfig"
+    primary_upstream_url: "https://github.com/synfig/synfig"
+    upstream_mirror_status: primary_github
+    default_branch: master
+    latest_inspected_sha: "188480999d4c"
+    latest_inspected_date: "2026-11-22T04:51:53Z"
+    latest_release: "v1.5.5"
+    stars: 2483
+    archived: false
+    description: "This is the Official source code repository of Synfig Studio animation software"
+    sync_policy: pinned_manual_review
+
+  freemocap:
+    tool_id: freemocap
+    name: "FreeMoCap"
+    slug: "freemocap/freemocap"
+    category: motion_capture
+    github_url: "https://github.com/freemocap/freemocap"
+    primary_upstream_url: "https://github.com/freemocap/freemocap"
+    upstream_mirror_status: primary_github
+    default_branch: main
+    latest_inspected_sha: "18901a2f4a10"
+    latest_inspected_date: "2026-11-11T17:44:06Z"
+    latest_release: "v2.0.0-alpha.26"
+    stars: 10923
+    archived: false
+    description: "Free Motion Capture for Everyone"
+    sync_policy: pinned_manual_review
+
+  friction:
+    tool_id: friction
+    name: "Friction"
+    slug: "friction2d/friction"
+    category: motion_graphics
+    github_url: "https://github.com/friction2d/friction"
+    primary_upstream_url: "https://github.com/friction2d/friction"
+    upstream_mirror_status: primary_github
+    default_branch: main
+    latest_inspected_sha: "d91bdf40dda0"
+    latest_inspected_date: "2026-11-13T22:28:21Z"
+    latest_release: "v1.0.0"
+    stars: 2128
+    archived: false
+    description: "Friction Graphics"
+    sync_policy: pinned_manual_review
+
+  opentoonz:
+    tool_id: opentoonz
+    name: "OpenToonz"
+    slug: "opentoonz/opentoonz"
+    category: 2d_animation
+    github_url: "https://github.com/opentoonz/opentoonz"
+    primary_upstream_url: "https://github.com/opentoonz/opentoonz"
+    upstream_mirror_status: primary_github
+    default_branch: master
+    latest_inspected_sha: "7ccd773ee646"
+    latest_inspected_date: "2026-11-26T03:46:22Z"
+    latest_release: "v1.8.0"
+    stars: 8398
+    archived: false
+    description: "OpenToonz - An open-source full-featured 2D animation creation software"
+    sync_policy: pinned_manual_review
+
+  natron:
+    tool_id: natron
+    name: "Natron"
+    slug: "NatronGitHub/Natron"
+    category: node_compositing
+    github_url: "https://github.com/NatronGitHub/Natron"
+    primary_upstream_url: "https://github.com/NatronGitHub/Natron"
+    upstream_mirror_status: primary_github
+    default_branch: RB-2.6
+    latest_inspected_sha: "8fed11ffe289"
+    latest_inspected_date: "2026-11-28T03:52:22Z"
+    latest_release: "v2.5.0"
+    stars: 5779
+    archived: false
+    description: "Open-source video compositing software. Node-graph based. Similar in functionalities to Adobe After Effects and Nuke by The Foundry."
+    sync_policy: pinned_manual_review
+
+  blender:
+    tool_id: blender
+    name: "Blender"
+    slug: "blender/blender"
+    category: 3d_and_vfx
+    github_url: "https://github.com/blender/blender"
+    primary_upstream_url: "https://projects.blender.org/blender/blender"
+    upstream_mirror_status: github_official_mirror
+    status_notice: "GitHub blender/blender is an official mirror; primary upstream development, issues, and release tags live at https://projects.blender.org/blender/blender (GitHub latest_release is null)."
+    default_branch: main
+    latest_inspected_sha: "2219d2ccd7c0"
+    latest_inspected_date: "2026-11-28T02:33:17Z"
+    latest_release: null
+    stars: 22636
+    archived: false
+    description: "Official mirror of Blender"
+    sync_policy: pinned_manual_review
+
+  godot:
+    tool_id: godot
+    name: "Godot Engine"
+    slug: "godotengine/godot"
+    category: realtime_3d
+    github_url: "https://github.com/godotengine/godot"
+    primary_upstream_url: "https://github.com/godotengine/godot"
+    upstream_mirror_status: primary_github
+    default_branch: master
+    latest_inspected_sha: "7c97c297793c"
+    latest_inspected_date: "2026-11-26T23:52:05Z"
+    latest_release: "4.7.2-stable"
+    stars: 120977
+    archived: false
+    description: "Godot Engine - Multi-platform 2D and 3D game engine"
+    sync_policy: pinned_manual_review
+
+  threejs:
+    tool_id: threejs
+    name: "Three.js"
+    slug: "mrdoob/three.js"
+    category: webgl_3d
+    github_url: "https://github.com/mrdoob/three.js"
+    primary_upstream_url: "https://github.com/mrdoob/three.js"
+    upstream_mirror_status: primary_github
+    default_branch: dev
+    latest_inspected_sha: "a4d33c99c7eb"
+    latest_inspected_date: "2026-11-28T03:47:07Z"
+    latest_release: "r187"
+    stars: 119579
+    archived: false
+    description: "JavaScript 3D Library."
+    sync_policy: pinned_manual_review
+
+  krita:
+    tool_id: krita
+    name: "Krita"
+    slug: "KDE/krita"
+    category: 2d_painting_animation
+    github_url: "https://github.com/KDE/krita"
+    primary_upstream_url: "https://invent.kde.org/graphics/krita"
+    upstream_mirror_status: github_official_mirror
+    status_notice: "GitHub KDE/krita is an official mirror; primary upstream development and releases live on KDE GitLab at https://invent.kde.org/graphics/krita (GitHub latest_release is null)."
+    default_branch: master
+    latest_inspected_sha: "97c2889d13c0"
+    latest_inspected_date: "2026-11-28T02:12:44Z"
+    latest_release: null
+    stars: 10825
+    archived: false
+    description: "Krita is a free and open source cross-platform application that offers an end-to-end solution for creating digital art files from scratch built on the KDE and Qt frameworks."
+    sync_policy: pinned_manual_review
+
+  ffmpeg:
+    tool_id: ffmpeg
+    name: "FFmpeg"
+    slug: "FFmpeg/FFmpeg"
+    category: video_audio_pipeline
+    github_url: "https://github.com/FFmpeg/FFmpeg"
+    primary_upstream_url: "https://git.ffmpeg.org/ffmpeg.git"
+    upstream_mirror_status: github_official_mirror
+    status_notice: "GitHub FFmpeg/FFmpeg is a mirror of https://git.ffmpeg.org/ffmpeg.git; primary upstream tags and release tarballs live at ffmpeg.org (GitHub latest_release is null)."
+    default_branch: master
+    latest_inspected_sha: "b34f7f33f3ff"
+    latest_inspected_date: "2026-11-28T01:58:46Z"
+    latest_release: null
+    stars: 68294
+    archived: false
+    description: "Mirror of https://git.ffmpeg.org/ffmpeg.git"
+    sync_policy: pinned_manual_review
+
+  manim:
+    tool_id: manim
+    name: "Manim Community"
+    slug: "ManimCommunity/manim"
+    category: scientific_explainer
+    github_url: "https://github.com/ManimCommunity/manim"
+    primary_upstream_url: "https://github.com/ManimCommunity/manim"
+    upstream_mirror_status: primary_github
+    default_branch: main
+    latest_inspected_sha: "8c258a0082dc"
+    latest_inspected_date: "2026-11-26T12:56:53Z"
+    latest_release: "v0.22.1"
+    stars: 43004
+    archived: false
+    description: "A community-maintained Python framework for creating mathematical animations."
+    sync_policy: pinned_manual_review

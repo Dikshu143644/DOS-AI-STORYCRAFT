@@ -334,6 +334,7 @@ class WebMotionAdapter(SoftwareAdapter):
         mode = "chromium_playwright"
 
         try:
+            import base64
             from playwright.sync_api import sync_playwright  # type: ignore
 
             with sync_playwright() as pw:
@@ -348,9 +349,18 @@ class WebMotionAdapter(SoftwareAdapter):
                     for idx in range(total_frames):
                         t_sec = idx / max(1, fps)
                         progress = idx / max(1, total_frames - 1)
-                        page.evaluate(f"window.__renderAtTime({t_sec:.6f}, {progress:.6f});")
+                        data_url = page.evaluate(
+                            f"""() => {{
+                                window.__renderAtTime({t_sec:.6f}, {progress:.6f});
+                                const c = document.getElementById('stage');
+                                return c ? c.toDataURL('image/png') : null;
+                            }}"""
+                        )
                         fpath = out_dir / f"frame_{idx + 1:05d}.png"
-                        page.screenshot(path=str(fpath), omit_background=transparent)
+                        if isinstance(data_url, str) and data_url.startswith("data:image/png;base64,"):
+                            fpath.write_bytes(base64.b64decode(data_url.split(",", 1)[1]))
+                        else:
+                            page.screenshot(path=str(fpath), omit_background=transparent)
                         frames.append(fpath)
                 finally:
                     browser.close()

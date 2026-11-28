@@ -1,0 +1,42 @@
+{
+  "demo": "demo_c_hybrid_reality",
+  "title": "Lanterns Across Two Worlds",
+  "workflow": "hybrid_reality",
+  "video": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\demos\\demo_c_hybrid_reality\\demo_c_hybrid_reality_30s.mp4",
+  "duration_sec": 30.0,
+  "qa_passed": true,
+  "qa_score": 99.56,
+  "agents_used": [
+    "animation_2d",
+    "animation_3d",
+    "character_consistency",
+    "character_design",
+    "cinematography",
+    "color_grading",
+    "creative_director",
+    "environment_design",
+    "hybrid_reality",
+    "lip_sync",
+    "motion_graphics",
+    "music_scoring",
+    "quality_control",
+    "resource_management",
+    "sound_design",
+    "storyboard",
+    "storytelling",
+    "vfx",
+    "video_editing",
+    "voice_dialogue",
+    "volumetric_simulation"
+  ],
+  "integrations_used": [
+    "ffmpeg",
+    "pillow",
+    "svg",
+    "edge_tts",
+    "opencv_mediapipe"
+  ],
+  "render_engines_used": [
+    "dos_hybrid_reality"
+  ]
+}

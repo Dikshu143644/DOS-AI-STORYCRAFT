@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    doc = "DOS AI STORYCRAFT Interoperable Scene: demo_c_hybrid_reality"
+    upAxis = "Z"
+)
+
+def Xform "World" {
+    def Xform "Char_hybrid" {
+        double3 xformOp:translate = (0.0, 0.0, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "Char_reality" {
+        double3 xformOp:translate = (2.0, 0.0, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "MainCamera" {
+        double3 xformOp:translate = (0.0, -6.5, 1.8)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "KeyLight_Sun" {
+        double3 xformOp:translate = (4.0, -3.0, 6.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}

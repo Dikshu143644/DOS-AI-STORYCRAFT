@@ -1,0 +1,181 @@
+{
+  "project_id": "demo_a_2d_cartoon",
+  "title": "Pip the Paper Fox & the Clockwork Moon",
+  "workflow": "2d_cartoon",
+  "target_duration_sec": 30.0,
+  "actual_duration_sec": 30.0,
+  "characters_referenced": [
+    "Pip",
+    "Narrator"
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_1",
+      "title": "Act I — Hook & World Setup",
+      "environment": "luminous_workshop",
+      "mood": "curious",
+      "duration_sec": 9.0,
+      "shots": [
+        {
+          "shot_id": "scene_1_shot_1",
+          "scene_id": "scene_1",
+          "index": 1,
+          "duration_sec": 4.68,
+          "description": "[Act I — Hook & World Setup] Wide/medium action: Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discovers a glowing clockwork moon in a twilight forest and helps wind its golden gears back to life",
+          "camera_move": "push_in",
+          "lighting_preset": "cinematic_rim",
+          "characters": [
+            "pip"
+          ],
+          "dialogue": "Pip steps forward: Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discov.",
+          "speaker_id": "pip",
+          "sfx_cues": [
+            "ambience_layer",
+            "motion_whoosh"
+          ],
+          "vfx_cues": [
+            "atmospheric_particles"
+          ],
+          "render_engine": "anim2d",
+          "layer_outputs": {}
+        },
+        {
+          "shot_id": "scene_1_shot_2",
+          "scene_id": "scene_1",
+          "index": 2,
+          "duration_sec": 4.32,
+          "description": "[Act I — Hook & World Setup] Reaction & payoff beat with Pip and Narrator",
+          "camera_move": "pan",
+          "lighting_preset": "cinematic_rim",
+          "characters": [
+            "pip",
+            "narrator"
+          ],
+          "dialogue": "That changed everything.",
+          "speaker_id": "pip",
+          "sfx_cues": [
+            "dialogue_room_tone",
+            "accent_chime"
+          ],
+          "vfx_cues": [
+            "rim_highlight"
+          ],
+          "render_engine": "anim2d",
+          "layer_outputs": {}
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_2",
+      "title": "Act II — Turning Point & Action",
+      "environment": "kinetic_sky_corridor",
+      "mood": "energetic",
+      "duration_sec": 12.0,
+      "shots": [
+        {
+          "shot_id": "scene_2_shot_1",
+          "scene_id": "scene_2",
+          "index": 3,
+          "duration_sec": 6.24,
+          "description": "[Act II — Turning Point & Action] Wide/medium action: Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discovers a glowing clockwork moon in a twilight forest and helps wind its golden gears back to life",
+          "camera_move": "orbit",
+          "lighting_preset": "soft_key_fill",
+          "characters": [
+            "pip"
+          ],
+          "dialogue": null,
+          "speaker_id": null,
+          "sfx_cues": [
+            "ambience_layer",
+            "motion_whoosh"
+          ],
+          "vfx_cues": [
+            "atmospheric_particles"
+          ],
+          "render_engine": "anim2d",
+          "layer_outputs": {}
+        },
+        {
+          "shot_id": "scene_2_shot_2",
+          "scene_id": "scene_2",
+          "index": 4,
+          "duration_sec": 5.76,
+          "description": "[Act II — Turning Point & Action] Reaction & payoff beat with Pip and Narrator",
+          "camera_move": "pan",
+          "lighting_preset": "soft_key_fill",
+          "characters": [
+            "pip",
+            "narrator"
+          ],
+          "dialogue": "Ready for the next step!",
+          "speaker_id": "narrator",
+          "sfx_cues": [
+            "dialogue_room_tone",
+            "accent_chime"
+          ],
+          "vfx_cues": [
+            "rim_highlight"
+          ],
+          "render_engine": "anim2d",
+          "layer_outputs": {}
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_3",
+      "title": "Act III — Climax & Resolution",
+      "environment": "golden_horizon_overlook",
+      "mood": "uplifting",
+      "duration_sec": 9.0,
+      "shots": [
+        {
+          "shot_id": "scene_3_shot_1",
+          "scene_id": "scene_3",
+          "index": 5,
+          "duration_sec": 4.68,
+          "description": "[Act III — Climax & Resolution] Wide/medium action: Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discovers a glowing clockwork moon in a twilight forest and helps wind its golden gears back to life",
+          "camera_move": "crane_up",
+          "lighting_preset": "golden_hour",
+          "characters": [
+            "pip"
+          ],
+          "dialogue": null,
+          "speaker_id": null,
+          "sfx_cues": [
+            "ambience_layer",
+            "motion_whoosh"
+          ],
+          "vfx_cues": [
+            "bloom_flare"
+          ],
+          "render_engine": "anim2d",
+          "layer_outputs": {}
+        },
+        {
+          "shot_id": "scene_3_shot_2",
+          "scene_id": "scene_3",
+          "index": 6,
+          "duration_sec": 4.32,
+          "description": "[Act III — Climax & Resolution] Reaction & payoff beat with Pip and Narrator",
+          "camera_move": "push_in",
+          "lighting_preset": "golden_hour",
+          "characters": [
+            "pip",
+            "narrator"
+          ],
+          "dialogue": "That changed everything.",
+          "speaker_id": "pip",
+          "sfx_cues": [
+            "dialogue_room_tone",
+            "accent_chime"
+          ],
+          "vfx_cues": [
+            "rim_highlight"
+          ],
+          "render_engine": "anim2d",
+          "layer_outputs": {}
+        }
+      ]
+    }
+  ]
+}

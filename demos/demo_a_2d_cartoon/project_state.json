@@ -1,0 +1,2987 @@
+{
+  "project_id": "demo_a_2d_cartoon",
+  "request": {
+    "project_id": "demo_a_2d_cartoon",
+    "title": "Pip the Paper Fox & the Clockwork Moon",
+    "brief": "Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discovers a glowing clockwork moon in a twilight forest and helps wind its golden gears back to life.",
+    "workflow": "2d_cartoon",
+    "target_duration_sec": 30.0,
+    "quality_tier": "preview",
+    "visual_style": "bold_2d_cel_cartoon",
+    "aspect_ratio": "16:9",
+    "export_formats": [
+      "mp4"
+    ],
+    "metadata": {}
+  },
+  "plan": {
+    "project_id": "demo_a_2d_cartoon",
+    "title": "Pip the Paper Fox & the Clockwork Moon",
+    "detected_workflow": "2d_cartoon",
+    "visual_style": "bold_2d_cel_cartoon",
+    "complexity_score": 5,
+    "selected_agents": [
+      "creative_director",
+      "storytelling",
+      "character_design",
+      "character_consistency",
+      "environment_design",
+      "storyboard",
+      "cinematography",
+      "cartoon",
+      "animation_2d",
+      "sound_design",
+      "voice_dialogue",
+      "lip_sync",
+      "video_editing",
+      "compositing",
+      "color_grading",
+      "rendering",
+      "resource_management",
+      "quality_control",
+      "publishing_export"
+    ],
+    "selected_skills": [
+      "story-structuring",
+      "character-turnaround",
+      "visual-storyboard",
+      "ffmpeg-mastering"
+    ],
+    "selected_integrations": [
+      "ffmpeg",
+      "pillow",
+      "svg",
+      "edge_tts"
+    ],
+    "stages": [
+      {
+        "stage": "preproduction",
+        "agents": [
+          "creative_director",
+          "storytelling",
+          "character_design",
+          "character_consistency",
+          "environment_design",
+          "storyboard"
+        ]
+      },
+      {
+        "stage": "animation",
+        "agents": [
+          "cartoon",
+          "animation_2d"
+        ]
+      },
+      {
+        "stage": "vfx_camera",
+        "agents": [
+          "cinematography"
+        ]
+      },
+      {
+        "stage": "post_audio",
+        "agents": [
+          "sound_design",
+          "voice_dialogue",
+          "lip_sync",
+          "video_editing",
+          "compositing",
+          "color_grading",
+          "rendering"
+        ]
+      },
+      {
+        "stage": "studio_ops",
+        "agents": [
+          "resource_management",
+          "quality_control",
+          "publishing_export"
+        ]
+      }
+    ],
+    "created_at": "2026-11-28T12:29:32.828559+00:00"
+  },
+  "script": {
+    "project_id": "demo_a_2d_cartoon",
+    "title": "Pip the Paper Fox & the Clockwork Moon",
+    "workflow": "2d_cartoon",
+    "target_duration_sec": 30.0,
+    "actual_duration_sec": 30.0,
+    "characters_referenced": [
+      "Pip",
+      "Narrator"
+    ],
+    "scenes": [
+      {
+        "scene_id": "scene_1",
+        "title": "Act I — Hook & World Setup",
+        "environment": "luminous_workshop",
+        "mood": "curious",
+        "duration_sec": 9.0,
+        "shots": [
+          {
+            "shot_id": "scene_1_shot_1",
+            "scene_id": "scene_1",
+            "index": 1,
+            "duration_sec": 4.68,
+            "description": "[Act I — Hook & World Setup] Wide/medium action: Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discovers a glowing clockwork moon in a twilight forest and helps wind its golden gears back to life",
+            "camera_move": "push_in",
+            "lighting_preset": "cinematic_rim",
+            "characters": [
+              "pip"
+            ],
+            "dialogue": "Pip steps forward: Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discov.",
+            "speaker_id": "pip",
+            "sfx_cues": [
+              "ambience_layer",
+              "motion_whoosh"
+            ],
+            "vfx_cues": [
+              "atmospheric_particles"
+            ],
+            "render_engine": "anim2d",
+            "layer_outputs": {}
+          },
+          {
+            "shot_id": "scene_1_shot_2",
+            "scene_id": "scene_1",
+            "index": 2,
+            "duration_sec": 4.32,
+            "description": "[Act I — Hook & World Setup] Reaction & payoff beat with Pip and Narrator",
+            "camera_move": "pan",
+            "lighting_preset": "cinematic_rim",
+            "characters": [
+              "pip",
+              "narrator"
+            ],
+            "dialogue": "That changed everything.",
+            "speaker_id": "pip",
+            "sfx_cues": [
+              "dialogue_room_tone",
+              "accent_chime"
+            ],
+            "vfx_cues": [
+              "rim_highlight"
+            ],
+            "render_engine": "anim2d",
+            "layer_outputs": {}
+          }
+        ]
+      },
+      {
+        "scene_id": "scene_2",
+        "title": "Act II — Turning Point & Action",
+        "environment": "kinetic_sky_corridor",
+        "mood": "energetic",
+        "duration_sec": 12.0,
+        "shots": [
+          {
+            "shot_id": "scene_2_shot_1",
+            "scene_id": "scene_2",
+            "index": 3,
+            "duration_sec": 6.24,
+            "description": "[Act II — Turning Point & Action] Wide/medium action: Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discovers a glowing clockwork moon in a twilight forest and helps wind its golden gears back to life",
+            "camera_move": "orbit",
+            "lighting_preset": "soft_key_fill",
+            "characters": [
+              "pip"
+            ],
+            "dialogue": null,
+            "speaker_id": null,
+            "sfx_cues": [
+              "ambience_layer",
+              "motion_whoosh"
+            ],
+            "vfx_cues": [
+              "atmospheric_particles"
+            ],
+            "render_engine": "anim2d",
+            "layer_outputs": {}
+          },
+          {
+            "shot_id": "scene_2_shot_2",
+            "scene_id": "scene_2",
+            "index": 4,
+            "duration_sec": 5.76,
+            "description": "[Act II — Turning Point & Action] Reaction & payoff beat with Pip and Narrator",
+            "camera_move": "pan",
+            "lighting_preset": "soft_key_fill",
+            "characters": [
+              "pip",
+              "narrator"
+            ],
+            "dialogue": "Ready for the next step!",
+            "speaker_id": "narrator",
+            "sfx_cues": [
+              "dialogue_room_tone",
+              "accent_chime"
+            ],
+            "vfx_cues": [
+              "rim_highlight"
+            ],
+            "render_engine": "anim2d",
+            "layer_outputs": {}
+          }
+        ]
+      },
+      {
+        "scene_id": "scene_3",
+        "title": "Act III — Climax & Resolution",
+        "environment": "golden_horizon_overlook",
+        "mood": "uplifting",
+        "duration_sec": 9.0,
+        "shots": [
+          {
+            "shot_id": "scene_3_shot_1",
+            "scene_id": "scene_3",
+            "index": 5,
+            "duration_sec": 4.68,
+            "description": "[Act III — Climax & Resolution] Wide/medium action: Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discovers a glowing clockwork moon in a twilight forest and helps wind its golden gears back to life",
+            "camera_move": "crane_up",
+            "lighting_preset": "golden_hour",
+            "characters": [
+              "pip"
+            ],
+            "dialogue": null,
+            "speaker_id": null,
+            "sfx_cues": [
+              "ambience_layer",
+              "motion_whoosh"
+            ],
+            "vfx_cues": [
+              "bloom_flare"
+            ],
+            "render_engine": "anim2d",
+            "layer_outputs": {}
+          },
+          {
+            "shot_id": "scene_3_shot_2",
+            "scene_id": "scene_3",
+            "index": 6,
+            "duration_sec": 4.32,
+            "description": "[Act III — Climax & Resolution] Reaction & payoff beat with Pip and Narrator",
+            "camera_move": "push_in",
+            "lighting_preset": "golden_hour",
+            "characters": [
+              "pip",
+              "narrator"
+            ],
+            "dialogue": "That changed everything.",
+            "speaker_id": "pip",
+            "sfx_cues": [
+              "dialogue_room_tone",
+              "accent_chime"
+            ],
+            "vfx_cues": [
+              "rim_highlight"
+            ],
+            "render_engine": "anim2d",
+            "layer_outputs": {}
+          }
+        ]
+      }
+    ]
+  },
+  "characters": {
+    "pip": {
+      "character_id": "pip",
+      "name": "Pip",
+      "role": "protagonist",
+      "species_or_archetype": "2d_cartoon_character",
+      "palette_hex": [
+        "#2563EB",
+        "#F59E0B",
+        "#10B981",
+        "#1E293B",
+        "#F8FAFC"
+      ],
+      "proportions": {
+        "head_to_body": 0.25,
+        "shoulder_width": 0.34,
+        "eye_scale": 1.25
+      },
+      "signature_traits": [
+        "distinctive silhouette",
+        "locked accent collar",
+        "clean rim edge"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "sad",
+        "surprised",
+        "determined"
+      ],
+      "voice_profile": "en-US-AriaNeural",
+      "consistency_hash": "41e1e52322fd",
+      "reference_asset_ids": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\pip_turnaround.svg"
+      ]
+    },
+    "narrator": {
+      "character_id": "narrator",
+      "name": "Narrator",
+      "role": "supporting",
+      "species_or_archetype": "2d_cartoon_character",
+      "palette_hex": [
+        "#EC4899",
+        "#8B5CF6",
+        "#06B6D4",
+        "#0F172A",
+        "#F1F5F9"
+      ],
+      "proportions": {
+        "head_to_body": 0.25,
+        "shoulder_width": 0.34,
+        "eye_scale": 1.25
+      },
+      "signature_traits": [
+        "distinctive silhouette",
+        "utility satchel",
+        "clean rim edge"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "sad",
+        "surprised",
+        "determined"
+      ],
+      "voice_profile": "en-US-GuyNeural",
+      "consistency_hash": "cff75627937d",
+      "reference_asset_ids": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\narrator_turnaround.svg"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_1",
+      "title": "Act I — Hook & World Setup",
+      "environment": "luminous_workshop",
+      "mood": "curious",
+      "duration_sec": 9.0,
+      "shots": [
+        {
+          "shot_id": "scene_1_shot_1",
+          "scene_id": "scene_1",
+          "index": 1,
+          "duration_sec": 4.68,
+          "description": "[Act I — Hook & World Setup] Wide/medium action: Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discovers a glowing clockwork moon in a twilight forest and helps wind its golden gears back to life",
+          "camera_move": "push_in",
+          "lighting_preset": "cinematic_rim",
+          "characters": [
+            "pip"
+          ],
+          "dialogue": "Pip steps forward: Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discov.",
+          "speaker_id": "pip",
+          "sfx_cues": [
+            "ambience_layer",
+            "motion_whoosh"
+          ],
+          "vfx_cues": [
+            "atmospheric_particles"
+          ],
+          "render_engine": "anim2d:cartoon",
+          "layer_outputs": {
+            "anim2d_keyframes": "70f",
+            "viseme_track": "71_cues",
+            "camera_rig": "24mm_push_in",
+            "vfx_pass": "atmospheric_particles"
+          }
+        },
+        {
+          "shot_id": "scene_1_shot_2",
+          "scene_id": "scene_1",
+          "index": 2,
+          "duration_sec": 4.32,
+          "description": "[Act I — Hook & World Setup] Reaction & payoff beat with Pip and Narrator",
+          "camera_move": "pan",
+          "lighting_preset": "soft_key_fill",
+          "characters": [
+            "pip",
+            "narrator"
+          ],
+          "dialogue": "That changed everything.",
+          "speaker_id": "pip",
+          "sfx_cues": [
+            "dialogue_room_tone",
+            "accent_chime"
+          ],
+          "vfx_cues": [
+            "rim_highlight"
+          ],
+          "render_engine": "anim2d:cartoon",
+          "layer_outputs": {
+            "anim2d_keyframes": "65f",
+            "viseme_track": "23_cues",
+            "camera_rig": "35mm_pan",
+            "vfx_pass": "rim_highlight"
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_2",
+      "title": "Act II — Turning Point & Action",
+      "environment": "kinetic_sky_corridor",
+      "mood": "energetic",
+      "duration_sec": 12.0,
+      "shots": [
+        {
+          "shot_id": "scene_2_shot_1",
+          "scene_id": "scene_2",
+          "index": 3,
+          "duration_sec": 6.24,
+          "description": "[Act II — Turning Point & Action] Wide/medium action: Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discovers a glowing clockwork moon in a twilight forest and helps wind its golden gears back to life",
+          "camera_move": "orbit",
+          "lighting_preset": "golden_hour",
+          "characters": [
+            "pip"
+          ],
+          "dialogue": null,
+          "speaker_id": null,
+          "sfx_cues": [
+            "ambience_layer",
+            "motion_whoosh"
+          ],
+          "vfx_cues": [
+            "atmospheric_particles"
+          ],
+          "render_engine": "anim2d:cartoon",
+          "layer_outputs": {
+            "anim2d_keyframes": "94f",
+            "camera_rig": "50mm_orbit",
+            "vfx_pass": "atmospheric_particles"
+          }
+        },
+        {
+          "shot_id": "scene_2_shot_2",
+          "scene_id": "scene_2",
+          "index": 4,
+          "duration_sec": 5.76,
+          "description": "[Act II — Turning Point & Action] Reaction & payoff beat with Pip and Narrator",
+          "camera_move": "pan",
+          "lighting_preset": "cinematic_rim",
+          "characters": [
+            "pip",
+            "narrator"
+          ],
+          "dialogue": "Ready for the next step!",
+          "speaker_id": "narrator",
+          "sfx_cues": [
+            "dialogue_room_tone",
+            "accent_chime"
+          ],
+          "vfx_cues": [
+            "rim_highlight"
+          ],
+          "render_engine": "anim2d:cartoon",
+          "layer_outputs": {
+            "anim2d_keyframes": "86f",
+            "viseme_track": "23_cues",
+            "camera_rig": "85mm_pan",
+            "vfx_pass": "rim_highlight"
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_3",
+      "title": "Act III — Climax & Resolution",
+      "environment": "golden_horizon_overlook",
+      "mood": "uplifting",
+      "duration_sec": 9.0,
+      "shots": [
+        {
+          "shot_id": "scene_3_shot_1",
+          "scene_id": "scene_3",
+          "index": 5,
+          "duration_sec": 4.68,
+          "description": "[Act III — Climax & Resolution] Wide/medium action: Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discovers a glowing clockwork moon in a twilight forest and helps wind its golden gears back to life",
+          "camera_move": "crane_up",
+          "lighting_preset": "soft_key_fill",
+          "characters": [
+            "pip"
+          ],
+          "dialogue": null,
+          "speaker_id": null,
+          "sfx_cues": [
+            "ambience_layer",
+            "motion_whoosh"
+          ],
+          "vfx_cues": [
+            "bloom_flare"
+          ],
+          "render_engine": "anim2d:cartoon",
+          "layer_outputs": {
+            "anim2d_keyframes": "70f",
+            "camera_rig": "24mm_crane_up",
+            "vfx_pass": "bloom_flare"
+          }
+        },
+        {
+          "shot_id": "scene_3_shot_2",
+          "scene_id": "scene_3",
+          "index": 6,
+          "duration_sec": 4.32,
+          "description": "[Act III — Climax & Resolution] Reaction & payoff beat with Pip and Narrator",
+          "camera_move": "push_in",
+          "lighting_preset": "golden_hour",
+          "characters": [
+            "pip",
+            "narrator"
+          ],
+          "dialogue": "That changed everything.",
+          "speaker_id": "pip",
+          "sfx_cues": [
+            "dialogue_room_tone",
+            "accent_chime"
+          ],
+          "vfx_cues": [
+            "rim_highlight"
+          ],
+          "render_engine": "anim2d:cartoon",
+          "layer_outputs": {
+            "anim2d_keyframes": "65f",
+            "viseme_track": "23_cues",
+            "camera_rig": "35mm_push_in",
+            "vfx_pass": "rim_highlight"
+          }
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "production_plan": {
+      "asset_id": "production_plan",
+      "name": "Production Plan",
+      "asset_type": "project",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\production_plan.json",
+      "version": 3,
+      "checksum": "698524ba73e3e85c",
+      "dependencies": [],
+      "tags": [
+        "preproduction",
+        "plan",
+        "2d_cartoon"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T12:29:32.892055+00:00"
+    },
+    "script_json": {
+      "asset_id": "script_json",
+      "name": "Production Script JSON",
+      "asset_type": "script",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\script.json",
+      "version": 1,
+      "checksum": "e828e48122806cf9",
+      "dependencies": [],
+      "tags": [
+        "preproduction",
+        "script"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.246856+00:00"
+    },
+    "script_md": {
+      "asset_id": "script_md",
+      "name": "Production Script Markdown",
+      "asset_type": "script",
+      "format": "md",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\script.md",
+      "version": 1,
+      "checksum": "cf69bf0493d63ef6",
+      "dependencies": [],
+      "tags": [
+        "preproduction",
+        "script"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.250887+00:00"
+    },
+    "turnaround_pip": {
+      "asset_id": "turnaround_pip",
+      "name": "Pip Turnaround SVG",
+      "asset_type": "character",
+      "format": "svg",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\pip_turnaround.svg",
+      "version": 1,
+      "checksum": "483e79b3884b3cf7",
+      "dependencies": [],
+      "tags": [
+        "character",
+        "turnaround",
+        "pip"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.298230+00:00"
+    },
+    "turnaround_narrator": {
+      "asset_id": "turnaround_narrator",
+      "name": "Narrator Turnaround SVG",
+      "asset_type": "character",
+      "format": "svg",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\narrator_turnaround.svg",
+      "version": 1,
+      "checksum": "4abcc1a60592b240",
+      "dependencies": [],
+      "tags": [
+        "character",
+        "turnaround",
+        "narrator"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.347173+00:00"
+    },
+    "character_bibles": {
+      "asset_id": "character_bibles",
+      "name": "Character Bibles",
+      "asset_type": "character",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\character_bibles.json",
+      "version": 1,
+      "checksum": "0602502a07d7b672",
+      "dependencies": [],
+      "tags": [
+        "preproduction",
+        "character"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.350700+00:00"
+    },
+    "environment_specs": {
+      "asset_id": "environment_specs",
+      "name": "Environment Specifications",
+      "asset_type": "environment",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\environment_specs.json",
+      "version": 1,
+      "checksum": "a8a3477b7532fbc8",
+      "dependencies": [],
+      "tags": [
+        "preproduction",
+        "environment"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.366348+00:00"
+    },
+    "environment_layout_svg": {
+      "asset_id": "environment_layout_svg",
+      "name": "Environment Layout SVG",
+      "asset_type": "environment",
+      "format": "svg",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\environment_layout.svg",
+      "version": 1,
+      "checksum": "ac4c03b2d8da823c",
+      "dependencies": [],
+      "tags": [
+        "preproduction",
+        "environment",
+        "concept"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.377411+00:00"
+    },
+    "storyboard_png": {
+      "asset_id": "storyboard_png",
+      "name": "Visual Storyboard PNG",
+      "asset_type": "background",
+      "format": "png",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\storyboard.png",
+      "version": 1,
+      "checksum": "89ae27c20956d491",
+      "dependencies": [],
+      "tags": [
+        "preproduction",
+        "storyboard"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.599908+00:00"
+    },
+    "storyboard_json": {
+      "asset_id": "storyboard_json",
+      "name": "Storyboard Metadata",
+      "asset_type": "project",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\storyboard.json",
+      "version": 1,
+      "checksum": "d07de3411c46b5da",
+      "dependencies": [],
+      "tags": [
+        "preproduction",
+        "storyboard"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.610966+00:00"
+    },
+    "continuity_lock": {
+      "asset_id": "continuity_lock",
+      "name": "Character Continuity Lock",
+      "asset_type": "character",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\continuity_lock.json",
+      "version": 1,
+      "checksum": "5fb1ed8343c99bd5",
+      "dependencies": [],
+      "tags": [
+        "continuity",
+        "character_lock"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.627472+00:00"
+    },
+    "resource_telemetry": {
+      "asset_id": "resource_telemetry",
+      "name": "Resource Telemetry Snapshot",
+      "asset_type": "project",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\resource_telemetry.json",
+      "version": 3,
+      "checksum": "a17bd8c1127f3ee4",
+      "dependencies": [],
+      "tags": [
+        "studio_ops",
+        "resources"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T12:29:33.740041+00:00"
+    },
+    "anim2d_keyframes": {
+      "asset_id": "anim2d_keyframes",
+      "name": "2D Animation Keyframes",
+      "asset_type": "pose",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\anim2d_keyframes.json",
+      "version": 1,
+      "checksum": "223fc7320b4669dd",
+      "dependencies": [],
+      "tags": [
+        "animation",
+        "2d"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.660213+00:00"
+    },
+    "anim2d_preview_svg": {
+      "asset_id": "anim2d_preview_svg",
+      "name": "2D Motion Arc Preview SVG",
+      "asset_type": "pose",
+      "format": "svg",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\anim2d_preview.svg",
+      "version": 1,
+      "checksum": "2db6685ef1477bd7",
+      "dependencies": [],
+      "tags": [
+        "animation",
+        "2d",
+        "preview"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.664739+00:00"
+    },
+    "viseme_cues": {
+      "asset_id": "viseme_cues",
+      "name": "Lip Sync Viseme Cues",
+      "asset_type": "pose",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\viseme_cues.json",
+      "version": 1,
+      "checksum": "34783395a0267500",
+      "dependencies": [],
+      "tags": [
+        "post_audio",
+        "lip_sync"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.678407+00:00"
+    },
+    "cinematography_plan": {
+      "asset_id": "cinematography_plan",
+      "name": "Cinematography Plan",
+      "asset_type": "lighting",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\cinematography_plan.json",
+      "version": 1,
+      "checksum": "4f702e4ba5a084c4",
+      "dependencies": [],
+      "tags": [
+        "visual_fx",
+        "cinematography"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.691470+00:00"
+    },
+    "dialogue_script": {
+      "asset_id": "dialogue_script",
+      "name": "Voice & Dialogue Script",
+      "asset_type": "sfx",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\dialogue_script.json",
+      "version": 1,
+      "checksum": "aca4c8e2c64bf26b",
+      "dependencies": [],
+      "tags": [
+        "post_audio",
+        "dialogue"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.699700+00:00"
+    },
+    "subtitles_srt": {
+      "asset_id": "subtitles_srt",
+      "name": "Timed Subtitles SRT",
+      "asset_type": "script",
+      "format": "srt",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\subtitles.srt",
+      "version": 1,
+      "checksum": "22c75398c9cb4c2f",
+      "dependencies": [],
+      "tags": [
+        "post_audio",
+        "subtitles"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.746552+00:00"
+    },
+    "sound_mix_sheet": {
+      "asset_id": "sound_mix_sheet",
+      "name": "Sound Design Mix Sheet",
+      "asset_type": "sfx",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\sound_mix_sheet.json",
+      "version": 1,
+      "checksum": "371592017756399f",
+      "dependencies": [],
+      "tags": [
+        "post_audio",
+        "sound_design"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.751062+00:00"
+    },
+    "music_score_plan": {
+      "asset_id": "music_score_plan",
+      "name": "Music Score Plan",
+      "asset_type": "music",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\music_score_plan.json",
+      "version": 1,
+      "checksum": "f0db7fadbd4d476a",
+      "dependencies": [],
+      "tags": [
+        "post_audio",
+        "music"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.759654+00:00"
+    },
+    "vfx_shot_sheet": {
+      "asset_id": "vfx_shot_sheet",
+      "name": "VFX Shot Sheet",
+      "asset_type": "lighting",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\vfx_shot_sheet.json",
+      "version": 1,
+      "checksum": "1c04c7873b4fd836",
+      "dependencies": [],
+      "tags": [
+        "visual_fx",
+        "vfx"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.767191+00:00"
+    },
+    "color_grade_spec": {
+      "asset_id": "color_grade_spec",
+      "name": "Color Grading Spec",
+      "asset_type": "lighting",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\color_grade_spec.json",
+      "version": 1,
+      "checksum": "65593ac394dddf62",
+      "dependencies": [],
+      "tags": [
+        "post_audio",
+        "color_grading"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.777271+00:00"
+    },
+    "studio_look_cube": {
+      "asset_id": "studio_look_cube",
+      "name": "Studio Look 3D LUT",
+      "asset_type": "lighting",
+      "format": "cube",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\studio_look.cube",
+      "version": 1,
+      "checksum": "18ae202fc4e85409",
+      "dependencies": [],
+      "tags": [
+        "post_audio",
+        "color_grading",
+        "lut"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.780309+00:00"
+    },
+    "timeline_edl": {
+      "asset_id": "timeline_edl",
+      "name": "Timeline EDL JSON",
+      "asset_type": "project",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\timeline_edl.json",
+      "version": 1,
+      "checksum": "535452173e40faa6",
+      "dependencies": [],
+      "tags": [
+        "post_audio",
+        "editing"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.832501+00:00"
+    },
+    "timeline_edl_cmx": {
+      "asset_id": "timeline_edl_cmx",
+      "name": "CMX 3600 Timeline EDL",
+      "asset_type": "project",
+      "format": "edl",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\timeline.edl",
+      "version": 1,
+      "checksum": "d94407e9571df9c5",
+      "dependencies": [],
+      "tags": [
+        "post_audio",
+        "editing",
+        "edl"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:34.847987+00:00"
+    },
+    "qa_report": {
+      "asset_id": "qa_report",
+      "name": "Quality Control Report",
+      "asset_type": "project",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\qa_report.json",
+      "version": 3,
+      "checksum": "7205a00676ff1b66",
+      "dependencies": [],
+      "tags": [
+        "studio_ops",
+        "qa"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T12:29:34.125956+00:00"
+    },
+    "audio_voice": {
+      "asset_id": "audio_voice",
+      "name": "Voice Narration",
+      "asset_type": "sfx",
+      "format": "wav",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\audio\\voice_master.wav",
+      "version": 3,
+      "checksum": "eb3c7ed46fc00858",
+      "dependencies": [],
+      "tags": [
+        "edge_tts"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T12:30:00.829050+00:00"
+    },
+    "audio_music": {
+      "asset_id": "audio_music",
+      "name": "Music Score Bed",
+      "asset_type": "music",
+      "format": "wav",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\audio\\music_bed.wav",
+      "version": 1,
+      "checksum": "194d540425ec3bea",
+      "dependencies": [],
+      "tags": [],
+      "approved": true,
+      "created_at": "2026-11-28T04:57:49.331051+00:00"
+    },
+    "audio_master": {
+      "asset_id": "audio_master",
+      "name": "Master Mix (-14 LUFS)",
+      "asset_type": "music",
+      "format": "wav",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\audio\\master_audio.wav",
+      "version": 3,
+      "checksum": "722d67cc3f0a6e66",
+      "dependencies": [
+        "audio_voice",
+        "audio_music"
+      ],
+      "tags": [],
+      "approved": true,
+      "created_at": "2026-11-28T12:30:00.892222+00:00"
+    },
+    "final_master_video": {
+      "asset_id": "final_master_video",
+      "name": "Pip the Paper Fox & the Clockwork Moon Master MP4",
+      "asset_type": "video",
+      "format": "mp4",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\demo_a_2d_cartoon_final.mp4",
+      "version": 3,
+      "checksum": "b66c4c0b2e7fb9be",
+      "dependencies": [
+        "audio_master"
+      ],
+      "tags": [
+        "2d_cartoon",
+        "preview"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T12:34:25.375535+00:00"
+    }
+  },
+  "stage_status": {
+    "creative_direction": "completed",
+    "storytelling": "completed",
+    "brief_and_script": "completed",
+    "character_design": "completed",
+    "environment_design": "completed",
+    "storyboard": "completed",
+    "preproduction_design": "completed",
+    "character_consistency": "completed",
+    "resource_management": "completed",
+    "continuity_lock": "completed",
+    "animation_2d": "completed",
+    "lip_sync": "completed",
+    "cinematography": "completed",
+    "animation_and_camera": "completed",
+    "voice_dialogue": "completed",
+    "sound_design": "completed",
+    "music_scoring": "completed",
+    "audio_production": "completed",
+    "vfx": "completed",
+    "color_grading": "completed",
+    "vfx_and_lighting": "completed",
+    "video_editing": "completed",
+    "editorial_and_mastering": "completed",
+    "quality_control": "completed",
+    "qa_verification": "completed"
+  },
+  "agent_results": [
+    {
+      "agent_id": "creative_director",
+      "task_id": "creative_director_02cfe37d",
+      "status": "success",
+      "summary": "Planned 2d_cartoon production (bold_2d_cel_cartoon) with 19 agents and complexity 5/10.",
+      "outputs": {
+        "plan": {
+          "project_id": "demo_a_2d_cartoon",
+          "title": "Pip the Paper Fox & the Clockwork Moon",
+          "detected_workflow": "2d_cartoon",
+          "visual_style": "bold_2d_cel_cartoon",
+          "complexity_score": 5,
+          "selected_agents": [
+            "creative_director",
+            "storytelling",
+            "character_design",
+            "character_consistency",
+            "environment_design",
+            "storyboard",
+            "cinematography",
+            "cartoon",
+            "animation_2d",
+            "sound_design",
+            "voice_dialogue",
+            "lip_sync",
+            "video_editing",
+            "compositing",
+            "color_grading",
+            "rendering",
+            "resource_management",
+            "quality_control",
+            "publishing_export"
+          ],
+          "selected_skills": [
+            "story-structuring",
+            "character-turnaround",
+            "visual-storyboard",
+            "ffmpeg-mastering"
+          ],
+          "selected_integrations": [
+            "ffmpeg",
+            "pillow",
+            "svg",
+            "edge_tts"
+          ],
+          "stages": [
+            {
+              "stage": "preproduction",
+              "agents": [
+                "creative_director",
+                "storytelling",
+                "character_design",
+                "character_consistency",
+                "environment_design",
+                "storyboard"
+              ]
+            },
+            {
+              "stage": "animation",
+              "agents": [
+                "cartoon",
+                "animation_2d"
+              ]
+            },
+            {
+              "stage": "vfx_camera",
+              "agents": [
+                "cinematography"
+              ]
+            },
+            {
+              "stage": "post_audio",
+              "agents": [
+                "sound_design",
+                "voice_dialogue",
+                "lip_sync",
+                "video_editing",
+                "compositing",
+                "color_grading",
+                "rendering"
+              ]
+            },
+            {
+              "stage": "studio_ops",
+              "agents": [
+                "resource_management",
+                "quality_control",
+                "publishing_export"
+              ]
+            }
+          ],
+          "created_at": "2026-11-28T04:57:34.225821+00:00"
+        },
+        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\production_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\production_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0097
+    },
+    {
+      "agent_id": "storytelling",
+      "task_id": "storytelling_8b715bf0",
+      "status": "success",
+      "summary": "Authored 3 scenes and 6 shots totaling 30.0s.",
+      "outputs": {
+        "scene_count": 3,
+        "shot_count": 6,
+        "script_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\script.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\script.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\script.md"
+      ],
+      "errors": [],
+      "duration_sec": 0.0157
+    },
+    {
+      "agent_id": "character_design",
+      "task_id": "character_design_2e976859",
+      "status": "success",
+      "summary": "Designed 2 character bibles with SVG turnaround sheets.",
+      "outputs": {
+        "characters": [
+          "pip",
+          "narrator"
+        ],
+        "character_bibles_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\character_bibles.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\pip_turnaround.svg",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\narrator_turnaround.svg",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\character_bibles.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0893
+    },
+    {
+      "agent_id": "environment_design",
+      "task_id": "environment_design_ceb5372f",
+      "status": "success",
+      "summary": "Designed 3 environment color scripts and parallax layout SVG.",
+      "outputs": {
+        "environments": [
+          "luminous_workshop",
+          "kinetic_sky_corridor",
+          "golden_horizon_overlook"
+        ],
+        "spec_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\environment_specs.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\environment_specs.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\environment_layout.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0262
+    },
+    {
+      "agent_id": "storyboard",
+      "task_id": "storyboard_0e3e774a",
+      "status": "success",
+      "summary": "Rendered 6-panel storyboard PNG (1248x660).",
+      "outputs": {
+        "storyboard_png": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\storyboard.png",
+        "storyboard_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\storyboard.json",
+        "panel_count": 6
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\storyboard.png",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\storyboard.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.2346
+    },
+    {
+      "agent_id": "character_consistency",
+      "task_id": "character_consistency_69391787",
+      "status": "success",
+      "summary": "Locked identity hashes for 2 characters (valid=True, unmapped=0).",
+      "outputs": {
+        "project_id": "demo_a_2d_cartoon",
+        "validation": {
+          "valid": true,
+          "character_count": 2,
+          "issues": []
+        },
+        "repaired_characters": [],
+        "unmapped_shot_references": [],
+        "locks": {
+          "pip": {
+            "name": "Pip",
+            "consistency_hash": "41e1e52322fd",
+            "locked_palette_hex": [
+              "#2563EB",
+              "#F59E0B",
+              "#10B981",
+              "#1E293B",
+              "#F8FAFC"
+            ],
+            "proportions": {
+              "head_to_body": 0.25,
+              "shoulder_width": 0.34,
+              "eye_scale": 1.25
+            },
+            "proportion_tolerance_pct": 5.0,
+            "max_palette_delta_e": 3.0
+          },
+          "narrator": {
+            "name": "Narrator",
+            "consistency_hash": "cff75627937d",
+            "locked_palette_hex": [
+              "#EC4899",
+              "#8B5CF6",
+              "#06B6D4",
+              "#0F172A",
+              "#F1F5F9"
+            ],
+            "proportions": {
+              "head_to_body": 0.25,
+              "shoulder_width": 0.34,
+              "eye_scale": 1.25
+            },
+            "proportion_tolerance_pct": 5.0,
+            "max_palette_delta_e": 3.0
+          }
+        }
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\continuity_lock.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0113
+    },
+    {
+      "agent_id": "resource_management",
+      "task_id": "resource_management_e29bcb58",
+      "status": "success",
+      "summary": "Profiled host (8 cores, 704 MB avail RAM): max_workers=1.",
+      "outputs": {
+        "requested_tier": "preview",
+        "effective_concurrency": 1,
+        "system_snapshot": {
+          "cpu_cores": 8,
+          "total_ram_mb": 7987,
+          "available_ram_mb": 704,
+          "disk_free_gb": 10.24,
+          "recommended_tier": "standard",
+          "max_render_workers": 1,
+          "queue": []
+        }
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\resource_telemetry.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0129
+    },
+    {
+      "agent_id": "animation_2d",
+      "task_id": "animation_2d_fc09b144",
+      "status": "success",
+      "summary": "Generated 2D bezier keyframe tracks for 6 shots at 15 fps.",
+      "outputs": {
+        "track_count": 6,
+        "keyframes_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\anim2d_keyframes.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\anim2d_keyframes.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\anim2d_preview.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0161
+    },
+    {
+      "agent_id": "lip_sync",
+      "task_id": "lip_sync_fefd8772",
+      "status": "success",
+      "summary": "Generated Preston Blair viseme cue sheets for 4 speaking shots at 15 fps.",
+      "outputs": {
+        "speaking_shot_count": 4,
+        "viseme_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\viseme_cues.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\viseme_cues.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0136
+    },
+    {
+      "agent_id": "cinematography",
+      "task_id": "cinematography_edb4fe41",
+      "status": "success",
+      "summary": "Framed 6 shots with focal lengths, camera moves, and lighting presets.",
+      "outputs": {
+        "shot_count": 6,
+        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\cinematography_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\cinematography_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0133
+    },
+    {
+      "agent_id": "voice_dialogue",
+      "task_id": "voice_dialogue_f2dd21ba",
+      "status": "success",
+      "summary": "Prepared 4 Edge-TTS dialogue lines and exported timed SRT subtitles.",
+      "outputs": {
+        "line_count": 4,
+        "srt_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\subtitles.srt"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\dialogue_script.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\subtitles.srt"
+      ],
+      "errors": [],
+      "duration_sec": 0.0498
+    },
+    {
+      "agent_id": "sound_design",
+      "task_id": "sound_design_8bd5a277",
+      "status": "success",
+      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
+      "outputs": {
+        "cue_count": 12,
+        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\sound_mix_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\sound_mix_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0049
+    },
+    {
+      "agent_id": "music_scoring",
+      "task_id": "music_scoring_64c63d67",
+      "status": "success",
+      "summary": "Composed adaptive 96 BPM score map with 4 dialogue ducking windows.",
+      "outputs": {
+        "bpm": 96,
+        "duck_count": 4,
+        "score_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\music_score_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\music_score_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0077
+    },
+    {
+      "agent_id": "vfx",
+      "task_id": "vfx_a9d85914",
+      "status": "success",
+      "summary": "Built VFX pass specs for 6 shots.",
+      "outputs": {
+        "shot_count": 6,
+        "vfx_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\vfx_shot_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\vfx_shot_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0058
+    },
+    {
+      "agent_id": "color_grading",
+      "task_id": "color_grading_0496fd26",
+      "status": "success",
+      "summary": "Generated warm_filmic_vibrance Rec.709 color grade and 3D .cube LUT.",
+      "outputs": {
+        "look_name": "warm_filmic_vibrance",
+        "cube_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\studio_look.cube"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\color_grade_spec.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\studio_look.cube"
+      ],
+      "errors": [],
+      "duration_sec": 0.0127
+    },
+    {
+      "agent_id": "sound_design",
+      "task_id": "sound_design_8bd5a277",
+      "status": "success",
+      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
+      "outputs": {
+        "cue_count": 12,
+        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\sound_mix_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\sound_mix_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0379
+    },
+    {
+      "agent_id": "video_editing",
+      "task_id": "video_editing_9a0b9d48",
+      "status": "success",
+      "summary": "Edited 6-cut timeline (30.0s @ 15fps) with CMX 3600 EDL.",
+      "outputs": {
+        "cut_count": 6,
+        "total_duration_sec": 30.0,
+        "edl_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\timeline.edl"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\timeline_edl.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\timeline.edl"
+      ],
+      "errors": [],
+      "duration_sec": 0.0257
+    },
+    {
+      "agent_id": "quality_control",
+      "task_id": "quality_control_2bdfacab",
+      "status": "success",
+      "summary": "QA audit completed: score=100.0/100, passed=True (4/4 checks).",
+      "outputs": {
+        "project_id": "demo_a_2d_cartoon",
+        "passed": true,
+        "overall_score": 100.0,
+        "checks": [
+          {
+            "check_name": "timeline_duration_alignment",
+            "passed": true,
+            "score": 100.0,
+            "details": "Scene total 30.00s vs target 30.00s.",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "character_continuity_lock",
+            "passed": true,
+            "score": 100.0,
+            "details": "Characters=2, issues=0",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "asset_file_integrity",
+            "passed": true,
+            "score": 100.0,
+            "details": "Verified 25 registered assets; missing=0.",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "hardware_ram_safety",
+            "passed": true,
+            "score": 100.0,
+            "details": "Tier=preview, concurrency=1, blender_samples=8.",
+            "remediation_agent": null,
+            "remediation_action": null
+          }
+        ],
+        "media_probe": {
+          "registered_assets": 25,
+          "scene_count": 3
+        },
+        "revision_count": 0,
+        "created_at": "2026-11-28T04:57:34.881872+00:00"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\qa_report.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0079
+    },
+    {
+      "agent_id": "creative_director",
+      "task_id": "creative_director_02cfe37d",
+      "status": "success",
+      "summary": "Planned 2d_cartoon production (bold_2d_cel_cartoon) with 19 agents and complexity 5/10.",
+      "outputs": {
+        "plan": {
+          "project_id": "demo_a_2d_cartoon",
+          "title": "Pip the Paper Fox & the Clockwork Moon",
+          "detected_workflow": "2d_cartoon",
+          "visual_style": "bold_2d_cel_cartoon",
+          "complexity_score": 5,
+          "selected_agents": [
+            "creative_director",
+            "storytelling",
+            "character_design",
+            "character_consistency",
+            "environment_design",
+            "storyboard",
+            "cinematography",
+            "cartoon",
+            "animation_2d",
+            "sound_design",
+            "voice_dialogue",
+            "lip_sync",
+            "video_editing",
+            "compositing",
+            "color_grading",
+            "rendering",
+            "resource_management",
+            "quality_control",
+            "publishing_export"
+          ],
+          "selected_skills": [
+            "story-structuring",
+            "character-turnaround",
+            "visual-storyboard",
+            "ffmpeg-mastering"
+          ],
+          "selected_integrations": [
+            "ffmpeg",
+            "pillow",
+            "svg",
+            "edge_tts"
+          ],
+          "stages": [
+            {
+              "stage": "preproduction",
+              "agents": [
+                "creative_director",
+                "storytelling",
+                "character_design",
+                "character_consistency",
+                "environment_design",
+                "storyboard"
+              ]
+            },
+            {
+              "stage": "animation",
+              "agents": [
+                "cartoon",
+                "animation_2d"
+              ]
+            },
+            {
+              "stage": "vfx_camera",
+              "agents": [
+                "cinematography"
+              ]
+            },
+            {
+              "stage": "post_audio",
+              "agents": [
+                "sound_design",
+                "voice_dialogue",
+                "lip_sync",
+                "video_editing",
+                "compositing",
+                "color_grading",
+                "rendering"
+              ]
+            },
+            {
+              "stage": "studio_ops",
+              "agents": [
+                "resource_management",
+                "quality_control",
+                "publishing_export"
+              ]
+            }
+          ],
+          "created_at": "2026-11-28T05:03:11.034159+00:00"
+        },
+        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\production_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\production_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0215
+    },
+    {
+      "agent_id": "storytelling",
+      "task_id": "storytelling_8b715bf0",
+      "status": "success",
+      "summary": "Authored 3 scenes and 6 shots totaling 30.0s.",
+      "outputs": {
+        "scene_count": 3,
+        "shot_count": 6,
+        "script_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\script.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\script.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\script.md"
+      ],
+      "errors": [],
+      "duration_sec": 0.0126
+    },
+    {
+      "agent_id": "character_design",
+      "task_id": "character_design_2e976859",
+      "status": "success",
+      "summary": "Designed 2 character bibles with SVG turnaround sheets.",
+      "outputs": {
+        "characters": [
+          "pip",
+          "narrator"
+        ],
+        "character_bibles_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\character_bibles.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\pip_turnaround.svg",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\narrator_turnaround.svg",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\character_bibles.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.1386
+    },
+    {
+      "agent_id": "environment_design",
+      "task_id": "environment_design_ceb5372f",
+      "status": "success",
+      "summary": "Designed 3 environment color scripts and parallax layout SVG.",
+      "outputs": {
+        "environments": [
+          "luminous_workshop",
+          "kinetic_sky_corridor",
+          "golden_horizon_overlook"
+        ],
+        "spec_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\environment_specs.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\environment_specs.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\environment_layout.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.013
+    },
+    {
+      "agent_id": "storyboard",
+      "task_id": "storyboard_0e3e774a",
+      "status": "success",
+      "summary": "Rendered 6-panel storyboard PNG (1248x660).",
+      "outputs": {
+        "storyboard_png": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\storyboard.png",
+        "storyboard_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\storyboard.json",
+        "panel_count": 6
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\storyboard.png",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\storyboard.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.3326
+    },
+    {
+      "agent_id": "character_consistency",
+      "task_id": "character_consistency_69391787",
+      "status": "success",
+      "summary": "Locked identity hashes for 2 characters (valid=True, unmapped=0).",
+      "outputs": {
+        "project_id": "demo_a_2d_cartoon",
+        "validation": {
+          "valid": true,
+          "character_count": 2,
+          "issues": []
+        },
+        "repaired_characters": [],
+        "unmapped_shot_references": [],
+        "locks": {
+          "pip": {
+            "name": "Pip",
+            "consistency_hash": "41e1e52322fd",
+            "locked_palette_hex": [
+              "#2563EB",
+              "#F59E0B",
+              "#10B981",
+              "#1E293B",
+              "#F8FAFC"
+            ],
+            "proportions": {
+              "head_to_body": 0.25,
+              "shoulder_width": 0.34,
+              "eye_scale": 1.25
+            },
+            "proportion_tolerance_pct": 5.0,
+            "max_palette_delta_e": 3.0
+          },
+          "narrator": {
+            "name": "Narrator",
+            "consistency_hash": "cff75627937d",
+            "locked_palette_hex": [
+              "#EC4899",
+              "#8B5CF6",
+              "#06B6D4",
+              "#0F172A",
+              "#F1F5F9"
+            ],
+            "proportions": {
+              "head_to_body": 0.25,
+              "shoulder_width": 0.34,
+              "eye_scale": 1.25
+            },
+            "proportion_tolerance_pct": 5.0,
+            "max_palette_delta_e": 3.0
+          }
+        }
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\continuity_lock.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0118
+    },
+    {
+      "agent_id": "resource_management",
+      "task_id": "resource_management_e29bcb58",
+      "status": "success",
+      "summary": "Profiled host (8 cores, 609 MB avail RAM): max_workers=1.",
+      "outputs": {
+        "requested_tier": "preview",
+        "effective_concurrency": 1,
+        "system_snapshot": {
+          "cpu_cores": 8,
+          "total_ram_mb": 7987,
+          "available_ram_mb": 609,
+          "disk_free_gb": 10.09,
+          "recommended_tier": "standard",
+          "max_render_workers": 1,
+          "queue": []
+        }
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\resource_telemetry.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0155
+    },
+    {
+      "agent_id": "animation_2d",
+      "task_id": "animation_2d_fc09b144",
+      "status": "success",
+      "summary": "Generated 2D bezier keyframe tracks for 6 shots at 15 fps.",
+      "outputs": {
+        "track_count": 6,
+        "keyframes_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\anim2d_keyframes.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\anim2d_keyframes.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\anim2d_preview.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0189
+    },
+    {
+      "agent_id": "lip_sync",
+      "task_id": "lip_sync_fefd8772",
+      "status": "success",
+      "summary": "Generated Preston Blair viseme cue sheets for 4 speaking shots at 15 fps.",
+      "outputs": {
+        "speaking_shot_count": 4,
+        "viseme_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\viseme_cues.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\viseme_cues.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0072
+    },
+    {
+      "agent_id": "cinematography",
+      "task_id": "cinematography_edb4fe41",
+      "status": "success",
+      "summary": "Framed 6 shots with focal lengths, camera moves, and lighting presets.",
+      "outputs": {
+        "shot_count": 6,
+        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\cinematography_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\cinematography_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0064
+    },
+    {
+      "agent_id": "voice_dialogue",
+      "task_id": "voice_dialogue_f2dd21ba",
+      "status": "success",
+      "summary": "Prepared 4 Edge-TTS dialogue lines and exported timed SRT subtitles.",
+      "outputs": {
+        "line_count": 4,
+        "srt_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\subtitles.srt"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\dialogue_script.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\subtitles.srt"
+      ],
+      "errors": [],
+      "duration_sec": 0.0319
+    },
+    {
+      "agent_id": "sound_design",
+      "task_id": "sound_design_8bd5a277",
+      "status": "success",
+      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
+      "outputs": {
+        "cue_count": 12,
+        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\sound_mix_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\sound_mix_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.009
+    },
+    {
+      "agent_id": "music_scoring",
+      "task_id": "music_scoring_64c63d67",
+      "status": "success",
+      "summary": "Composed adaptive 96 BPM score map with 4 dialogue ducking windows.",
+      "outputs": {
+        "bpm": 96,
+        "duck_count": 4,
+        "score_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\music_score_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\music_score_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.008
+    },
+    {
+      "agent_id": "vfx",
+      "task_id": "vfx_a9d85914",
+      "status": "success",
+      "summary": "Built VFX pass specs for 6 shots.",
+      "outputs": {
+        "shot_count": 6,
+        "vfx_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\vfx_shot_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\vfx_shot_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0055
+    },
+    {
+      "agent_id": "color_grading",
+      "task_id": "color_grading_0496fd26",
+      "status": "success",
+      "summary": "Generated warm_filmic_vibrance Rec.709 color grade and 3D .cube LUT.",
+      "outputs": {
+        "look_name": "warm_filmic_vibrance",
+        "cube_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\studio_look.cube"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\color_grade_spec.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\studio_look.cube"
+      ],
+      "errors": [],
+      "duration_sec": 0.0226
+    },
+    {
+      "agent_id": "sound_design",
+      "task_id": "sound_design_8bd5a277",
+      "status": "success",
+      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
+      "outputs": {
+        "cue_count": 12,
+        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\sound_mix_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\sound_mix_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0115
+    },
+    {
+      "agent_id": "video_editing",
+      "task_id": "video_editing_9a0b9d48",
+      "status": "success",
+      "summary": "Edited 6-cut timeline (30.0s @ 15fps) with CMX 3600 EDL.",
+      "outputs": {
+        "cut_count": 6,
+        "total_duration_sec": 30.0,
+        "edl_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\timeline.edl"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\timeline_edl.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\timeline.edl"
+      ],
+      "errors": [],
+      "duration_sec": 0.0532
+    },
+    {
+      "agent_id": "quality_control",
+      "task_id": "quality_control_2bdfacab",
+      "status": "success",
+      "summary": "QA audit completed: score=100.0/100, passed=True (4/4 checks).",
+      "outputs": {
+        "project_id": "demo_a_2d_cartoon",
+        "passed": true,
+        "overall_score": 100.0,
+        "checks": [
+          {
+            "check_name": "timeline_duration_alignment",
+            "passed": true,
+            "score": 100.0,
+            "details": "Scene total 30.00s vs target 30.00s.",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "character_continuity_lock",
+            "passed": true,
+            "score": 100.0,
+            "details": "Characters=2, issues=0",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "asset_file_integrity",
+            "passed": true,
+            "score": 100.0,
+            "details": "Verified 30 registered assets; missing=0.",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "hardware_ram_safety",
+            "passed": true,
+            "score": 100.0,
+            "details": "Tier=preview, concurrency=1, blender_samples=8.",
+            "remediation_agent": null,
+            "remediation_action": null
+          }
+        ],
+        "media_probe": {
+          "registered_assets": 30,
+          "scene_count": 3
+        },
+        "revision_count": 2,
+        "created_at": "2026-11-28T05:03:12.046913+00:00"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\qa_report.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0287
+    },
+    {
+      "agent_id": "creative_director",
+      "task_id": "creative_director_02cfe37d",
+      "status": "success",
+      "summary": "Planned 2d_cartoon production (bold_2d_cel_cartoon) with 19 agents and complexity 5/10.",
+      "outputs": {
+        "plan": {
+          "project_id": "demo_a_2d_cartoon",
+          "title": "Pip the Paper Fox & the Clockwork Moon",
+          "detected_workflow": "2d_cartoon",
+          "visual_style": "bold_2d_cel_cartoon",
+          "complexity_score": 5,
+          "selected_agents": [
+            "creative_director",
+            "storytelling",
+            "character_design",
+            "character_consistency",
+            "environment_design",
+            "storyboard",
+            "cinematography",
+            "cartoon",
+            "animation_2d",
+            "sound_design",
+            "voice_dialogue",
+            "lip_sync",
+            "video_editing",
+            "compositing",
+            "color_grading",
+            "rendering",
+            "resource_management",
+            "quality_control",
+            "publishing_export"
+          ],
+          "selected_skills": [
+            "story-structuring",
+            "character-turnaround",
+            "visual-storyboard",
+            "ffmpeg-mastering"
+          ],
+          "selected_integrations": [
+            "ffmpeg",
+            "pillow",
+            "svg",
+            "edge_tts"
+          ],
+          "stages": [
+            {
+              "stage": "preproduction",
+              "agents": [
+                "creative_director",
+                "storytelling",
+                "character_design",
+                "character_consistency",
+                "environment_design",
+                "storyboard"
+              ]
+            },
+            {
+              "stage": "animation",
+              "agents": [
+                "cartoon",
+                "animation_2d"
+              ]
+            },
+            {
+              "stage": "vfx_camera",
+              "agents": [
+                "cinematography"
+              ]
+            },
+            {
+              "stage": "post_audio",
+              "agents": [
+                "sound_design",
+                "voice_dialogue",
+                "lip_sync",
+                "video_editing",
+                "compositing",
+                "color_grading",
+                "rendering"
+              ]
+            },
+            {
+              "stage": "studio_ops",
+              "agents": [
+                "resource_management",
+                "quality_control",
+                "publishing_export"
+              ]
+            }
+          ],
+          "created_at": "2026-11-28T12:29:32.828559+00:00"
+        },
+        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\production_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\production_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0655
+    },
+    {
+      "agent_id": "storytelling",
+      "task_id": "storytelling_8b715bf0",
+      "status": "success",
+      "summary": "Authored 3 scenes and 6 shots totaling 30.0s.",
+      "outputs": {
+        "scene_count": 3,
+        "shot_count": 6,
+        "script_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\script.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\script.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\script.md"
+      ],
+      "errors": [],
+      "duration_sec": 0.098
+    },
+    {
+      "agent_id": "character_design",
+      "task_id": "character_design_2e976859",
+      "status": "success",
+      "summary": "Designed 2 character bibles with SVG turnaround sheets.",
+      "outputs": {
+        "characters": [
+          "pip",
+          "narrator"
+        ],
+        "character_bibles_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\character_bibles.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\pip_turnaround.svg",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\narrator_turnaround.svg",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\character_bibles.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0626
+    },
+    {
+      "agent_id": "environment_design",
+      "task_id": "environment_design_ceb5372f",
+      "status": "success",
+      "summary": "Designed 3 environment color scripts and parallax layout SVG.",
+      "outputs": {
+        "environments": [
+          "luminous_workshop",
+          "kinetic_sky_corridor",
+          "golden_horizon_overlook"
+        ],
+        "spec_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\environment_specs.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\environment_specs.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\environment_layout.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0333
+    },
+    {
+      "agent_id": "storyboard",
+      "task_id": "storyboard_0e3e774a",
+      "status": "success",
+      "summary": "Rendered 6-panel storyboard PNG (1248x660).",
+      "outputs": {
+        "storyboard_png": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\storyboard.png",
+        "storyboard_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\storyboard.json",
+        "panel_count": 6
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\storyboard.png",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\storyboard.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.4627
+    },
+    {
+      "agent_id": "character_consistency",
+      "task_id": "character_consistency_69391787",
+      "status": "success",
+      "summary": "Locked identity hashes for 2 characters (valid=True, unmapped=0).",
+      "outputs": {
+        "project_id": "demo_a_2d_cartoon",
+        "validation": {
+          "valid": true,
+          "character_count": 2,
+          "issues": []
+        },
+        "repaired_characters": [],
+        "unmapped_shot_references": [],
+        "locks": {
+          "pip": {
+            "name": "Pip",
+            "consistency_hash": "41e1e52322fd",
+            "locked_palette_hex": [
+              "#2563EB",
+              "#F59E0B",
+              "#10B981",
+              "#1E293B",
+              "#F8FAFC"
+            ],
+            "proportions": {
+              "head_to_body": 0.25,
+              "shoulder_width": 0.34,
+              "eye_scale": 1.25
+            },
+            "proportion_tolerance_pct": 5.0,
+            "max_palette_delta_e": 3.0
+          },
+          "narrator": {
+            "name": "Narrator",
+            "consistency_hash": "cff75627937d",
+            "locked_palette_hex": [
+              "#EC4899",
+              "#8B5CF6",
+              "#06B6D4",
+              "#0F172A",
+              "#F1F5F9"
+            ],
+            "proportions": {
+              "head_to_body": 0.25,
+              "shoulder_width": 0.34,
+              "eye_scale": 1.25
+            },
+            "proportion_tolerance_pct": 5.0,
+            "max_palette_delta_e": 3.0
+          }
+        }
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\continuity_lock.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0601
+    },
+    {
+      "agent_id": "resource_management",
+      "task_id": "resource_management_e29bcb58",
+      "status": "success",
+      "summary": "Profiled host (8 cores, 597 MB avail RAM): max_workers=1.",
+      "outputs": {
+        "requested_tier": "preview",
+        "effective_concurrency": 1,
+        "system_snapshot": {
+          "cpu_cores": 8,
+          "total_ram_mb": 7987,
+          "available_ram_mb": 597,
+          "disk_free_gb": 12.14,
+          "recommended_tier": "standard",
+          "max_render_workers": 1,
+          "queue": []
+        }
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\resource_telemetry.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0364
+    },
+    {
+      "agent_id": "animation_2d",
+      "task_id": "animation_2d_fc09b144",
+      "status": "success",
+      "summary": "Generated 2D bezier keyframe tracks for 6 shots at 15 fps.",
+      "outputs": {
+        "track_count": 6,
+        "keyframes_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\anim2d_keyframes.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\anim2d_keyframes.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\anim2d_preview.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0647
+    },
+    {
+      "agent_id": "lip_sync",
+      "task_id": "lip_sync_fefd8772",
+      "status": "success",
+      "summary": "Generated Preston Blair viseme cue sheets for 4 speaking shots at 15 fps.",
+      "outputs": {
+        "speaking_shot_count": 4,
+        "viseme_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\viseme_cues.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\viseme_cues.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0216
+    },
+    {
+      "agent_id": "cinematography",
+      "task_id": "cinematography_edb4fe41",
+      "status": "success",
+      "summary": "Framed 6 shots with focal lengths, camera moves, and lighting presets.",
+      "outputs": {
+        "shot_count": 6,
+        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\cinematography_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\cinematography_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0133
+    },
+    {
+      "agent_id": "voice_dialogue",
+      "task_id": "voice_dialogue_f2dd21ba",
+      "status": "success",
+      "summary": "Prepared 4 Edge-TTS dialogue lines and exported timed SRT subtitles.",
+      "outputs": {
+        "line_count": 4,
+        "srt_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\subtitles.srt"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\dialogue_script.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\subtitles.srt"
+      ],
+      "errors": [],
+      "duration_sec": 0.0307
+    },
+    {
+      "agent_id": "sound_design",
+      "task_id": "sound_design_8bd5a277",
+      "status": "success",
+      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
+      "outputs": {
+        "cue_count": 12,
+        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\sound_mix_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\sound_mix_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0163
+    },
+    {
+      "agent_id": "music_scoring",
+      "task_id": "music_scoring_64c63d67",
+      "status": "success",
+      "summary": "Composed adaptive 96 BPM score map with 4 dialogue ducking windows.",
+      "outputs": {
+        "bpm": 96,
+        "duck_count": 4,
+        "score_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\music_score_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\music_score_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0333
+    },
+    {
+      "agent_id": "vfx",
+      "task_id": "vfx_a9d85914",
+      "status": "success",
+      "summary": "Built VFX pass specs for 6 shots.",
+      "outputs": {
+        "shot_count": 6,
+        "vfx_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\vfx_shot_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\vfx_shot_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0241
+    },
+    {
+      "agent_id": "color_grading",
+      "task_id": "color_grading_0496fd26",
+      "status": "success",
+      "summary": "Generated warm_filmic_vibrance Rec.709 color grade and 3D .cube LUT.",
+      "outputs": {
+        "look_name": "warm_filmic_vibrance",
+        "cube_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\studio_look.cube"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\color_grade_spec.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\studio_look.cube"
+      ],
+      "errors": [],
+      "duration_sec": 0.0239
+    },
+    {
+      "agent_id": "sound_design",
+      "task_id": "sound_design_8bd5a277",
+      "status": "success",
+      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
+      "outputs": {
+        "cue_count": 12,
+        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\sound_mix_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\sound_mix_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0121
+    },
+    {
+      "agent_id": "video_editing",
+      "task_id": "video_editing_9a0b9d48",
+      "status": "success",
+      "summary": "Edited 6-cut timeline (30.0s @ 15fps) with CMX 3600 EDL.",
+      "outputs": {
+        "cut_count": 6,
+        "total_duration_sec": 30.0,
+        "edl_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\timeline.edl"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\timeline_edl.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\assets\\timeline.edl"
+      ],
+      "errors": [],
+      "duration_sec": 0.029
+    },
+    {
+      "agent_id": "quality_control",
+      "task_id": "quality_control_2bdfacab",
+      "status": "success",
+      "summary": "QA audit completed: score=100.0/100, passed=True (4/4 checks).",
+      "outputs": {
+        "project_id": "demo_a_2d_cartoon",
+        "passed": true,
+        "overall_score": 100.0,
+        "checks": [
+          {
+            "check_name": "timeline_duration_alignment",
+            "passed": true,
+            "score": 100.0,
+            "details": "Scene total 30.00s vs target 30.00s.",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "character_continuity_lock",
+            "passed": true,
+            "score": 100.0,
+            "details": "Characters=2, issues=0",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "asset_file_integrity",
+            "passed": true,
+            "score": 100.0,
+            "details": "Verified 30 registered assets; missing=0.",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "hardware_ram_safety",
+            "passed": true,
+            "score": 100.0,
+            "details": "Tier=preview, concurrency=1, blender_samples=8.",
+            "remediation_agent": null,
+            "remediation_action": null
+          }
+        ],
+        "media_probe": {
+          "registered_assets": 30,
+          "scene_count": 3
+        },
+        "revision_count": 4,
+        "created_at": "2026-11-28T12:29:34.111619+00:00"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\qa_report.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0217
+    }
+  ],
+  "qa_reports": [
+    {
+      "project_id": "demo_a_2d_cartoon",
+      "passed": true,
+      "overall_score": 100.0,
+      "checks": [
+        {
+          "check_name": "timeline_duration_alignment",
+          "passed": true,
+          "score": 100.0,
+          "details": "Scene total 30.00s vs target 30.00s.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "character_continuity_lock",
+          "passed": true,
+          "score": 100.0,
+          "details": "Characters=2, issues=0",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "asset_file_integrity",
+          "passed": true,
+          "score": 100.0,
+          "details": "Verified 25 registered assets; missing=0.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "hardware_ram_safety",
+          "passed": true,
+          "score": 100.0,
+          "details": "Tier=preview, concurrency=1, blender_samples=8.",
+          "remediation_agent": null,
+          "remediation_action": null
+        }
+      ],
+      "media_probe": {
+        "registered_assets": 25,
+        "scene_count": 3
+      },
+      "revision_count": 0,
+      "created_at": "2026-11-28T04:57:34.881872+00:00"
+    },
+    {
+      "project_id": "demo_a_2d_cartoon",
+      "passed": true,
+      "overall_score": 100.0,
+      "checks": [
+        {
+          "check_name": "container_and_stream_integrity",
+          "passed": true,
+          "score": 100.0,
+          "details": "MP4 valid (854x480, codec=h264, size=2263012B)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "duration_and_fps_accuracy",
+          "passed": true,
+          "score": 100.0,
+          "details": "duration=30.00s (target=30.0), fps=15.00",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "brightness_and_exposure",
+          "passed": true,
+          "score": 100.0,
+          "details": "Mean luma=52.93 (allowed [18.0, 238.0])",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "contrast_dynamic_range",
+          "passed": true,
+          "score": 100.0,
+          "details": "Luma std-dev=48.94 (min=14.0)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "frame_sharpness",
+          "passed": true,
+          "score": 100.0,
+          "details": "Laplacian variance=830.57 (min=25.0)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "motion_continuity",
+          "passed": true,
+          "score": 100.0,
+          "details": "Mean frame-to-frame delta=1.732 (min=0.25)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "transition_detection",
+          "passed": true,
+          "score": 100.0,
+          "details": "Sampled 10 frame anchors; detected 1 shot transitions.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "character_palette_consistency",
+          "passed": true,
+          "score": 100.0,
+          "details": "CharacterBible palette presence=0.919 (min=0.55)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "audio_presence_and_levels",
+          "passed": true,
+          "score": 100.0,
+          "details": "RMS=-13.75 dBFS, non_silent_ratio=1.000",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "audio_clipping_and_av_sync",
+          "passed": true,
+          "score": 100.0,
+          "details": "clipped_ratio=0.00000, audio_dur=29.98s, video_dur=30.00s, drift=0.023s",
+          "remediation_agent": null,
+          "remediation_action": null
+        }
+      ],
+      "media_probe": {
+        "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\demo_a_2d_cartoon_final.mp4",
+        "exists": true,
+        "file_size": 2263012,
+        "duration": 30.0,
+        "width": 854,
+        "height": 480,
+        "fps": 15.0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_video": true,
+        "has_audio": true,
+        "probe_tool": "ffmpeg",
+        "total_frames": 450,
+        "fps_cap": 15.0,
+        "sampled_frames": 10,
+        "mean_brightness": 52.93,
+        "mean_contrast": 48.94,
+        "mean_sharpness": 830.57,
+        "mean_motion_delta": 1.732,
+        "max_motion_delta": 2.641,
+        "transitions_detected": 1,
+        "palette_match_ratio": 0.919,
+        "audio_metrics": {
+          "valid": true,
+          "duration_sec": 29.977,
+          "sample_rate": 22050,
+          "rms_db": -13.75,
+          "peak_amplitude": 0.9142,
+          "clipped_ratio": 0.0,
+          "non_silent_ratio": 1.0
+        }
+      },
+      "revision_count": 0,
+      "created_at": "2026-11-28T05:00:26.590220+00:00"
+    },
+    {
+      "project_id": "demo_a_2d_cartoon",
+      "passed": true,
+      "overall_score": 100.0,
+      "checks": [
+        {
+          "check_name": "timeline_duration_alignment",
+          "passed": true,
+          "score": 100.0,
+          "details": "Scene total 30.00s vs target 30.00s.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "character_continuity_lock",
+          "passed": true,
+          "score": 100.0,
+          "details": "Characters=2, issues=0",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "asset_file_integrity",
+          "passed": true,
+          "score": 100.0,
+          "details": "Verified 30 registered assets; missing=0.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "hardware_ram_safety",
+          "passed": true,
+          "score": 100.0,
+          "details": "Tier=preview, concurrency=1, blender_samples=8.",
+          "remediation_agent": null,
+          "remediation_action": null
+        }
+      ],
+      "media_probe": {
+        "registered_assets": 30,
+        "scene_count": 3
+      },
+      "revision_count": 2,
+      "created_at": "2026-11-28T05:03:12.046913+00:00"
+    },
+    {
+      "project_id": "demo_a_2d_cartoon",
+      "passed": true,
+      "overall_score": 100.0,
+      "checks": [
+        {
+          "check_name": "container_and_stream_integrity",
+          "passed": true,
+          "score": 100.0,
+          "details": "MP4 valid (854x480, codec=h264, size=2260290B)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "duration_and_fps_accuracy",
+          "passed": true,
+          "score": 100.0,
+          "details": "duration=30.00s (target=30.0), fps=15.00",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "brightness_and_exposure",
+          "passed": true,
+          "score": 100.0,
+          "details": "Mean luma=52.92 (allowed [18.0, 238.0])",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "contrast_dynamic_range",
+          "passed": true,
+          "score": 100.0,
+          "details": "Luma std-dev=48.94 (min=14.0)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "frame_sharpness",
+          "passed": true,
+          "score": 100.0,
+          "details": "Laplacian variance=831.10 (min=25.0)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "motion_continuity",
+          "passed": true,
+          "score": 100.0,
+          "details": "Mean frame-to-frame delta=1.737 (min=0.25)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "transition_detection",
+          "passed": true,
+          "score": 100.0,
+          "details": "Sampled 10 frame anchors; detected 1 shot transitions.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "character_palette_consistency",
+          "passed": true,
+          "score": 100.0,
+          "details": "CharacterBible palette presence=0.918 (min=0.55)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "audio_presence_and_levels",
+          "passed": true,
+          "score": 100.0,
+          "details": "RMS=-13.74 dBFS, non_silent_ratio=1.000",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "audio_clipping_and_av_sync",
+          "passed": true,
+          "score": 100.0,
+          "details": "clipped_ratio=0.00000, audio_dur=29.98s, video_dur=30.00s, drift=0.023s",
+          "remediation_agent": null,
+          "remediation_action": null
+        }
+      ],
+      "media_probe": {
+        "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\demo_a_2d_cartoon_final.mp4",
+        "exists": true,
+        "file_size": 2260290,
+        "duration": 30.0,
+        "width": 854,
+        "height": 480,
+        "fps": 15.0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_video": true,
+        "has_audio": true,
+        "probe_tool": "ffmpeg",
+        "total_frames": 450,
+        "fps_cap": 15.0,
+        "sampled_frames": 10,
+        "mean_brightness": 52.92,
+        "mean_contrast": 48.94,
+        "mean_sharpness": 831.1,
+        "mean_motion_delta": 1.737,
+        "max_motion_delta": 2.615,
+        "transitions_detected": 1,
+        "palette_match_ratio": 0.918,
+        "audio_metrics": {
+          "valid": true,
+          "duration_sec": 29.977,
+          "sample_rate": 22050,
+          "rms_db": -13.74,
+          "peak_amplitude": 0.9094,
+          "clipped_ratio": 0.0,
+          "non_silent_ratio": 1.0
+        }
+      },
+      "revision_count": 0,
+      "created_at": "2026-11-28T05:10:56.842225+00:00"
+    },
+    {
+      "project_id": "demo_a_2d_cartoon",
+      "passed": true,
+      "overall_score": 100.0,
+      "checks": [
+        {
+          "check_name": "timeline_duration_alignment",
+          "passed": true,
+          "score": 100.0,
+          "details": "Scene total 30.00s vs target 30.00s.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "character_continuity_lock",
+          "passed": true,
+          "score": 100.0,
+          "details": "Characters=2, issues=0",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "asset_file_integrity",
+          "passed": true,
+          "score": 100.0,
+          "details": "Verified 30 registered assets; missing=0.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "hardware_ram_safety",
+          "passed": true,
+          "score": 100.0,
+          "details": "Tier=preview, concurrency=1, blender_samples=8.",
+          "remediation_agent": null,
+          "remediation_action": null
+        }
+      ],
+      "media_probe": {
+        "registered_assets": 30,
+        "scene_count": 3
+      },
+      "revision_count": 4,
+      "created_at": "2026-11-28T12:29:34.111619+00:00"
+    },
+    {
+      "project_id": "demo_a_2d_cartoon",
+      "passed": true,
+      "overall_score": 100.0,
+      "checks": [
+        {
+          "check_name": "container_and_stream_integrity",
+          "passed": true,
+          "score": 100.0,
+          "details": "MP4 valid (854x480, codec=h264, size=2260629B)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "duration_and_fps_accuracy",
+          "passed": true,
+          "score": 100.0,
+          "details": "duration=30.00s (target=30.0), fps=15.00",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "brightness_and_exposure",
+          "passed": true,
+          "score": 100.0,
+          "details": "Mean luma=52.92 (allowed [18.0, 238.0])",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "contrast_dynamic_range",
+          "passed": true,
+          "score": 100.0,
+          "details": "Luma std-dev=48.94 (min=14.0)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "frame_sharpness",
+          "passed": true,
+          "score": 100.0,
+          "details": "Laplacian variance=831.02 (min=25.0)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "motion_continuity",
+          "passed": true,
+          "score": 100.0,
+          "details": "Mean frame-to-frame delta=1.737 (min=0.25)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "transition_detection",
+          "passed": true,
+          "score": 100.0,
+          "details": "Sampled 10 frame anchors; detected 1 shot transitions.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "character_palette_consistency",
+          "passed": true,
+          "score": 100.0,
+          "details": "CharacterBible palette presence=0.918 (min=0.55)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "audio_presence_and_levels",
+          "passed": true,
+          "score": 100.0,
+          "details": "RMS=-13.75 dBFS, non_silent_ratio=1.000",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "audio_clipping_and_av_sync",
+          "passed": true,
+          "score": 100.0,
+          "details": "clipped_ratio=0.00000, audio_dur=29.98s, video_dur=30.00s, drift=0.023s",
+          "remediation_agent": null,
+          "remediation_action": null
+        }
+      ],
+      "media_probe": {
+        "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\demo_a_2d_cartoon_final.mp4",
+        "exists": true,
+        "file_size": 2260629,
+        "duration": 30.0,
+        "width": 854,
+        "height": 480,
+        "fps": 15.0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_video": true,
+        "has_audio": true,
+        "probe_tool": "ffmpeg",
+        "total_frames": 450,
+        "fps_cap": 15.0,
+        "sampled_frames": 10,
+        "mean_brightness": 52.92,
+        "mean_contrast": 48.94,
+        "mean_sharpness": 831.02,
+        "mean_motion_delta": 1.737,
+        "max_motion_delta": 2.615,
+        "transitions_detected": 1,
+        "palette_match_ratio": 0.918,
+        "audio_metrics": {
+          "valid": true,
+          "duration_sec": 29.977,
+          "sample_rate": 22050,
+          "rms_db": -13.75,
+          "peak_amplitude": 0.9042,
+          "clipped_ratio": 0.0,
+          "non_silent_ratio": 1.0
+        }
+      },
+      "revision_count": 0,
+      "created_at": "2026-11-28T12:34:31.892146+00:00"
+    }
+  ],
+  "final_video_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_a_2d_cartoon\\demo_a_2d_cartoon_final.mp4",
+  "status": "completed",
+  "updated_at": "2026-11-28T12:34:31.990464+00:00"
+}

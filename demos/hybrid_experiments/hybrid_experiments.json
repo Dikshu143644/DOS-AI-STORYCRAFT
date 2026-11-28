@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-11-28T12:46:18.193592+00:00",
+  "resolution": "640x360",
+  "best_combination": {
+    "style_preset": "cel_in_3d_volumetric",
+    "lighting": "cinematic_rim",
+    "camera_move": "push_in",
+    "transition": "cross_dissolve",
+    "resolution": "640x360",
+    "frames_tested": 8,
+    "render_time_ms_per_frame": 973.22,
+    "contrast_rms": 30.91,
+    "sharpness_laplacian": 1998.62,
+    "mean_frame_delta": 9.722,
+    "continuity_score": 84.33,
+    "color_harmony_score": 99.95,
+    "composite_score": 76.41
+  },
+  "experiments": [
+    {
+      "style_preset": "cel_in_3d_volumetric",
+      "lighting": "cinematic_rim",
+      "camera_move": "push_in",
+      "transition": "cross_dissolve",
+      "resolution": "640x360",
+      "frames_tested": 8,
+      "render_time_ms_per_frame": 973.22,
+      "contrast_rms": 30.91,
+      "sharpness_laplacian": 1998.62,
+      "mean_frame_delta": 9.722,
+      "continuity_score": 84.33,
+      "color_harmony_score": 99.95,
+      "composite_score": 76.41
+    },
+    {
+      "style_preset": "cyber_anime_hud",
+      "lighting": "cyber_neon_dual",
+      "camera_move": "orbital_parallax",
+      "transition": "parallax_slice",
+      "resolution": "640x360",
+      "frames_tested": 8,
+      "render_time_ms_per_frame": 498.95,
+      "contrast_rms": 29.14,
+      "sharpness_laplacian": 1807.3,
+      "mean_frame_delta": 9.883,
+      "continuity_score": 83.85,
+      "color_harmony_score": 99.96,
+      "composite_score": 75.25
+    },
+    {
+      "style_preset": "storybook_diorama",
+      "lighting": "golden_hour_rays",
+      "camera_move": "dolly_pan",
+      "transition": "iris_ink_reveal",
+      "resolution": "640x360",
+      "frames_tested": 8,
+      "render_time_ms_per_frame": 711.63,
+      "contrast_rms": 32.51,
+      "sharpness_laplacian": 2855.08,
+      "mean_frame_delta": 13.704,
+      "continuity_score": 72.39,
+      "color_harmony_score": 99.64,
+      "composite_score": 74.44
+    },
+    {
+      "style_preset": "painterly_noir_embers",
+      "lighting": "noir_chiaroscuro",
+      "camera_move": "crane_reveal",
+      "transition": "light_leak_flash",
+      "resolution": "640x360",
+      "frames_tested": 8,
+      "render_time_ms_per_frame": 689.65,
+      "contrast_rms": 29.48,
+      "sharpness_laplacian": 3801.6,
+      "mean_frame_delta": 16.118,
+      "continuity_score": 65.14,
+      "color_harmony_score": 98.55,
+      "composite_score": 70.76
+    }
+  ]
+}

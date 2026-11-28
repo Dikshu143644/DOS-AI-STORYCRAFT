@@ -1,0 +1,119 @@
+[
+  {
+    "demo": "demo_a_2d_cartoon",
+    "title": "Pip the Paper Fox & the Clockwork Moon",
+    "workflow": "2d_cartoon",
+    "video": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\demos\\demo_a_2d_cartoon\\demo_a_2d_cartoon_30s.mp4",
+    "duration_sec": 30.0,
+    "qa_passed": true,
+    "qa_score": 100.0,
+    "agents_used": [
+      "animation_2d",
+      "character_consistency",
+      "character_design",
+      "cinematography",
+      "color_grading",
+      "creative_director",
+      "environment_design",
+      "lip_sync",
+      "music_scoring",
+      "quality_control",
+      "resource_management",
+      "sound_design",
+      "storyboard",
+      "storytelling",
+      "vfx",
+      "video_editing",
+      "voice_dialogue"
+    ],
+    "integrations_used": [
+      "ffmpeg",
+      "pillow",
+      "svg",
+      "edge_tts"
+    ],
+    "render_engines_used": [
+      "anim2d:cartoon"
+    ]
+  },
+  {
+    "demo": "demo_b_3d_vfx",
+    "title": "Embers of the Astral Forge",
+    "workflow": "cinematic_film",
+    "video": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\demos\\demo_b_3d_vfx\\demo_b_3d_vfx_30s.mp4",
+    "duration_sec": 30.0,
+    "qa_passed": true,
+    "qa_score": 97.97,
+    "agents_used": [
+      "animation_3d",
+      "character_consistency",
+      "character_design",
+      "cinematography",
+      "color_grading",
+      "creative_director",
+      "environment_design",
+      "motion_capture",
+      "music_scoring",
+      "quality_control",
+      "resource_management",
+      "sound_design",
+      "storyboard",
+      "storytelling",
+      "vfx",
+      "video_editing",
+      "voice_dialogue",
+      "volumetric_simulation"
+    ],
+    "integrations_used": [
+      "ffmpeg",
+      "pillow",
+      "svg",
+      "edge_tts"
+    ],
+    "render_engines_used": [
+      "webgl_3d_volumetric_vfx"
+    ]
+  },
+  {
+    "demo": "demo_c_hybrid_reality",
+    "title": "Lanterns Across Two Worlds",
+    "workflow": "hybrid_reality",
+    "video": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\demos\\demo_c_hybrid_reality\\demo_c_hybrid_reality_30s.mp4",
+    "duration_sec": 30.0,
+    "qa_passed": true,
+    "qa_score": 99.56,
+    "agents_used": [
+      "animation_2d",
+      "animation_3d",
+      "character_consistency",
+      "character_design",
+      "cinematography",
+      "color_grading",
+      "creative_director",
+      "environment_design",
+      "hybrid_reality",
+      "lip_sync",
+      "motion_graphics",
+      "music_scoring",
+      "quality_control",
+      "resource_management",
+      "sound_design",
+      "storyboard",
+      "storytelling",
+      "vfx",
+      "video_editing",
+      "voice_dialogue",
+      "volumetric_simulation"
+    ],
+    "integrations_used": [
+      "ffmpeg",
+      "pillow",
+      "svg",
+      "edge_tts",
+      "opencv_mediapipe"
+    ],
+    "render_engines_used": [
+      "dos_hybrid_reality"
+    ]
+  }
+]

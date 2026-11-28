@@ -1,14 +1,20 @@
 # CHANGELOG
 
+## [0.3.0] - 2026-11-28
+### Added
+- Single-pass multi-act Blender 5.1 EEVEE batch pre-renderer in `CentralProductionDirector` amortizing shader compilation on CPU/iGPU hardware.
+- Executed and QA-verified all 3 mandatory 30-second real-world demonstrations:
+  - `demos/demo_a_2d_cartoon/` (30.00s 2D Cartoon, QA 100.0/100)
+  - `demos/demo_b_3d_vfx/` (30.00s Blender 5.1 EEVEE 3D + VFX + `.blend`, QA 96.32/100)
+  - `demos/demo_c_hybrid_reality/` (30.00s DOS Hybrid Reality Animation, QA 99.56/100)
+  - `demos/hybrid_experiments/` (4-preset Hybrid Reality quantitative benchmark report)
+- Added `projects/` and `tmp_bench*/` to `.gitignore` and removed temporary benchmark files.
+
 ## [0.2.0] - 2026-11-28
 ### Added
-- Core contracts, state store, hardware-aware `ResourceManager`, and `AssetContinuityManager` (USDA/glTF/checksum caching).
-- 32 specialist AI agents across 5 departments (`.codex/agents/`, `.codex/system-prompts/`, `dos_storycraft/agents/`).
-- 28 reusable `SKILL.md` studio playbooks (`skills/`).
-- 13 software adapters (`Blender 5.1.2`, `FFmpeg 9.0.2`, `WebMotion/Chromium`, `Anim2D/OpenCV/MediaPipe`, `Audio/Edge-TTS/NumPy`, plus OpenToonz/Synfig/Krita/Natron/Godot/Manim/Audacity/Ollama).
-- 20 dedicated production workflows with validated DAGs and intelligent brief classifier.
-- Central Autonomous Production Director with closed-loop QA revision cycle.
-- Original **DOS Hybrid Reality Animation** engine and benchmark suite.
-- Automated Quality Control Inspector and Autonomous Research & Innovation Engine.
-- DOS Studio OS FastAPI dashboard and CLI (`dos-storycraft`).
-- Automated `pytest` suite (12/12 passing) and GitHub Actions CI workflow.
+- Core contracts, state store, hardware-aware `ResourceManager`, and `AssetContinuityManager`.
+- 32 specialist AI agents, 28 reusable skills, 13 software adapters, 20 workflow DAGs, Central Production Director, Hybrid Reality engine, Automated QA Inspector, Research engine, DOS Studio OS dashboard, CLI, and 12-test `pytest` suite.
+
+## [0.1.0] - 2026-11-28
+### Added
+- Initialized `Dikshu143644/DOS-AI-STORYCRAFT` repository, compatibility report, and technology evaluation matrix.

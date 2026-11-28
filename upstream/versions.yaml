@@ -1,0 +1,166 @@
+schema_version: "1.0"
+inspected_at: "2026-11-28"
+policy: pinned_manual_review
+
+versions:
+  svgjs:
+    tool_id: svgjs
+    pinned_upstream_ref: "4b8809b1554c"
+    latest_release_observed: "3.2.6"
+    local_installed_version: "3.2.4"
+    local_runtime_source: "integrations/_web_runtime/package.json (@svgdotjs/svg.js ^3.2.4; lockfile resolved 3.2.8)"
+    update_available: false
+    review_required: false
+    notes: "Installed via npm in integrations/_web_runtime; package.json specifies ^3.2.4 and package-lock.json resolves 3.2.8 (ahead of GitHub tag 3.2.6)."
+
+  openvdb:
+    tool_id: openvdb
+    pinned_upstream_ref: "f28614d90ce0"
+    latest_release_observed: "v14.0.0"
+    local_installed_version: null
+    local_runtime_source: null
+    update_available: false
+    review_required: false
+    notes: "Desktop/C++ library not installed locally; Blender 5.1.2 native volume shaders and VDB/JSON volumetric density exporter provide studio integration."
+
+  pencil2d:
+    tool_id: pencil2d
+    pinned_upstream_ref: "7d1f71966952"
+    latest_release_observed: "v0.7.2"
+    local_installed_version: null
+    local_runtime_source: null
+    update_available: false
+    review_required: false
+    notes: "Desktop app not installed; exports Pencil2D-compatible .pclx project manifests and frame sequences."
+
+  theatrejs:
+    tool_id: theatrejs
+    pinned_upstream_ref: "6ea82b938ea4"
+    latest_release_observed: null
+    local_installed_version: "0.7.2"
+    local_runtime_source: "integrations/_web_runtime/package.json (@theatre/core ^0.7.2)"
+    update_available: false
+    review_required: false
+    notes: "Apache-2.0 @theatre/core 0.7.2 installed locally in _web_runtime; upstream public repo paused while Theatre.js 1.0 is developed privately."
+
+  effekseer:
+    tool_id: effekseer
+    pinned_upstream_ref: "b5700082b49b"
+    latest_release_observed: "1808"
+    local_installed_version: null
+    local_runtime_source: null
+    update_available: false
+    review_required: false
+    notes: "Desktop editor/CLI not installed; exports particle emitter specs and sprite-sheet manifests."
+
+  synfig:
+    tool_id: synfig
+    pinned_upstream_ref: "188480999d4c"
+    latest_release_observed: "v1.5.5"
+    local_installed_version: null
+    local_runtime_source: null
+    update_available: false
+    review_required: false
+    notes: "Desktop app not installed; generates valid Synfig .sif XML vector animation canvases and auto-detects synfig CLI if installed later."
+
+  freemocap:
+    tool_id: freemocap
+    pinned_upstream_ref: "18901a2f4a10"
+    latest_release_observed: "v2.0.0-alpha.26"
+    local_installed_version: null
+    fallback_provider: "mediapipe"
+    fallback_installed_version: "0.10.35"
+    local_runtime_source: "Python mediapipe 0.10.35 + opencv-python 5.0.0.93 + numpy 2.5.1 (FreeMoCap-compatible 33-landmark/BVH fallback)"
+    update_available: false
+    review_required: false
+    notes: "AGPL-3.0 FreeMoCap package is not installed; full native 33-landmark pose extraction and BVH export execute natively via MediaPipe 0.10.35."
+
+  friction:
+    tool_id: friction
+    pinned_upstream_ref: "d91bdf40dda0"
+    latest_release_observed: "v1.0.0"
+    local_installed_version: null
+    local_runtime_source: null
+    update_available: false
+    review_required: false
+    notes: "Desktop app not installed; generates SVG/PNG interchange assets and Friction motion project manifests."
+
+  opentoonz:
+    tool_id: opentoonz
+    pinned_upstream_ref: "7ccd773ee646"
+    latest_release_observed: "v1.8.0"
+    local_installed_version: null
+    local_runtime_source: null
+    update_available: false
+    review_required: false
+    notes: "Desktop app not installed; generates valid OpenToonz .tnz XML scene manifests and auto-detects OpenToonz CLI if installed."
+
+  natron:
+    tool_id: natron
+    pinned_upstream_ref: "8fed11ffe289"
+    latest_release_observed: "v2.5.0"
+    local_installed_version: null
+    local_runtime_source: null
+    update_available: false
+    review_required: false
+    notes: "Desktop app not installed; generates Natron .ntp Python node-graph scripts and auto-detects NatronRenderer if installed."
+
+  blender:
+    tool_id: blender
+    pinned_upstream_ref: "2219d2ccd7c0"
+    latest_release_observed: null
+    local_installed_version: "5.1.2"
+    local_runtime_source: "C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe"
+    update_available: false
+    review_required: false
+    notes: "Verified local Blender 5.1.2 installation with headless BLENDER_EEVEE and BLENDER_WORKBENCH execution."
+
+  godot:
+    tool_id: godot
+    pinned_upstream_ref: "7c97c297793c"
+    latest_release_observed: "4.7.2-stable"
+    local_installed_version: null
+    local_runtime_source: null
+    update_available: false
+    review_required: false
+    notes: "Engine binary not installed; generates Godot 4 .tscn text scenes and GDScript camera rig manifests."
+
+  threejs:
+    tool_id: threejs
+    pinned_upstream_ref: "a4d33c99c7eb"
+    latest_release_observed: "r187"
+    local_installed_version: "0.170.0"
+    local_runtime_source: "integrations/_web_runtime/package.json (three ^0.170.0)"
+    update_available: true
+    review_required: true
+    notes: "Local three@0.170.0 is intentionally pinned in integrations/_web_runtime for Intel UHD WebGL stability; upstream has r187 available for manual review."
+
+  krita:
+    tool_id: krita
+    pinned_upstream_ref: "97c2889d13c0"
+    latest_release_observed: null
+    local_installed_version: null
+    local_runtime_source: null
+    update_available: false
+    review_required: false
+    notes: "Desktop app not installed; generates valid Krita .kra OpenRaster-compatible ZIP archives with maindoc.xml and documentinfo.xml."
+
+  ffmpeg:
+    tool_id: ffmpeg
+    pinned_upstream_ref: "b34f7f33f3ff"
+    latest_release_observed: null
+    local_installed_version: "9.0.2"
+    local_runtime_source: "imageio-ffmpeg (ffmpeg-win-x86_64-v9.0.2.exe) + Playwright ffmpeg fallback"
+    update_available: false
+    review_required: false
+    notes: "Verified local FFmpeg 9.0.2 binary via imageio-ffmpeg with libx264, aac, mp4 muxing, and ffprobe-style media inspection."
+
+  manim:
+    tool_id: manim
+    pinned_upstream_ref: "8c258a0082dc"
+    latest_release_observed: "v0.22.1"
+    local_installed_version: null
+    local_runtime_source: null
+    update_available: false
+    review_required: false
+    notes: "Manim Python package/LaTeX stack not installed (saves ~2+ GB disk); exports valid Manim Community .py scene scripts and renders SVG/Chromium equivalents."

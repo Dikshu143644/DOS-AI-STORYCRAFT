@@ -1,0 +1,72 @@
+{
+  "hybrid": {
+    "character_id": "hybrid",
+    "name": "Hybrid",
+    "role": "protagonist",
+    "species_or_archetype": "hybrid_reality_character",
+    "palette_hex": [
+      "#2563EB",
+      "#F59E0B",
+      "#10B981",
+      "#1E293B",
+      "#F8FAFC"
+    ],
+    "proportions": {
+      "head_to_body": 0.18,
+      "shoulder_width": 0.34,
+      "eye_scale": 1.0
+    },
+    "signature_traits": [
+      "distinctive silhouette",
+      "locked accent collar",
+      "clean rim edge"
+    ],
+    "expressions": [
+      "neutral",
+      "happy",
+      "sad",
+      "surprised",
+      "determined"
+    ],
+    "voice_profile": "en-US-AriaNeural",
+    "consistency_hash": "8b3c38f5015d",
+    "reference_asset_ids": [
+      "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\hybrid_turnaround.svg"
+    ]
+  },
+  "reality": {
+    "character_id": "reality",
+    "name": "Reality",
+    "role": "supporting",
+    "species_or_archetype": "hybrid_reality_character",
+    "palette_hex": [
+      "#EC4899",
+      "#8B5CF6",
+      "#06B6D4",
+      "#0F172A",
+      "#F1F5F9"
+    ],
+    "proportions": {
+      "head_to_body": 0.18,
+      "shoulder_width": 0.34,
+      "eye_scale": 1.0
+    },
+    "signature_traits": [
+      "distinctive silhouette",
+      "utility satchel",
+      "clean rim edge"
+    ],
+    "expressions": [
+      "neutral",
+      "happy",
+      "sad",
+      "surprised",
+      "determined"
+    ],
+    "voice_profile": "en-US-GuyNeural",
+    "consistency_hash": "c79709a86c08",
+    "reference_asset_ids": [
+      "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\reality_turnaround.svg"
+    ]
+  }
+}

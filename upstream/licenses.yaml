@@ -1,0 +1,159 @@
+schema_version: "1.0"
+inspected_at: "2026-11-28"
+core_project_license: "MIT"
+
+copyleft_boundary_rule: >
+  DOS AI STORYCRAFT core code (`dos_storycraft/`) is MIT-licensed. To prevent copyleft
+  contamination (GPL-2.0, GPL-3.0, AGPL-3.0), all copyleft tools MUST remain isolated across
+  strict process, file-export, or design-time boundaries: (1) invoke GPL binaries (`blender`,
+  `ffmpeg` GPL builds, `krita`, `natron`, `synfig`, `friction`, `pencil2d`) strictly as
+  external CLI subprocesses or project-file exporters—never link or import them in-process
+  into core MIT modules; (2) keep AGPL-3.0 `freemocap` isolated via subprocess/JSON/BVH
+  interchange and use Apache-2.0 `mediapipe` for native in-process pose capture; (3) ship
+  only Apache-2.0 `@theatre/core` in runtime WebGL/HTML bundles, keeping AGPL-3.0
+  `@theatre/studio` strictly design-time/dev-only and never bundled into production outputs.
+
+licenses:
+  svgjs:
+    tool_id: svgjs
+    spdx_license: "MIT"
+    github_api_license: "NOASSERTION"
+    copyleft_scope: none
+    boundary_enforcement: in_process_npm
+    output_commercial_safe: true
+    redistribution_notes: "Permissive MIT license verified in upstream LICENSE file (GitHub API reports NOASSERTION due to license text formatting). Safe for bundling in _web_runtime and commercial outputs."
+
+  openvdb:
+    tool_id: openvdb
+    spdx_license: "Apache-2.0"
+    github_api_license: "Apache-2.0"
+    copyleft_scope: none
+    boundary_enforcement: file_export_and_blender_vdb
+    output_commercial_safe: true
+    redistribution_notes: "Permissive Apache-2.0 license under Academy Software Foundation. Preserve Apache-2.0 NOTICE/license headers if binaries or headers are redistributed."
+
+  pencil2d:
+    tool_id: pencil2d
+    spdx_license: "GPL-2.0"
+    github_api_license: "GPL-2.0"
+    copyleft_scope: strong_gpl
+    boundary_enforcement: isolated_subprocess_and_file_export
+    output_commercial_safe: true
+    redistribution_notes: "GPL-2.0 application. Rendered PNG/MP4 artwork is commercially unrestricted; do not link Pencil2D source/libraries into MIT code or redistribute binaries without GPL-2.0 source compliance."
+
+  theatrejs:
+    tool_id: theatrejs
+    spdx_license: "Apache-2.0 (@theatre/core) + AGPL-3.0 (@theatre/studio)"
+    github_api_license: "Apache-2.0"
+    copyleft_scope: split_apache_agpl
+    boundary_enforcement: design_time_studio_only
+    output_commercial_safe: true
+    redistribution_notes: "Split license per upstream README: @theatre/core and most packages are Apache-2.0; @theatre/studio is AGPL-3.0. Only @theatre/core is installed in integrations/_web_runtime so rendered/bundled outputs remain Apache-2.0 clean."
+
+  effekseer:
+    tool_id: effekseer
+    spdx_license: "MIT"
+    github_api_license: "MIT"
+    copyleft_scope: none
+    boundary_enforcement: file_export_and_cli
+    output_commercial_safe: true
+    redistribution_notes: "Permissive MIT license for editor and runtime. Safe for commercial pipelines and runtime embedding with copyright notice."
+
+  synfig:
+    tool_id: synfig
+    spdx_license: "GPL-3.0"
+    github_api_license: "GPL-3.0"
+    copyleft_scope: strong_gpl
+    boundary_enforcement: isolated_subprocess_and_file_export
+    output_commercial_safe: true
+    redistribution_notes: "GPL-3.0 application. Generated .sif XML files and rendered animations are commercially unrestricted; invoke synfig CLI out-of-process only."
+
+  freemocap:
+    tool_id: freemocap
+    spdx_license: "AGPL-3.0"
+    github_api_license: "AGPL-3.0"
+    copyleft_scope: network_agpl
+    boundary_enforcement: isolated_subprocess_or_mediapipe_fallback
+    output_commercial_safe: true
+    redistribution_notes: "AGPL-3.0 applies to network/SaaS interaction if FreeMoCap code is imported or hosted directly. DOS AI STORYCRAFT never imports freemocap in-process; it uses Apache-2.0 MediaPipe natively and exchanges BVH/JSON artifacts at arm's length."
+
+  friction:
+    tool_id: friction
+    spdx_license: "GPL-3.0"
+    github_api_license: "GPL-3.0"
+    copyleft_scope: strong_gpl
+    boundary_enforcement: isolated_subprocess_and_file_export
+    output_commercial_safe: true
+    redistribution_notes: "GPL-3.0 application. Rendered video/SVG outputs are commercially safe; maintain strict subprocess/file boundary."
+
+  opentoonz:
+    tool_id: opentoonz
+    spdx_license: "BSD-3-Clause (Modified-BSD)"
+    github_api_license: "NOASSERTION"
+    copyleft_scope: none
+    boundary_enforcement: isolated_subprocess_and_file_export
+    output_commercial_safe: true
+    redistribution_notes: "Permissive Modified-BSD license (GitHub API reports NOASSERTION due to custom license header). Commercial outputs and .tnz workflows are unrestricted."
+
+  natron:
+    tool_id: natron
+    spdx_license: "GPL-2.0"
+    github_api_license: "GPL-2.0"
+    copyleft_scope: strong_gpl
+    boundary_enforcement: isolated_subprocess_and_file_export
+    output_commercial_safe: true
+    redistribution_notes: "GPL-2.0 compositor. Generated .ntp Python node scripts and rendered frames are commercially safe; invoke NatronRenderer as a separate subprocess only."
+
+  blender:
+    tool_id: blender
+    spdx_license: "GPL-2.0-or-later / GPL-3.0-or-later"
+    github_api_license: "NOASSERTION"
+    copyleft_scope: strong_gpl
+    boundary_enforcement: isolated_subprocess_cli
+    output_commercial_safe: true
+    redistribution_notes: "Blender and its embedded bpy runtime are GPL (GitHub mirror reports NOASSERTION). Per Blender FAQ, .blend scenes, renders, and standalone Python scripts passed via `blender -b -P` remain creator-owned; never embed bpy inside a non-GPL Python package distribution."
+
+  godot:
+    tool_id: godot
+    spdx_license: "MIT"
+    github_api_license: "MIT"
+    copyleft_scope: none
+    boundary_enforcement: isolated_subprocess_and_file_export
+    output_commercial_safe: true
+    redistribution_notes: "Permissive MIT engine license. Generated .tscn scenes, GDScript files, and rendered video frames are completely free of copyleft restrictions."
+
+  threejs:
+    tool_id: threejs
+    spdx_license: "MIT"
+    github_api_license: "MIT"
+    copyleft_scope: none
+    boundary_enforcement: in_process_npm
+    output_commercial_safe: true
+    redistribution_notes: "Permissive MIT WebGL library installed in integrations/_web_runtime. Safe for commercial scenes and bundles."
+
+  krita:
+    tool_id: krita
+    spdx_license: "GPL-3.0"
+    github_api_license: "GPL-3.0"
+    copyleft_scope: strong_gpl
+    boundary_enforcement: isolated_subprocess_and_file_export
+    output_commercial_safe: true
+    redistribution_notes: "GPL-3.0 digital painting application. Generated .kra archives and exported artwork are commercially unrestricted; invoke krita CLI out-of-process only."
+
+  ffmpeg:
+    tool_id: ffmpeg
+    spdx_license: "LGPL-2.1-or-later / GPL-2.0-or-later"
+    github_api_license: "NOASSERTION"
+    copyleft_scope: weak_or_binary
+    boundary_enforcement: isolated_subprocess_cli
+    output_commercial_safe: true
+    redistribution_notes: "FFmpeg upstream is LGPL-2.1+ with optional GPL components (GitHub mirror reports NOASSERTION). The local imageio-ffmpeg binary includes GPL libx264; invoke strictly via subprocess CLI and do not bundle GPL ffmpeg binaries into proprietary closed-source releases without GPL compliance."
+
+  manim:
+    tool_id: manim
+    spdx_license: "MIT"
+    github_api_license: "MIT"
+    copyleft_scope: none
+    boundary_enforcement: isolated_subprocess_and_file_export
+    output_commercial_safe: true
+    redistribution_notes: "Permissive MIT license. Note optional LaTeX/MiKTeX/TeXLive dependencies carry LPPL/GPL if installed separately."

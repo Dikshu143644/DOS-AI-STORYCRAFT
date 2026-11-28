@@ -21,10 +21,13 @@ venv/
 
 # Node
 node_modules/
+integrations/_web_runtime/node_modules/
 
-# Temporary render artifacts (keep curated demo deliverables, ignore raw intermediate frames)
+# Temporary render artifacts (keep curated demos/, ignore working projects/ intermediate frames)
 tmp/
+tmp_bench*/
 renders/
+projects/
 **/intermediate_frames/
 **/frame_*.png
 *.blend1

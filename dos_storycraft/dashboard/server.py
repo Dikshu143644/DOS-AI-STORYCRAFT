@@ -43,12 +43,13 @@ def create_app(workspace_dir: Path | str = ".") -> FastAPI:
     store = ProjectStateStore(projects_dir)
     resources = ResourceManager(ws)
 
+    projects_dir.mkdir(parents=True, exist_ok=True)
+    demos_dir.mkdir(parents=True, exist_ok=True)
+
     if static_dir.exists():
         app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
-    if demos_dir.exists():
-        app.mount("/demos-media", StaticFiles(directory=str(demos_dir)), name="demos-media")
-    if projects_dir.exists():
-        app.mount("/projects-media", StaticFiles(directory=str(projects_dir)), name="projects-media")
+    app.mount("/demos-media", StaticFiles(directory=str(demos_dir)), name="demos-media")
+    app.mount("/projects-media", StaticFiles(directory=str(projects_dir)), name="projects-media")
 
     @app.get("/", response_class=HTMLResponse)
     def index() -> HTMLResponse:
@@ -123,13 +124,26 @@ def create_app(workspace_dir: Path | str = ".") -> FastAPI:
         out: List[Dict[str, Any]] = []
         for pid in store.list_projects():
             st = store.load(pid)
+            pdir = store.project_dir(pid)
+            final_url = None
+            if st.final_video_path and Path(st.final_video_path).exists():
+                try:
+                    rel = Path(st.final_video_path).resolve().relative_to(projects_dir.resolve()).as_posix()
+                    final_url = f"/projects-media/{rel}"
+                except Exception:
+                    pass
+            sb_file = pdir / "assets" / "storyboard.png"
             out.append(
                 {
                     "project_id": st.project_id,
                     "title": st.request.title,
                     "status": st.status,
                     "workflow": st.plan.detected_workflow.value if st.plan else None,
+                    "quality_tier": st.request.quality_tier.value,
+                    "target_duration_sec": st.request.target_duration_sec,
                     "final_video_path": st.final_video_path,
+                    "video_url": final_url,
+                    "storyboard_url": f"/projects-media/{pid}/assets/storyboard.png" if sb_file.exists() else None,
                     "qa_passed": st.qa_reports[-1].passed if st.qa_reports else None,
                     "qa_score": st.qa_reports[-1].overall_score if st.qa_reports else None,
                     "updated_at": st.updated_at,
@@ -140,22 +154,58 @@ def create_app(workspace_dir: Path | str = ".") -> FastAPI:
     @app.get("/api/projects/{project_id}")
     def get_project(project_id: str) -> Dict[str, Any]:
         try:
-            return store.load(project_id).model_dump()
+            st = store.load(project_id)
+            data = st.model_dump()
+            pdir = store.project_dir(project_id)
+            if st.final_video_path and Path(st.final_video_path).exists():
+                try:
+                    rel = Path(st.final_video_path).resolve().relative_to(projects_dir.resolve()).as_posix()
+                    data["video_url"] = f"/projects-media/{rel}"
+                except Exception:
+                    data["video_url"] = None
+            sb_file = pdir / "assets" / "storyboard.png"
+            data["storyboard_url"] = f"/projects-media/{project_id}/assets/storyboard.png" if sb_file.exists() else None
+            return data
         except FileNotFoundError:
             raise HTTPException(status_code=404, detail="Project not found")
 
     @app.get("/api/demos")
     def list_demos() -> Dict[str, Any]:
+        import json
+
         demos: List[Dict[str, Any]] = []
         if demos_dir.exists():
             for d in sorted(demos_dir.iterdir()):
                 if d.is_dir() and d.name.startswith("demo_"):
                     mp4s = list(d.glob("*.mp4"))
                     qa_file = d / "qa_report.json"
+                    summary_file = d / "DEMO_SUMMARY.json"
+                    sb_file = d / "assets" / "storyboard.png"
+                    summary: Dict[str, Any] = {}
+                    if summary_file.exists():
+                        try:
+                            summary = json.loads(summary_file.read_text(encoding="utf-8"))
+                        except Exception:
+                            summary = {}
+                    qa_data: Dict[str, Any] = {}
+                    if qa_file.exists():
+                        try:
+                            qa_data = json.loads(qa_file.read_text(encoding="utf-8"))
+                        except Exception:
+                            qa_data = {}
                     demos.append(
                         {
                             "id": d.name,
+                            "title": summary.get("title") or d.name.replace("_", " ").title(),
+                            "workflow": summary.get("workflow"),
+                            "duration_sec": summary.get("duration_sec") or qa_data.get("media_probe", {}).get("duration"),
+                            "qa_passed": summary.get("qa_passed") if "qa_passed" in summary else qa_data.get("passed"),
+                            "qa_score": summary.get("qa_score") if "qa_score" in summary else qa_data.get("overall_score"),
+                            "agents_used": summary.get("agents_used", []),
+                            "integrations_used": summary.get("integrations_used", []),
+                            "render_engines_used": summary.get("render_engines_used", []),
                             "video_url": f"/demos-media/{d.name}/{mp4s[0].name}" if mp4s else None,
+                            "storyboard_url": f"/demos-media/{d.name}/assets/storyboard.png" if sb_file.exists() else None,
                             "has_qa": qa_file.exists(),
                             "files": [f.name for f in sorted(d.iterdir()) if f.is_file()],
                         }

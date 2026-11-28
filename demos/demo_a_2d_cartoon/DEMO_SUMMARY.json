@@ -1,0 +1,37 @@
+{
+  "demo": "demo_a_2d_cartoon",
+  "title": "Pip the Paper Fox & the Clockwork Moon",
+  "workflow": "2d_cartoon",
+  "video": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\demos\\demo_a_2d_cartoon\\demo_a_2d_cartoon_30s.mp4",
+  "duration_sec": 30.0,
+  "qa_passed": true,
+  "qa_score": 100.0,
+  "agents_used": [
+    "animation_2d",
+    "character_consistency",
+    "character_design",
+    "cinematography",
+    "color_grading",
+    "creative_director",
+    "environment_design",
+    "lip_sync",
+    "music_scoring",
+    "quality_control",
+    "resource_management",
+    "sound_design",
+    "storyboard",
+    "storytelling",
+    "vfx",
+    "video_editing",
+    "voice_dialogue"
+  ],
+  "integrations_used": [
+    "ffmpeg",
+    "pillow",
+    "svg",
+    "edge_tts"
+  ],
+  "render_engines_used": [
+    "anim2d:cartoon"
+  ]
+}

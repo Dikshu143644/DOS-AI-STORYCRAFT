@@ -1,0 +1,58 @@
+{
+  "shots": [
+    {
+      "shot_id": "scene_1_shot_1",
+      "vfx_cues": [
+        "atmospheric_particles"
+      ],
+      "bloom_threshold": 0.85,
+      "chromatic_aberration": 0.004,
+      "motion_blur_shutter": 0.5
+    },
+    {
+      "shot_id": "scene_1_shot_2",
+      "vfx_cues": [
+        "rim_highlight"
+      ],
+      "bloom_threshold": 0.85,
+      "chromatic_aberration": 0.004,
+      "motion_blur_shutter": 0.5
+    },
+    {
+      "shot_id": "scene_2_shot_1",
+      "vfx_cues": [
+        "atmospheric_particles"
+      ],
+      "bloom_threshold": 0.85,
+      "chromatic_aberration": 0.004,
+      "motion_blur_shutter": 0.5
+    },
+    {
+      "shot_id": "scene_2_shot_2",
+      "vfx_cues": [
+        "rim_highlight"
+      ],
+      "bloom_threshold": 0.85,
+      "chromatic_aberration": 0.004,
+      "motion_blur_shutter": 0.5
+    },
+    {
+      "shot_id": "scene_3_shot_1",
+      "vfx_cues": [
+        "bloom_flare"
+      ],
+      "bloom_threshold": 0.85,
+      "chromatic_aberration": 0.004,
+      "motion_blur_shutter": 0.5
+    },
+    {
+      "shot_id": "scene_3_shot_2",
+      "vfx_cues": [
+        "rim_highlight"
+      ],
+      "bloom_threshold": 0.85,
+      "chromatic_aberration": 0.004,
+      "motion_blur_shutter": 0.5
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "agent_id": "storyboard",
+  "name": "DOS Storyboard Agent",
+  "department": "preproduction",
+  "description": "Generates a multi-panel visual storyboard PNG using Pillow and structured storyboard.json with camera blocking notes.",
+  "system_prompt_file": ".codex/system-prompts/storyboard.md",
+  "python_class": "dos_storycraft.agents.preproduction:StoryboardAgent",
+  "skills": [
+    "visual-storyboard",
+    "shot-blocking",
+    "pil-rendering"
+  ],
+  "integrations": [
+    "pillow"
+  ],
+  "inputs": [
+    "ProjectState.scenes",
+    "ProjectState.characters"
+  ],
+  "outputs": [
+    "assets/storyboard.png",
+    "storyboard.json"
+  ],
+  "memory_strategy": "visual_beat_board",
+  "quality_gates": [
+    "storyboard_png_exists",
+    "all_shots_paneled"
+  ]
+}

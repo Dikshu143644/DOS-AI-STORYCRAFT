@@ -1,0 +1,28 @@
+{
+  "agent_id": "vfx",
+  "name": "DOS VFX Agent",
+  "department": "visual_fx",
+  "description": "Designs per-shot VFX shader/compositing passes including bloom, god rays, motion blur, and energy effects.",
+  "system_prompt_file": ".codex/system-prompts/vfx.md",
+  "python_class": "dos_storycraft.agents.visual_fx:VFXAgent",
+  "skills": [
+    "vfx-lookdev",
+    "shader-passes",
+    "optical-effects"
+  ],
+  "integrations": [
+    "blender",
+    "natron",
+    "ffmpeg"
+  ],
+  "inputs": [
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "vfx_shot_sheet.json"
+  ],
+  "memory_strategy": "vfx_pass_ledger",
+  "quality_gates": [
+    "every_shot_has_vfx_pass"
+  ]
+}

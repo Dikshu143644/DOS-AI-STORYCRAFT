@@ -1,0 +1,54 @@
+{
+  "fps": 12,
+  "total_duration_sec": 4.0,
+  "cuts": [
+    {
+      "event": 1,
+      "shot_id": "scene_1_shot_1",
+      "in_sec": 0.0,
+      "out_sec": 0.62,
+      "transition": "cut",
+      "audio_j_cut_sec": 0.0
+    },
+    {
+      "event": 2,
+      "shot_id": "scene_1_shot_2",
+      "in_sec": 0.62,
+      "out_sec": 1.2,
+      "transition": "cut",
+      "audio_j_cut_sec": 0.15
+    },
+    {
+      "event": 3,
+      "shot_id": "scene_2_shot_1",
+      "in_sec": 1.2,
+      "out_sec": 2.03,
+      "transition": "cross_dissolve_8f",
+      "audio_j_cut_sec": 0.15
+    },
+    {
+      "event": 4,
+      "shot_id": "scene_2_shot_2",
+      "in_sec": 2.03,
+      "out_sec": 2.8,
+      "transition": "cut",
+      "audio_j_cut_sec": 0.15
+    },
+    {
+      "event": 5,
+      "shot_id": "scene_3_shot_1",
+      "in_sec": 2.8,
+      "out_sec": 3.42,
+      "transition": "cross_dissolve_8f",
+      "audio_j_cut_sec": 0.15
+    },
+    {
+      "event": 6,
+      "shot_id": "scene_3_shot_2",
+      "in_sec": 3.42,
+      "out_sec": 4.0,
+      "transition": "cut",
+      "audio_j_cut_sec": 0.15
+    }
+  ]
+}

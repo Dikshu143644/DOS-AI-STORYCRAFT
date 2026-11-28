@@ -1,0 +1,31 @@
+{
+  "agent_id": "explainer_video",
+  "name": "DOS Explainer Video Agent",
+  "department": "animation",
+  "description": "Structures educational/tech/scientific briefs into didactic visual beats, callout cards, and clean SVG diagram graphics.",
+  "system_prompt_file": ".codex/system-prompts/explainer_video.md",
+  "python_class": "dos_storycraft.agents.animation:ExplainerVideoAgent",
+  "skills": [
+    "didactic-pacing",
+    "diagram-layout",
+    "manim-vector-scenes"
+  ],
+  "integrations": [
+    "manim",
+    "svg",
+    "chromium"
+  ],
+  "inputs": [
+    "ProductionRequest",
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "explainer_deck.json",
+    "assets/explainer_diagram.svg"
+  ],
+  "memory_strategy": "concept_slide_deck",
+  "quality_gates": [
+    "didactic_beats_ordered",
+    "diagram_svg_valid"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "project_id": "dbg_dur",
+  "validation": {
+    "valid": true,
+    "character_count": 2,
+    "issues": []
+  },
+  "repaired_characters": [],
+  "unmapped_shot_references": [],
+  "locks": {
+    "nova": {
+      "name": "Nova",
+      "consistency_hash": "778f009f2001",
+      "locked_palette_hex": [
+        "#2563EB",
+        "#F59E0B",
+        "#10B981",
+        "#1E293B",
+        "#F8FAFC"
+      ],
+      "proportions": {
+        "head_to_body": 0.25,
+        "shoulder_width": 0.34,
+        "eye_scale": 1.25
+      },
+      "proportion_tolerance_pct": 5.0,
+      "max_palette_delta_e": 3.0
+    },
+    "pip": {
+      "name": "Pip",
+      "consistency_hash": "a5b93b873dbd",
+      "locked_palette_hex": [
+        "#EC4899",
+        "#8B5CF6",
+        "#06B6D4",
+        "#0F172A",
+        "#F1F5F9"
+      ],
+      "proportions": {
+        "head_to_body": 0.25,
+        "shoulder_width": 0.34,
+        "eye_scale": 1.25
+      },
+      "proportion_tolerance_pct": 5.0,
+      "max_palette_delta_e": 3.0
+    }
+  }
+}

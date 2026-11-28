@@ -1,0 +1,167 @@
+{
+  "fps": 12,
+  "tracks": [
+    {
+      "shot_id": "scene_1_shot_1",
+      "total_frames": 7,
+      "keyframes": [
+        {
+          "frame": 0,
+          "tx": -40.0,
+          "ty": 0.0,
+          "scale": 1.0,
+          "ease": "cubic_out"
+        },
+        {
+          "frame": 3,
+          "tx": 0.0,
+          "ty": -12.0,
+          "scale": 1.03,
+          "ease": "cubic_in_out"
+        },
+        {
+          "frame": 6,
+          "tx": 40.0,
+          "ty": 0.0,
+          "scale": 1.0,
+          "ease": "cubic_in"
+        }
+      ]
+    },
+    {
+      "shot_id": "scene_1_shot_2",
+      "total_frames": 7,
+      "keyframes": [
+        {
+          "frame": 0,
+          "tx": -40.0,
+          "ty": 0.0,
+          "scale": 1.0,
+          "ease": "cubic_out"
+        },
+        {
+          "frame": 3,
+          "tx": 0.0,
+          "ty": -12.0,
+          "scale": 1.03,
+          "ease": "cubic_in_out"
+        },
+        {
+          "frame": 6,
+          "tx": 40.0,
+          "ty": 0.0,
+          "scale": 1.0,
+          "ease": "cubic_in"
+        }
+      ]
+    },
+    {
+      "shot_id": "scene_2_shot_1",
+      "total_frames": 10,
+      "keyframes": [
+        {
+          "frame": 0,
+          "tx": -40.0,
+          "ty": 0.0,
+          "scale": 1.0,
+          "ease": "cubic_out"
+        },
+        {
+          "frame": 5,
+          "tx": 0.0,
+          "ty": -12.0,
+          "scale": 1.03,
+          "ease": "cubic_in_out"
+        },
+        {
+          "frame": 9,
+          "tx": 40.0,
+          "ty": 0.0,
+          "scale": 1.0,
+          "ease": "cubic_in"
+        }
+      ]
+    },
+    {
+      "shot_id": "scene_2_shot_2",
+      "total_frames": 9,
+      "keyframes": [
+        {
+          "frame": 0,
+          "tx": -40.0,
+          "ty": 0.0,
+          "scale": 1.0,
+          "ease": "cubic_out"
+        },
+        {
+          "frame": 4,
+          "tx": 0.0,
+          "ty": -12.0,
+          "scale": 1.03,
+          "ease": "cubic_in_out"
+        },
+        {
+          "frame": 8,
+          "tx": 40.0,
+          "ty": 0.0,
+          "scale": 1.0,
+          "ease": "cubic_in"
+        }
+      ]
+    },
+    {
+      "shot_id": "scene_3_shot_1",
+      "total_frames": 7,
+      "keyframes": [
+        {
+          "frame": 0,
+          "tx": -40.0,
+          "ty": 0.0,
+          "scale": 1.0,
+          "ease": "cubic_out"
+        },
+        {
+          "frame": 3,
+          "tx": 0.0,
+          "ty": -12.0,
+          "scale": 1.03,
+          "ease": "cubic_in_out"
+        },
+        {
+          "frame": 6,
+          "tx": 40.0,
+          "ty": 0.0,
+          "scale": 1.0,
+          "ease": "cubic_in"
+        }
+      ]
+    },
+    {
+      "shot_id": "scene_3_shot_2",
+      "total_frames": 7,
+      "keyframes": [
+        {
+          "frame": 0,
+          "tx": -40.0,
+          "ty": 0.0,
+          "scale": 1.0,
+          "ease": "cubic_out"
+        },
+        {
+          "frame": 3,
+          "tx": 0.0,
+          "ty": -12.0,
+          "scale": 1.03,
+          "ease": "cubic_in_out"
+        },
+        {
+          "frame": 6,
+          "tx": 40.0,
+          "ty": 0.0,
+          "scale": 1.0,
+          "ease": "cubic_in"
+        }
+      ]
+    }
+  ]
+}

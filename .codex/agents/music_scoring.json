@@ -1,0 +1,29 @@
+{
+  "agent_id": "music_scoring",
+  "name": "DOS Music Scoring Agent",
+  "department": "post_audio",
+  "description": "Creates an adaptive musical score plan (key, BPM, act energy curve, stem layers, and dialogue auto-ducking keyframes).",
+  "system_prompt_file": ".codex/system-prompts/music_scoring.md",
+  "python_class": "dos_storycraft.agents.post_audio:MusicScoringAgent",
+  "skills": [
+    "adaptive-scoring",
+    "beat-mapping",
+    "audio-ducking"
+  ],
+  "integrations": [
+    "ffmpeg",
+    "audio"
+  ],
+  "inputs": [
+    "ProjectState.scenes",
+    "ProductionRequest"
+  ],
+  "outputs": [
+    "music_score_plan.json"
+  ],
+  "memory_strategy": "musical_cue_sheet",
+  "quality_gates": [
+    "bpm_matches_workflow",
+    "ducking_under_dialogue"
+  ]
+}

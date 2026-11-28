@@ -1,0 +1,31 @@
+{
+  "agent_id": "animation_2d",
+  "name": "DOS 2D Animation Agent",
+  "department": "animation",
+  "description": "Computes 2D skeletal/vector keyframe curves, parallax layer transforms, and an SVG motion-arc keyframe preview strip.",
+  "system_prompt_file": ".codex/system-prompts/animation_2d.md",
+  "python_class": "dos_storycraft.agents.animation:Animation2DAgent",
+  "skills": [
+    "2d-keyframing",
+    "bezier-interpolation",
+    "svg-rigging"
+  ],
+  "integrations": [
+    "svg",
+    "opencv",
+    "synfig"
+  ],
+  "inputs": [
+    "ProjectState.scenes",
+    "ProjectState.characters"
+  ],
+  "outputs": [
+    "anim2d_keyframes.json",
+    "assets/anim2d_preview.svg"
+  ],
+  "memory_strategy": "keyframe_curve_store",
+  "quality_gates": [
+    "keyframes_monotonic",
+    "bezier_handles_valid"
+  ]
+}

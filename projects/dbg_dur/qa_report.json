@@ -1,0 +1,45 @@
+{
+  "project_id": "dbg_dur",
+  "passed": true,
+  "overall_score": 100.0,
+  "checks": [
+    {
+      "check_name": "timeline_duration_alignment",
+      "passed": true,
+      "score": 100.0,
+      "details": "Scene total 4.00s vs target 4.00s.",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "character_continuity_lock",
+      "passed": true,
+      "score": 100.0,
+      "details": "Characters=2, issues=0",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "asset_file_integrity",
+      "passed": true,
+      "score": 100.0,
+      "details": "Verified 25 registered assets; missing=0.",
+      "remediation_agent": null,
+      "remediation_action": null
+    },
+    {
+      "check_name": "hardware_ram_safety",
+      "passed": true,
+      "score": 100.0,
+      "details": "Tier=draft, concurrency=1, blender_samples=4.",
+      "remediation_agent": null,
+      "remediation_action": null
+    }
+  ],
+  "media_probe": {
+    "registered_assets": 25,
+    "scene_count": 3
+  },
+  "revision_count": 0,
+  "created_at": "2026-11-28T04:51:58.974730+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "agent_id": "resource_management",
+  "name": "DOS Resource Management Agent",
+  "department": "studio_ops",
+  "description": "Profiles CPU cores, RAM, and disk space via ResourceManager to enforce safe render concurrency and quality tier ceilings.",
+  "system_prompt_file": ".codex/system-prompts/resource_management.md",
+  "python_class": "dos_storycraft.agents.studio_ops:ResourceManagementAgent",
+  "skills": [
+    "hardware-profiling",
+    "memory-throttling",
+    "queue-telemetry"
+  ],
+  "integrations": [
+    "resource-manager"
+  ],
+  "inputs": [
+    "ProductionRequest"
+  ],
+  "outputs": [
+    "resource_telemetry.json"
+  ],
+  "memory_strategy": "system_telemetry_snapshot",
+  "quality_gates": [
+    "memory_budget_checked",
+    "worker_cap_enforced"
+  ]
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOS AI STORYCRAFT — Studio OS</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">DOS</div>
+        <div>
+          <h1>STORYCRAFT</h1>
+          <span>STUDIO OS v0.1</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="overview">Studio Overview</button>
+        <button class="nav-btn" data-tab="create">New Production</button>
+        <button class="nav-btn" data-tab="agents">Agents (30+)</button>
+        <button class="nav-btn" data-tab="skills">Skills (28+)</button>
+        <button class="nav-btn" data-tab="workflows">Workflows (20)</button>
+        <button class="nav-btn" data-tab="integrations">Integrations</button>
+        <button class="nav-btn" data-tab="demos">Demo Productions</button>
+        <button class="nav-btn" data-tab="research">R&amp;D Lab</button>
+      </nav>
+      <div class="sys-widget" id="sysWidget">
+        <div class="sys-title">SYSTEM TELEMETRY</div>
+        <div id="sysMetrics">Probing hardware...</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="tabTitle">Studio Overview</h2>
+          <p class="subtitle">Autonomous Multi-Agent Animation, VFX &amp; Hybrid Reality Ecosystem</p>
+        </div>
+        <div class="status-pill" id="studioStatus">READY</div>
+      </header>
+
+      <section id="tab-overview" class="tab-panel active">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="split-grid">
+          <div class="card">
+            <h3>Active &amp; Completed Projects</h3>
+            <div id="projectsList" class="list-box">Loading projects...</div>
+          </div>
+          <div class="card">
+            <h3>Live Studio Event Stream</h3>
+            <div id="eventsList" class="log-box">Waiting for telemetry...</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-create" class="tab-panel">
+        <div class="card">
+          <h3>Launch Autonomous Production</h3>
+          <form id="produceForm" class="form-grid">
+            <label>Project Title <input type="text" id="projTitle" value="Lanterns in the Rain" required /></label>
+            <label>Workflow Category
+              <select id="projWorkflow">
+                <option value="">Auto-Detect from Brief</option>
+              </select>
+            </label>
+            <label>Quality Tier
+              <select id="projQuality">
+                <option value="draft">Draft (360p / 12fps)</option>
+                <option value="preview" selected>Preview (480p / 15fps)</option>
+                <option value="standard">Standard (720p / 24fps)</option>
+                <option value="high">High (1080p / 24fps)</option>
+                <option value="cinematic">Cinematic (1080p / 30fps)</option>
+              </select>
+            </label>
+            <label>Target Duration (sec) <input type="number" id="projDuration" value="12" min="4" max="180" /></label>
+            <label class="full">Creative Brief
+              <textarea id="projBrief" rows="4" required>Create an emotional hybrid reality animated story about a small fox holding a glowing paper lantern walking through a misty 3D stone courtyard.</textarea>
+            </label>
+            <div class="full">
+              <button type="submit" class="primary-btn">Execute Autonomous Pipeline</button>
+            </div>
+          </form>
+          <pre id="produceOutput" class="code-out"></pre>
+        </div>
+      </section>
+
+      <section id="tab-agents" class="tab-panel"><div id="agentsGrid" class="cards-grid"></div></section>
+      <section id="tab-skills" class="tab-panel"><div id="skillsGrid" class="cards-grid"></div></section>
+      <section id="tab-workflows" class="tab-panel"><div id="workflowsGrid" class="cards-grid"></div></section>
+      <section id="tab-integrations" class="tab-panel"><div id="integrationsGrid" class="cards-grid"></div></section>
+      <section id="tab-demos" class="tab-panel"><div id="demosGrid" class="cards-grid"></div></section>
+      <section id="tab-research" class="tab-panel"><div id="researchPanel" class="card"></div></section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

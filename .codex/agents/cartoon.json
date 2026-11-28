@@ -1,0 +1,30 @@
+{
+  "agent_id": "cartoon",
+  "name": "DOS Cartoon Agent",
+  "department": "animation",
+  "description": "Applies stylized 2D cartoon principles (squash-and-stretch, anticipation, smear frames, bold ink weights) across shots.",
+  "system_prompt_file": ".codex/system-prompts/cartoon.md",
+  "python_class": "dos_storycraft.agents.animation:CartoonAgent",
+  "skills": [
+    "cartoon-principles",
+    "squash-and-stretch",
+    "smear-frames"
+  ],
+  "integrations": [
+    "opentoonz",
+    "synfig",
+    "svg"
+  ],
+  "inputs": [
+    "ProjectState.scenes",
+    "ProjectState.characters"
+  ],
+  "outputs": [
+    "cartoon_animation_spec.json"
+  ],
+  "memory_strategy": "animation_style_sheet",
+  "quality_gates": [
+    "exaggeration_params_set",
+    "ink_line_weight_locked"
+  ]
+}

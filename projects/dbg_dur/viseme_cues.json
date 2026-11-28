@@ -1,0 +1,165 @@
+{
+  "fps": 12,
+  "tracks": [
+    {
+      "shot_id": "scene_1_shot_1",
+      "fps": 12,
+      "cues": [
+        {
+          "frame": 0,
+          "viseme": "C"
+        },
+        {
+          "frame": 1,
+          "viseme": "O"
+        },
+        {
+          "frame": 2,
+          "viseme": "F"
+        },
+        {
+          "frame": 3,
+          "viseme": "A"
+        },
+        {
+          "frame": 4,
+          "viseme": "C"
+        },
+        {
+          "frame": 5,
+          "viseme": "D"
+        },
+        {
+          "frame": 6,
+          "viseme": "E"
+        },
+        {
+          "frame": 6,
+          "viseme": "X"
+        }
+      ]
+    },
+    {
+      "shot_id": "scene_1_shot_2",
+      "fps": 12,
+      "cues": [
+        {
+          "frame": 0,
+          "viseme": "D"
+        },
+        {
+          "frame": 1,
+          "viseme": "C"
+        },
+        {
+          "frame": 2,
+          "viseme": "A"
+        },
+        {
+          "frame": 3,
+          "viseme": "D"
+        },
+        {
+          "frame": 4,
+          "viseme": "C"
+        },
+        {
+          "frame": 5,
+          "viseme": "C"
+        },
+        {
+          "frame": 6,
+          "viseme": "A"
+        },
+        {
+          "frame": 6,
+          "viseme": "X"
+        }
+      ]
+    },
+    {
+      "shot_id": "scene_2_shot_2",
+      "fps": 12,
+      "cues": [
+        {
+          "frame": 0,
+          "viseme": "C"
+        },
+        {
+          "frame": 1,
+          "viseme": "E"
+        },
+        {
+          "frame": 2,
+          "viseme": "A"
+        },
+        {
+          "frame": 3,
+          "viseme": "D"
+        },
+        {
+          "frame": 4,
+          "viseme": "C"
+        },
+        {
+          "frame": 5,
+          "viseme": "F"
+        },
+        {
+          "frame": 6,
+          "viseme": "O"
+        },
+        {
+          "frame": 7,
+          "viseme": "C"
+        },
+        {
+          "frame": 8,
+          "viseme": "D"
+        },
+        {
+          "frame": 8,
+          "viseme": "X"
+        }
+      ]
+    },
+    {
+      "shot_id": "scene_3_shot_2",
+      "fps": 12,
+      "cues": [
+        {
+          "frame": 0,
+          "viseme": "D"
+        },
+        {
+          "frame": 1,
+          "viseme": "C"
+        },
+        {
+          "frame": 2,
+          "viseme": "A"
+        },
+        {
+          "frame": 3,
+          "viseme": "D"
+        },
+        {
+          "frame": 4,
+          "viseme": "C"
+        },
+        {
+          "frame": 5,
+          "viseme": "C"
+        },
+        {
+          "frame": 6,
+          "viseme": "A"
+        },
+        {
+          "frame": 6,
+          "viseme": "X"
+        }
+      ]
+    }
+  ]
+}

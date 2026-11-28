@@ -1,0 +1,21 @@
+{
+  "color_space": "Rec.709",
+  "look_name": "warm_filmic_vibrance",
+  "lift_rgb": [
+    1.01,
+    1.0,
+    0.98
+  ],
+  "gamma_rgb": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "gain_rgb": [
+    1.04,
+    1.01,
+    0.96
+  ],
+  "contrast": 1.08,
+  "saturation": 1.12
+}

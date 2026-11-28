@@ -1,0 +1,25 @@
+{
+  "agent_id": "volumetric_simulation",
+  "name": "DOS Volumetric Simulation Agent",
+  "department": "visual_fx",
+  "description": "Configures lightweight Eevee volumetric fog, god-ray scatter, and smoke domains within integrated-GPU tile budgets.",
+  "system_prompt_file": ".codex/system-prompts/volumetric_simulation.md",
+  "python_class": "dos_storycraft.agents.visual_fx:VolumetricSimulationAgent",
+  "skills": [
+    "volumetric-scattering",
+    "eevee-volume-budget"
+  ],
+  "integrations": [
+    "blender"
+  ],
+  "inputs": [
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "volumetric_sim_config.json"
+  ],
+  "memory_strategy": "volume_domain_spec",
+  "quality_gates": [
+    "eevee_tile_size_safe"
+  ]
+}

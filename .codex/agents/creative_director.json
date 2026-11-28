@@ -1,0 +1,30 @@
+{
+  "agent_id": "creative_director",
+  "name": "DOS Creative Director",
+  "department": "preproduction",
+  "description": "Central creative orchestrator that classifies workflow intent, visual style, complexity score, and per-project agent/skill DAG.",
+  "system_prompt_file": ".codex/system-prompts/creative_director.md",
+  "python_class": "dos_storycraft.agents.preproduction:CreativeDirectorAgent",
+  "skills": [
+    "creative-direction",
+    "workflow-routing",
+    "story-structuring"
+  ],
+  "integrations": [
+    "project-state",
+    "event-bus"
+  ],
+  "inputs": [
+    "ProductionRequest"
+  ],
+  "outputs": [
+    "ProductionPlan",
+    "production_plan.json"
+  ],
+  "memory_strategy": "global_project_plan",
+  "quality_gates": [
+    "workflow_classified",
+    "agents_selected",
+    "stages_ordered"
+  ]
+}

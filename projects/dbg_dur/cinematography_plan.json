@@ -1,0 +1,76 @@
+{
+  "shots": [
+    {
+      "shot_id": "scene_1_shot_1",
+      "focal_length_mm": 24,
+      "aperture_f_stop": 2.8,
+      "camera_move": "push_in",
+      "lighting_preset": "cinematic_rim",
+      "rule_of_thirds_anchor": [
+        0.33,
+        0.38
+      ],
+      "headroom_ratio": 0.14
+    },
+    {
+      "shot_id": "scene_1_shot_2",
+      "focal_length_mm": 35,
+      "aperture_f_stop": 2.8,
+      "camera_move": "pan",
+      "lighting_preset": "soft_key_fill",
+      "rule_of_thirds_anchor": [
+        0.67,
+        0.38
+      ],
+      "headroom_ratio": 0.14
+    },
+    {
+      "shot_id": "scene_2_shot_1",
+      "focal_length_mm": 50,
+      "aperture_f_stop": 2.0,
+      "camera_move": "orbit",
+      "lighting_preset": "golden_hour",
+      "rule_of_thirds_anchor": [
+        0.33,
+        0.38
+      ],
+      "headroom_ratio": 0.14
+    },
+    {
+      "shot_id": "scene_2_shot_2",
+      "focal_length_mm": 85,
+      "aperture_f_stop": 2.0,
+      "camera_move": "pan",
+      "lighting_preset": "cinematic_rim",
+      "rule_of_thirds_anchor": [
+        0.67,
+        0.38
+      ],
+      "headroom_ratio": 0.14
+    },
+    {
+      "shot_id": "scene_3_shot_1",
+      "focal_length_mm": 24,
+      "aperture_f_stop": 2.8,
+      "camera_move": "crane_up",
+      "lighting_preset": "soft_key_fill",
+      "rule_of_thirds_anchor": [
+        0.33,
+        0.38
+      ],
+      "headroom_ratio": 0.14
+    },
+    {
+      "shot_id": "scene_3_shot_2",
+      "focal_length_mm": 35,
+      "aperture_f_stop": 2.8,
+      "camera_move": "push_in",
+      "lighting_preset": "golden_hour",
+      "rule_of_thirds_anchor": [
+        0.67,
+        0.38
+      ],
+      "headroom_ratio": 0.14
+    }
+  ]
+}

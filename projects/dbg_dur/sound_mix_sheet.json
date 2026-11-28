@@ -1,0 +1,103 @@
+{
+  "target_lufs": -14.0,
+  "true_peak_dbtp": -1.0,
+  "total_duration_sec": 4.0,
+  "cues": [
+    {
+      "shot_id": "scene_1_shot_1",
+      "cue": "ambience_layer",
+      "start_sec": 0.0,
+      "duration_sec": 0.62,
+      "gain_db": -16.0,
+      "pan": 0.0
+    },
+    {
+      "shot_id": "scene_1_shot_1",
+      "cue": "motion_whoosh",
+      "start_sec": 0.25,
+      "duration_sec": 0.62,
+      "gain_db": -9.0,
+      "pan": -0.25
+    },
+    {
+      "shot_id": "scene_1_shot_2",
+      "cue": "dialogue_room_tone",
+      "start_sec": 0.62,
+      "duration_sec": 0.58,
+      "gain_db": -9.0,
+      "pan": 0.0
+    },
+    {
+      "shot_id": "scene_1_shot_2",
+      "cue": "accent_chime",
+      "start_sec": 0.87,
+      "duration_sec": 0.58,
+      "gain_db": -9.0,
+      "pan": -0.25
+    },
+    {
+      "shot_id": "scene_2_shot_1",
+      "cue": "ambience_layer",
+      "start_sec": 1.2,
+      "duration_sec": 0.83,
+      "gain_db": -16.0,
+      "pan": 0.0
+    },
+    {
+      "shot_id": "scene_2_shot_1",
+      "cue": "motion_whoosh",
+      "start_sec": 1.45,
+      "duration_sec": 0.83,
+      "gain_db": -9.0,
+      "pan": -0.25
+    },
+    {
+      "shot_id": "scene_2_shot_2",
+      "cue": "dialogue_room_tone",
+      "start_sec": 2.03,
+      "duration_sec": 0.77,
+      "gain_db": -9.0,
+      "pan": 0.0
+    },
+    {
+      "shot_id": "scene_2_shot_2",
+      "cue": "accent_chime",
+      "start_sec": 2.28,
+      "duration_sec": 0.77,
+      "gain_db": -9.0,
+      "pan": -0.25
+    },
+    {
+      "shot_id": "scene_3_shot_1",
+      "cue": "ambience_layer",
+      "start_sec": 2.8,
+      "duration_sec": 0.62,
+      "gain_db": -16.0,
+      "pan": 0.0
+    },
+    {
+      "shot_id": "scene_3_shot_1",
+      "cue": "motion_whoosh",
+      "start_sec": 3.05,
+      "duration_sec": 0.62,
+      "gain_db": -9.0,
+      "pan": -0.25
+    },
+    {
+      "shot_id": "scene_3_shot_2",
+      "cue": "dialogue_room_tone",
+      "start_sec": 3.42,
+      "duration_sec": 0.58,
+      "gain_db": -9.0,
+      "pan": 0.0
+    },
+    {
+      "shot_id": "scene_3_shot_2",
+      "cue": "accent_chime",
+      "start_sec": 3.67,
+      "duration_sec": 0.58,
+      "gain_db": -9.0,
+      "pan": -0.25
+    }
+  ]
+}

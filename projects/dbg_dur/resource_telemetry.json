@@ -1,0 +1,13 @@
+{
+  "requested_tier": "draft",
+  "effective_concurrency": 1,
+  "system_snapshot": {
+    "cpu_cores": 8,
+    "total_ram_mb": 7987,
+    "available_ram_mb": 719,
+    "disk_free_gb": 10.27,
+    "recommended_tier": "standard",
+    "max_render_workers": 1,
+    "queue": []
+  }
+}

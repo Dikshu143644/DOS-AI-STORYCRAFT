@@ -1,0 +1,32 @@
+{
+  "agent_id": "storytelling",
+  "name": "DOS Storytelling Agent",
+  "department": "preproduction",
+  "description": "Transforms a creative brief into a timed multi-act script, SceneSpec breakdown, ShotSpec beat sheet, and dialogue cues.",
+  "system_prompt_file": ".codex/system-prompts/storytelling.md",
+  "python_class": "dos_storycraft.agents.preproduction:StorytellingAgent",
+  "skills": [
+    "story-structuring",
+    "screenwriting",
+    "beat-pacing"
+  ],
+  "integrations": [
+    "project-state"
+  ],
+  "inputs": [
+    "ProductionRequest",
+    "ProductionPlan"
+  ],
+  "outputs": [
+    "ProjectState.script",
+    "ProjectState.scenes",
+    "script.json",
+    "script.md"
+  ],
+  "memory_strategy": "narrative_timeline",
+  "quality_gates": [
+    "duration_matches_target",
+    "every_scene_has_shots",
+    "dialogue_assigned_to_speakers"
+  ]
+}

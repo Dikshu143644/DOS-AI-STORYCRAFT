@@ -1,0 +1,29 @@
+{
+  "agent_id": "character_consistency",
+  "name": "DOS Character Consistency Agent",
+  "department": "preproduction",
+  "description": "Enforces character identity locks, palette hex normalization, proportion tolerances, and shot-character reference integrity.",
+  "system_prompt_file": ".codex/system-prompts/character_consistency.md",
+  "python_class": "dos_storycraft.agents.preproduction:CharacterConsistencyAgent",
+  "skills": [
+    "continuity-verification",
+    "palette-lock",
+    "identity-hashing"
+  ],
+  "integrations": [
+    "asset-continuity"
+  ],
+  "inputs": [
+    "ProjectState.characters",
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "continuity_lock.json"
+  ],
+  "memory_strategy": "identity_lock_ledger",
+  "quality_gates": [
+    "all_hashes_valid",
+    "all_shot_characters_registered",
+    "palettes_locked"
+  ]
+}

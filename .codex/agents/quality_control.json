@@ -1,0 +1,31 @@
+{
+  "agent_id": "quality_control",
+  "name": "DOS Quality Control Agent",
+  "department": "studio_ops",
+  "description": "Audits timeline duration, character continuity, registered asset checksums, and hardware safety compliance, emitting a QAReport.",
+  "system_prompt_file": ".codex/system-prompts/quality_control.md",
+  "python_class": "dos_storycraft.agents.studio_ops:QualityControlAgent",
+  "skills": [
+    "qa-inspection",
+    "continuity-audit",
+    "asset-verification"
+  ],
+  "integrations": [
+    "asset-continuity",
+    "ffprobe",
+    "resource-manager"
+  ],
+  "inputs": [
+    "ProjectState"
+  ],
+  "outputs": [
+    "ProjectState.qa_reports",
+    "qa_report.json"
+  ],
+  "memory_strategy": "qa_audit_history",
+  "quality_gates": [
+    "all_registered_assets_exist",
+    "continuity_verified",
+    "overall_score_ge_75"
+  ]
+}

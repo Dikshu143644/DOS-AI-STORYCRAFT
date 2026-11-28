@@ -1,0 +1,33 @@
+{
+  "agent_id": "rendering",
+  "name": "DOS Rendering Agent",
+  "department": "post_audio",
+  "description": "Generates hardware-throttled render manifests (FFmpeg H.264/CRF + Blender Eevee caps) and renders a preview slate PNG.",
+  "system_prompt_file": ".codex/system-prompts/rendering.md",
+  "python_class": "dos_storycraft.agents.post_audio:RenderingAgent",
+  "skills": [
+    "ffmpeg-encoding",
+    "blender-render-queue",
+    "hardware-throttling"
+  ],
+  "integrations": [
+    "ffmpeg",
+    "blender",
+    "pillow",
+    "resource-manager"
+  ],
+  "inputs": [
+    "ProjectState.scenes",
+    "ProductionRequest"
+  ],
+  "outputs": [
+    "render_manifest.json",
+    "assets/render_preview_frame.png"
+  ],
+  "memory_strategy": "render_job_queue",
+  "quality_gates": [
+    "crf_within_preset",
+    "concurrency_within_ram_cap",
+    "preview_frame_rendered"
+  ]
+}

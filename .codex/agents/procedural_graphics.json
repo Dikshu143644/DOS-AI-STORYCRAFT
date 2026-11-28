@@ -1,0 +1,31 @@
+{
+  "agent_id": "procedural_graphics",
+  "name": "DOS Procedural Graphics Agent",
+  "department": "visual_fx",
+  "description": "Generates deterministic procedural noise seeds, scatter rules, and a tileable SVG procedural pattern texture.",
+  "system_prompt_file": ".codex/system-prompts/procedural_graphics.md",
+  "python_class": "dos_storycraft.agents.visual_fx:ProceduralGraphicsAgent",
+  "skills": [
+    "procedural-shaders",
+    "noise-synthesis",
+    "svg-patterns"
+  ],
+  "integrations": [
+    "svg",
+    "blender",
+    "numpy"
+  ],
+  "inputs": [
+    "ProductionRequest",
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "procedural_materials.json",
+    "assets/procedural_texture.svg"
+  ],
+  "memory_strategy": "procedural_seed_table",
+  "quality_gates": [
+    "seeds_deterministic",
+    "texture_svg_valid"
+  ]
+}

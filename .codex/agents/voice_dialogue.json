@@ -1,0 +1,30 @@
+{
+  "agent_id": "voice_dialogue",
+  "name": "DOS Voice and Dialogue Agent",
+  "department": "post_audio",
+  "description": "Maps shot dialogue lines to CharacterBible Edge-TTS voice profiles and exports timed dialogue scripts and .srt subtitles.",
+  "system_prompt_file": ".codex/system-prompts/voice_dialogue.md",
+  "python_class": "dos_storycraft.agents.post_audio:VoiceDialogueAgent",
+  "skills": [
+    "dialogue-directing",
+    "edge-tts-mapping",
+    "subtitle-timing"
+  ],
+  "integrations": [
+    "edge_tts",
+    "ffmpeg"
+  ],
+  "inputs": [
+    "ProjectState.scenes",
+    "ProjectState.characters"
+  ],
+  "outputs": [
+    "dialogue_script.json",
+    "assets/subtitles.srt"
+  ],
+  "memory_strategy": "dialogue_cue_ledger",
+  "quality_gates": [
+    "every_dialogue_has_voice",
+    "srt_timecodes_monotonic"
+  ]
+}

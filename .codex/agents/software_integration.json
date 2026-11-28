@@ -1,0 +1,30 @@
+{
+  "agent_id": "software_integration",
+  "name": "DOS Software Integration Agent",
+  "department": "studio_ops",
+  "description": "Probes local CLI binaries and Python packages and maps graceful fallback adapters (OpenToonz, Synfig, Krita, Natron, Godot, Manim).",
+  "system_prompt_file": ".codex/system-prompts/software_integration.md",
+  "python_class": "dos_storycraft.agents.studio_ops:SoftwareIntegrationAgent",
+  "skills": [
+    "tool-discovery",
+    "adapter-routing",
+    "graceful-fallback"
+  ],
+  "integrations": [
+    "blender",
+    "ffmpeg",
+    "chromium",
+    "python"
+  ],
+  "inputs": [
+    "ProductionPlan"
+  ],
+  "outputs": [
+    "software_capabilities.json"
+  ],
+  "memory_strategy": "host_capability_cache",
+  "quality_gates": [
+    "capabilities_probed",
+    "fallbacks_mapped"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "agent_id": "hybrid_reality",
+  "name": "DOS Hybrid Reality Agent",
+  "department": "animation",
+  "description": "Aligns synthetic 2D/3D CG characters with real-world camera-tracked plates using intrinsics, ground shadow catchers, and occlusion mattes.",
+  "system_prompt_file": ".codex/system-prompts/hybrid_reality.md",
+  "python_class": "dos_storycraft.agents.animation:HybridRealityAgent",
+  "skills": [
+    "camera-tracking",
+    "shadow-catcher",
+    "depth-occlusion"
+  ],
+  "integrations": [
+    "opencv",
+    "mediapipe",
+    "blender"
+  ],
+  "inputs": [
+    "ProjectState.scenes",
+    "ProductionRequest"
+  ],
+  "outputs": [
+    "hybrid_reality_tracking.json"
+  ],
+  "memory_strategy": "camera_solve_cache",
+  "quality_gates": [
+    "camera_intrinsics_valid",
+    "shadow_catcher_enabled"
+  ]
+}

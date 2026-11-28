@@ -1,0 +1,30 @@
+{
+  "agent_id": "color_grading",
+  "name": "DOS Color Grading Agent",
+  "department": "post_audio",
+  "description": "Derives color grading lift/gamma/gain curves and exports a valid .cube 3D LUT file matching the project visual style.",
+  "system_prompt_file": ".codex/system-prompts/color_grading.md",
+  "python_class": "dos_storycraft.agents.post_audio:ColorGradingAgent",
+  "skills": [
+    "color-grading",
+    "3d-lut-generation",
+    "filmic-tone-map"
+  ],
+  "integrations": [
+    "ffmpeg",
+    "opencv"
+  ],
+  "inputs": [
+    "ProductionRequest",
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "color_grade_spec.json",
+    "assets/studio_look.cube"
+  ],
+  "memory_strategy": "look_lut_spec",
+  "quality_gates": [
+    "cube_lut_valid",
+    "rec709_safe"
+  ]
+}

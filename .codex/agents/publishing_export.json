@@ -1,0 +1,30 @@
+{
+  "agent_id": "publishing_export",
+  "name": "DOS Publishing and Export Agent",
+  "department": "studio_ops",
+  "description": "Packages approved project assets, platform delivery profiles, and checksum manifests into publishing_manifest.json and release notes.",
+  "system_prompt_file": ".codex/system-prompts/publishing_export.md",
+  "python_class": "dos_storycraft.agents.studio_ops:PublishingExportAgent",
+  "skills": [
+    "release-packaging",
+    "platform-transcoding",
+    "checksum-manifest"
+  ],
+  "integrations": [
+    "ffmpeg",
+    "asset-continuity"
+  ],
+  "inputs": [
+    "ProjectState",
+    "ProjectState.assets"
+  ],
+  "outputs": [
+    "publishing_manifest.json",
+    "README_RELEASE.md"
+  ],
+  "memory_strategy": "release_package",
+  "quality_gates": [
+    "all_formats_mapped",
+    "checksums_recorded"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "lines": [
+    {
+      "shot_id": "scene_1_shot_1",
+      "speaker_id": "nova",
+      "voice_profile": "en-US-AriaNeural",
+      "text": "Nova steps forward: A 4s 2D cartoon.",
+      "start_sec": 0.05,
+      "end_sec": 0.57,
+      "rate": "+0%",
+      "pitch": "+0Hz"
+    },
+    {
+      "shot_id": "scene_1_shot_2",
+      "speaker_id": "nova",
+      "voice_profile": "en-US-AriaNeural",
+      "text": "That changed everything.",
+      "start_sec": 0.67,
+      "end_sec": 1.15,
+      "rate": "+0%",
+      "pitch": "+0Hz"
+    },
+    {
+      "shot_id": "scene_2_shot_2",
+      "speaker_id": "pip",
+      "voice_profile": "en-US-GuyNeural",
+      "text": "Ready for the next step!",
+      "start_sec": 2.08,
+      "end_sec": 2.75,
+      "rate": "+0%",
+      "pitch": "+0Hz"
+    },
+    {
+      "shot_id": "scene_3_shot_2",
+      "speaker_id": "nova",
+      "voice_profile": "en-US-AriaNeural",
+      "text": "That changed everything.",
+      "start_sec": 3.47,
+      "end_sec": 3.95,
+      "rate": "+0%",
+      "pitch": "+0Hz"
+    }
+  ]
+}

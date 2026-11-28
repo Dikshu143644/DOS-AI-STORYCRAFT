@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <circle cx="720" cy="140" r="68" fill="#93C5FD" opacity="0.85"/>
+  <path d="M0,340 Q180,260 360,330 T720,310 T960,340 L960,540 L0,540 Z" fill="#111827" opacity="0.65"/>
+  <path d="M0,410 Q240,360 480,405 T960,395 L960,540 L0,540 Z" fill="#0B1120"/>
+  <rect x="24" y="24" width="420" height="64" rx="8" fill="#000000" opacity="0.55"/>
+  <text x="40" y="52" font-size="18" font-family="sans-serif" font-weight="bold" fill="#F9FAFB">Environment Blueprint (3 Worlds)</text>
+  <text x="40" y="74" font-size="12" font-family="sans-serif" fill="#D1D5DB">Primary: luminous_workshop | Fog: 0.18 | Parallax: 4 Layers</text>
+</svg>

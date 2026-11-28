@@ -1,0 +1,31 @@
+{
+  "agent_id": "motion_capture",
+  "name": "DOS Motion Capture Agent",
+  "department": "animation",
+  "description": "Generates 33-landmark MediaPipe/BVH-compatible skeletal motion capture tracks with jitter smoothing.",
+  "system_prompt_file": ".codex/system-prompts/motion_capture.md",
+  "python_class": "dos_storycraft.agents.animation:MotionCaptureAgent",
+  "skills": [
+    "pose-estimation",
+    "bvh-retargeting",
+    "motion-smoothing"
+  ],
+  "integrations": [
+    "mediapipe",
+    "opencv",
+    "numpy"
+  ],
+  "inputs": [
+    "ProjectState.scenes",
+    "ProjectState.characters"
+  ],
+  "outputs": [
+    "mocap_tracks.json",
+    "assets/mocap_clip.bvh"
+  ],
+  "memory_strategy": "skeleton_frame_buffer",
+  "quality_gates": [
+    "bone_hierarchy_valid",
+    "jitter_filter_configured"
+  ]
+}

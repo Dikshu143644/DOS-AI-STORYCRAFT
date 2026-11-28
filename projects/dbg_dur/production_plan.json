@@ -1,0 +1,89 @@
+{
+  "project_id": "dbg_dur",
+  "title": "Spark",
+  "detected_workflow": "2d_cartoon",
+  "visual_style": "vibrant 2D vector cartoon",
+  "complexity_score": 3,
+  "selected_agents": [
+    "creative_director",
+    "storytelling",
+    "character_design",
+    "character_consistency",
+    "environment_design",
+    "storyboard",
+    "cinematography",
+    "cartoon",
+    "animation_2d",
+    "particle_effects",
+    "sound_design",
+    "voice_dialogue",
+    "lip_sync",
+    "video_editing",
+    "compositing",
+    "color_grading",
+    "rendering",
+    "resource_management",
+    "quality_control",
+    "publishing_export"
+  ],
+  "selected_skills": [
+    "story-structuring",
+    "character-turnaround",
+    "visual-storyboard",
+    "ffmpeg-mastering"
+  ],
+  "selected_integrations": [
+    "ffmpeg",
+    "pillow",
+    "svg",
+    "edge_tts"
+  ],
+  "stages": [
+    {
+      "stage": "preproduction",
+      "agents": [
+        "creative_director",
+        "storytelling",
+        "character_design",
+        "character_consistency",
+        "environment_design",
+        "storyboard"
+      ]
+    },
+    {
+      "stage": "animation",
+      "agents": [
+        "cartoon",
+        "animation_2d"
+      ]
+    },
+    {
+      "stage": "vfx_camera",
+      "agents": [
+        "cinematography",
+        "particle_effects"
+      ]
+    },
+    {
+      "stage": "post_audio",
+      "agents": [
+        "sound_design",
+        "voice_dialogue",
+        "lip_sync",
+        "video_editing",
+        "compositing",
+        "color_grading",
+        "rendering"
+      ]
+    },
+    {
+      "stage": "studio_ops",
+      "agents": [
+        "resource_management",
+        "quality_control",
+        "publishing_export"
+      ]
+    }
+  ],
+  "created_at": "2026-11-28T04:51:58.334034+00:00"
+}

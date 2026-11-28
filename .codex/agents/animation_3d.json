@@ -1,0 +1,32 @@
+{
+  "agent_id": "animation_3d",
+  "name": "DOS 3D Animation Agent",
+  "department": "animation",
+  "description": "Builds 3D Eevee/Workbench animation blockouts and exports interoperable OpenUSD (.usda) and glTF 2.0 (.gltf) scene graphs.",
+  "system_prompt_file": ".codex/system-prompts/animation_3d.md",
+  "python_class": "dos_storycraft.agents.animation:Animation3DAgent",
+  "skills": [
+    "3d-rigging",
+    "blender-eevee",
+    "usd-gltf-export"
+  ],
+  "integrations": [
+    "blender",
+    "usd",
+    "gltf"
+  ],
+  "inputs": [
+    "ProjectState.scenes",
+    "ProjectState.characters"
+  ],
+  "outputs": [
+    "anim3d_rig_keyframes.json",
+    "assets/*.usda",
+    "assets/*.gltf"
+  ],
+  "memory_strategy": "scene_graph_state",
+  "quality_gates": [
+    "eevee_sample_cap_safe",
+    "usd_and_gltf_exported"
+  ]
+}

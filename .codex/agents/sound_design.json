@@ -1,0 +1,28 @@
+{
+  "agent_id": "sound_design",
+  "name": "DOS Sound Design Agent",
+  "department": "post_audio",
+  "description": "Builds timecoded foley, ambience, and SFX mix sheets mastered to -14.0 LUFS / -1.0 dBTP.",
+  "system_prompt_file": ".codex/system-prompts/sound_design.md",
+  "python_class": "dos_storycraft.agents.post_audio:SoundDesignAgent",
+  "skills": [
+    "foley-spotting",
+    "loudness-mastering",
+    "sfx-layering"
+  ],
+  "integrations": [
+    "ffmpeg",
+    "audio"
+  ],
+  "inputs": [
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "sound_mix_sheet.json"
+  ],
+  "memory_strategy": "audio_cue_timeline",
+  "quality_gates": [
+    "target_lufs_minus_14",
+    "true_peak_safe"
+  ]
+}

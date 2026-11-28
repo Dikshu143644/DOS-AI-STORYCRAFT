@@ -1,0 +1,30 @@
+{
+  "agent_id": "anime",
+  "name": "DOS Anime Agent",
+  "department": "animation",
+  "description": "Authors anime production x-sheets with on-twos/on-threes cadence, sakuga impact flags, speed-line overlays, and cel rim highlights.",
+  "system_prompt_file": ".codex/system-prompts/anime.md",
+  "python_class": "dos_storycraft.agents.animation:AnimeAgent",
+  "skills": [
+    "anime-xsheet",
+    "cel-shading",
+    "sakuga-pacing"
+  ],
+  "integrations": [
+    "krita",
+    "opentoonz",
+    "ffmpeg"
+  ],
+  "inputs": [
+    "ProjectState.scenes",
+    "ProjectState.characters"
+  ],
+  "outputs": [
+    "anime_production_sheet.json"
+  ],
+  "memory_strategy": "dope_sheet",
+  "quality_gates": [
+    "cadence_defined",
+    "cel_layers_mapped"
+  ]
+}

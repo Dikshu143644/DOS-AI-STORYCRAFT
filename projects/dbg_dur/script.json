@@ -1,0 +1,181 @@
+{
+  "project_id": "dbg_dur",
+  "title": "Spark",
+  "workflow": "2d_cartoon",
+  "target_duration_sec": 4.0,
+  "actual_duration_sec": 4.0,
+  "characters_referenced": [
+    "Nova",
+    "Pip"
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_1",
+      "title": "Act I — Hook & World Setup",
+      "environment": "luminous_workshop",
+      "mood": "curious",
+      "duration_sec": 1.2,
+      "shots": [
+        {
+          "shot_id": "scene_1_shot_1",
+          "scene_id": "scene_1",
+          "index": 1,
+          "duration_sec": 0.62,
+          "description": "[Act I — Hook & World Setup] Wide/medium action: A 4s 2D cartoon",
+          "camera_move": "push_in",
+          "lighting_preset": "cinematic_rim",
+          "characters": [
+            "nova"
+          ],
+          "dialogue": "Nova steps forward: A 4s 2D cartoon.",
+          "speaker_id": "nova",
+          "sfx_cues": [
+            "ambience_layer",
+            "motion_whoosh"
+          ],
+          "vfx_cues": [
+            "atmospheric_particles"
+          ],
+          "render_engine": "anim2d",
+          "layer_outputs": {}
+        },
+        {
+          "shot_id": "scene_1_shot_2",
+          "scene_id": "scene_1",
+          "index": 2,
+          "duration_sec": 0.58,
+          "description": "[Act I — Hook & World Setup] Reaction & payoff beat with Nova and Pip",
+          "camera_move": "pan",
+          "lighting_preset": "cinematic_rim",
+          "characters": [
+            "nova",
+            "pip"
+          ],
+          "dialogue": "That changed everything.",
+          "speaker_id": "nova",
+          "sfx_cues": [
+            "dialogue_room_tone",
+            "accent_chime"
+          ],
+          "vfx_cues": [
+            "rim_highlight"
+          ],
+          "render_engine": "anim2d",
+          "layer_outputs": {}
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_2",
+      "title": "Act II — Turning Point & Action",
+      "environment": "kinetic_sky_corridor",
+      "mood": "energetic",
+      "duration_sec": 1.6,
+      "shots": [
+        {
+          "shot_id": "scene_2_shot_1",
+          "scene_id": "scene_2",
+          "index": 3,
+          "duration_sec": 0.83,
+          "description": "[Act II — Turning Point & Action] Wide/medium action: A 4s 2D cartoon",
+          "camera_move": "orbit",
+          "lighting_preset": "soft_key_fill",
+          "characters": [
+            "nova"
+          ],
+          "dialogue": null,
+          "speaker_id": null,
+          "sfx_cues": [
+            "ambience_layer",
+            "motion_whoosh"
+          ],
+          "vfx_cues": [
+            "atmospheric_particles"
+          ],
+          "render_engine": "anim2d",
+          "layer_outputs": {}
+        },
+        {
+          "shot_id": "scene_2_shot_2",
+          "scene_id": "scene_2",
+          "index": 4,
+          "duration_sec": 0.77,
+          "description": "[Act II — Turning Point & Action] Reaction & payoff beat with Nova and Pip",
+          "camera_move": "pan",
+          "lighting_preset": "soft_key_fill",
+          "characters": [
+            "nova",
+            "pip"
+          ],
+          "dialogue": "Ready for the next step!",
+          "speaker_id": "pip",
+          "sfx_cues": [
+            "dialogue_room_tone",
+            "accent_chime"
+          ],
+          "vfx_cues": [
+            "rim_highlight"
+          ],
+          "render_engine": "anim2d",
+          "layer_outputs": {}
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_3",
+      "title": "Act III — Climax & Resolution",
+      "environment": "golden_horizon_overlook",
+      "mood": "uplifting",
+      "duration_sec": 1.2,
+      "shots": [
+        {
+          "shot_id": "scene_3_shot_1",
+          "scene_id": "scene_3",
+          "index": 5,
+          "duration_sec": 0.62,
+          "description": "[Act III — Climax & Resolution] Wide/medium action: A 4s 2D cartoon",
+          "camera_move": "crane_up",
+          "lighting_preset": "golden_hour",
+          "characters": [
+            "nova"
+          ],
+          "dialogue": null,
+          "speaker_id": null,
+          "sfx_cues": [
+            "ambience_layer",
+            "motion_whoosh"
+          ],
+          "vfx_cues": [
+            "bloom_flare"
+          ],
+          "render_engine": "anim2d",
+          "layer_outputs": {}
+        },
+        {
+          "shot_id": "scene_3_shot_2",
+          "scene_id": "scene_3",
+          "index": 6,
+          "duration_sec": 0.58,
+          "description": "[Act III — Climax & Resolution] Reaction & payoff beat with Nova and Pip",
+          "camera_move": "push_in",
+          "lighting_preset": "golden_hour",
+          "characters": [
+            "nova",
+            "pip"
+          ],
+          "dialogue": "That changed everything.",
+          "speaker_id": "nova",
+          "sfx_cues": [
+            "dialogue_room_tone",
+            "accent_chime"
+          ],
+          "vfx_cues": [
+            "rim_highlight"
+          ],
+          "render_engine": "anim2d",
+          "layer_outputs": {}
+        }
+      ]
+    }
+  ]
+}

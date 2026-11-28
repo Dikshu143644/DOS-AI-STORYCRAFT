@@ -1,0 +1,15 @@
+TITLE: Spark
+FCM: NON-DROP FRAME
+
+001  AX       V     C        00:00:00:00 00:00:00:07 00:00:00:00 00:00:00:07
+* FROM CLIP NAME: scene_1_shot_1.mp4
+002  AX       V     C        00:00:00:00 00:00:00:07 00:00:00:07 00:00:01:02
+* FROM CLIP NAME: scene_1_shot_2.mp4
+003  AX       V     D        00:00:00:00 00:00:00:10 00:00:01:02 00:00:02:00
+* FROM CLIP NAME: scene_2_shot_1.mp4
+004  AX       V     C        00:00:00:00 00:00:00:09 00:00:02:00 00:00:02:10
+* FROM CLIP NAME: scene_2_shot_2.mp4
+005  AX       V     D        00:00:00:00 00:00:00:07 00:00:02:10 00:00:03:05
+* FROM CLIP NAME: scene_3_shot_1.mp4
+006  AX       V     C        00:00:00:00 00:00:00:07 00:00:03:05 00:00:04:00
+* FROM CLIP NAME: scene_3_shot_2.mp4

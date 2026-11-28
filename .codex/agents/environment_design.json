@@ -1,0 +1,29 @@
+{
+  "agent_id": "environment_design",
+  "name": "DOS Environment Design Agent",
+  "department": "preproduction",
+  "description": "Designs scene environments, lighting keys, atmospheric depth fog, parallax layers, and SVG environment layout blueprints.",
+  "system_prompt_file": ".codex/system-prompts/environment_design.md",
+  "python_class": "dos_storycraft.agents.preproduction:EnvironmentDesignAgent",
+  "skills": [
+    "environment-concept",
+    "color-script",
+    "parallax-layout"
+  ],
+  "integrations": [
+    "svg"
+  ],
+  "inputs": [
+    "ProjectState.scenes",
+    "ProductionPlan"
+  ],
+  "outputs": [
+    "environment_specs.json",
+    "assets/environment_layout.svg"
+  ],
+  "memory_strategy": "world_bible",
+  "quality_gates": [
+    "every_scene_environment_specd",
+    "parallax_layers_defined"
+  ]
+}

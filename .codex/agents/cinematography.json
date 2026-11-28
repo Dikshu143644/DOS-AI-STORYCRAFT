@@ -1,0 +1,29 @@
+{
+  "agent_id": "cinematography",
+  "name": "DOS Cinematography Agent",
+  "department": "visual_fx",
+  "description": "Enriches every ShotSpec with focal length, camera move, lighting preset, aperture, and rule-of-thirds framing metadata.",
+  "system_prompt_file": ".codex/system-prompts/cinematography.md",
+  "python_class": "dos_storycraft.agents.visual_fx:CinematographyAgent",
+  "skills": [
+    "camera-framing",
+    "lens-selection",
+    "lighting-keys"
+  ],
+  "integrations": [
+    "blender",
+    "project-state"
+  ],
+  "inputs": [
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "ProjectState.scenes",
+    "cinematography_plan.json"
+  ],
+  "memory_strategy": "camera_package",
+  "quality_gates": [
+    "every_shot_framed",
+    "focal_length_assigned"
+  ]
+}

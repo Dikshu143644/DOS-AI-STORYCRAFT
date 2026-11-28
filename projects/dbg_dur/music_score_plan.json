@@ -1,0 +1,93 @@
+{
+  "key_signature": "C_major",
+  "bpm": 96,
+  "base_gain_db": -18.0,
+  "sections": [
+    {
+      "shot_id": "scene_1_shot_1",
+      "start_sec": 0.0,
+      "duration_sec": 0.62,
+      "energy": 0.45,
+      "active_stems": [
+        "warm_pad"
+      ]
+    },
+    {
+      "shot_id": "scene_1_shot_2",
+      "start_sec": 0.62,
+      "duration_sec": 0.58,
+      "energy": 0.55,
+      "active_stems": [
+        "warm_pad",
+        "pulse_bass",
+        "percussion"
+      ]
+    },
+    {
+      "shot_id": "scene_2_shot_1",
+      "start_sec": 1.2,
+      "duration_sec": 0.83,
+      "energy": 0.65,
+      "active_stems": [
+        "warm_pad",
+        "pulse_bass",
+        "percussion"
+      ]
+    },
+    {
+      "shot_id": "scene_2_shot_2",
+      "start_sec": 2.03,
+      "duration_sec": 0.77,
+      "energy": 0.75,
+      "active_stems": [
+        "warm_pad",
+        "pulse_bass",
+        "percussion"
+      ]
+    },
+    {
+      "shot_id": "scene_3_shot_1",
+      "start_sec": 2.8,
+      "duration_sec": 0.62,
+      "energy": 0.85,
+      "active_stems": [
+        "warm_pad",
+        "pulse_bass",
+        "percussion"
+      ]
+    },
+    {
+      "shot_id": "scene_3_shot_2",
+      "start_sec": 3.42,
+      "duration_sec": 0.58,
+      "energy": 0.95,
+      "active_stems": [
+        "warm_pad",
+        "pulse_bass",
+        "percussion"
+      ]
+    }
+  ],
+  "dialogue_ducking_windows": [
+    {
+      "start_sec": 0.0,
+      "end_sec": 0.62,
+      "duck_db": -8.0
+    },
+    {
+      "start_sec": 0.62,
+      "end_sec": 1.2,
+      "duck_db": -8.0
+    },
+    {
+      "start_sec": 2.03,
+      "end_sec": 2.8,
+      "duck_db": -8.0
+    },
+    {
+      "start_sec": 3.42,
+      "end_sec": 4.0,
+      "duck_db": -8.0
+    }
+  ]
+}

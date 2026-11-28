@@ -1,0 +1,15 @@
+1
+00:00:00,050 --> 00:00:00,570
+Nova steps forward: A 4s 2D cartoon.
+
+2
+00:00:00,670 --> 00:00:01,150
+That changed everything.
+
+3
+00:00:02,080 --> 00:00:02,750
+Ready for the next step!
+
+4
+00:00:03,470 --> 00:00:03,950
+That changed everything.

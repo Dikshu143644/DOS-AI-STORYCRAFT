@@ -1,0 +1,27 @@
+{
+  "agent_id": "research_innovation",
+  "name": "DOS Research and Innovation Agent",
+  "department": "studio_ops",
+  "description": "Evaluates workflow complexity and recommends open-source rendering, caching, and look-dev optimizations.",
+  "system_prompt_file": ".codex/system-prompts/research_innovation.md",
+  "python_class": "dos_storycraft.agents.studio_ops:ResearchInnovationAgent",
+  "skills": [
+    "pipeline-benchmarking",
+    "lookdev-rd",
+    "open-source-evaluation"
+  ],
+  "integrations": [
+    "project-state"
+  ],
+  "inputs": [
+    "ProductionRequest",
+    "ProductionPlan"
+  ],
+  "outputs": [
+    "research_recommendations.json"
+  ],
+  "memory_strategy": "rd_knowledge_base",
+  "quality_gates": [
+    "actionable_recommendations_generated"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "agent_id": "motion_graphics",
+  "name": "DOS Motion Graphics Agent",
+  "department": "visual_fx",
+  "description": "Creates kinetic typography templates, lower-thirds, transition wipes, and an SVG title-card asset.",
+  "system_prompt_file": ".codex/system-prompts/motion_graphics.md",
+  "python_class": "dos_storycraft.agents.visual_fx:MotionGraphicsAgent",
+  "skills": [
+    "kinetic-typography",
+    "lower-thirds",
+    "svg-motion"
+  ],
+  "integrations": [
+    "svg",
+    "chromium",
+    "ffmpeg"
+  ],
+  "inputs": [
+    "ProductionRequest",
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "motion_graphics_templates.json",
+    "assets/title_card.svg"
+  ],
+  "memory_strategy": "overlay_template_pack",
+  "quality_gates": [
+    "safe_margins_respected",
+    "title_svg_valid"
+  ]
+}

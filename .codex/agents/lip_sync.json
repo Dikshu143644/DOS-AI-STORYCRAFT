@@ -1,0 +1,26 @@
+{
+  "agent_id": "lip_sync",
+  "name": "DOS Lip Sync Agent",
+  "department": "post_audio",
+  "description": "Converts dialogue text into frame-accurate Preston Blair phoneme/viseme cue timelines aligned to project FPS.",
+  "system_prompt_file": ".codex/system-prompts/lip_sync.md",
+  "python_class": "dos_storycraft.agents.post_audio:LipSyncAgent",
+  "skills": [
+    "viseme-mapping",
+    "phoneme-timing"
+  ],
+  "integrations": [
+    "edge_tts",
+    "animation"
+  ],
+  "inputs": [
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "viseme_cues.json"
+  ],
+  "memory_strategy": "viseme_timeline",
+  "quality_gates": [
+    "visemes_within_shot_bounds"
+  ]
+}

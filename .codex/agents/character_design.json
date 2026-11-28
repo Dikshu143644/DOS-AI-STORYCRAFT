@@ -1,0 +1,32 @@
+{
+  "agent_id": "character_design",
+  "name": "DOS Character Design Agent",
+  "department": "preproduction",
+  "description": "Creates CharacterBible profiles with locked color palettes, proportions, traits, voice profiles, and SVG character turnaround sheets.",
+  "system_prompt_file": ".codex/system-prompts/character_design.md",
+  "python_class": "dos_storycraft.agents.preproduction:CharacterDesignAgent",
+  "skills": [
+    "character-design",
+    "turnaround-svg",
+    "palette-curation"
+  ],
+  "integrations": [
+    "svg",
+    "asset-continuity"
+  ],
+  "inputs": [
+    "ProductionRequest",
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "ProjectState.characters",
+    "assets/*_turnaround.svg",
+    "character_bibles.json"
+  ],
+  "memory_strategy": "character_bible_registry",
+  "quality_gates": [
+    "palette_defined",
+    "proportions_defined",
+    "turnaround_svg_generated"
+  ]
+}

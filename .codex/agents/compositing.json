@@ -1,0 +1,28 @@
+{
+  "agent_id": "compositing",
+  "name": "DOS Compositing Agent",
+  "department": "post_audio",
+  "description": "Builds multi-layer node compositing DAGs and FFmpeg filtergraph strings combining plates, characters, VFX, and overlays.",
+  "system_prompt_file": ".codex/system-prompts/compositing.md",
+  "python_class": "dos_storycraft.agents.post_audio:CompositingAgent",
+  "skills": [
+    "node-compositing",
+    "ffmpeg-filtergraph",
+    "alpha-blending"
+  ],
+  "integrations": [
+    "ffmpeg",
+    "natron"
+  ],
+  "inputs": [
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "compositing_graph.json"
+  ],
+  "memory_strategy": "composite_dag",
+  "quality_gates": [
+    "layer_order_valid",
+    "filtergraph_compiled"
+  ]
+}

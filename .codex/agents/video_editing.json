@@ -1,0 +1,28 @@
+{
+  "agent_id": "video_editing",
+  "name": "DOS Video Editing Agent",
+  "department": "post_audio",
+  "description": "Assembles frame-accurate timeline EDLs (JSON + CMX 3600 .edl) with transitions and J/L-cut audio overlaps.",
+  "system_prompt_file": ".codex/system-prompts/video_editing.md",
+  "python_class": "dos_storycraft.agents.post_audio:VideoEditingAgent",
+  "skills": [
+    "non-linear-editing",
+    "edl-assembly",
+    "pacing-cuts"
+  ],
+  "integrations": [
+    "ffmpeg"
+  ],
+  "inputs": [
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "timeline_edl.json",
+    "assets/timeline.edl"
+  ],
+  "memory_strategy": "timeline_edit_state",
+  "quality_gates": [
+    "timeline_contiguous",
+    "edl_cmx3600_valid"
+  ]
+}

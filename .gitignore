@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+.venv/
+venv/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+*secret*.json
+
+# Node
+node_modules/
+
+# Temporary render artifacts (keep curated demo deliverables, ignore raw intermediate frames)
+tmp/
+renders/
+**/intermediate_frames/
+**/frame_*.png
+*.blend1
+*.blend2
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,11 @@
+{
+  "name": "dos-ai-storycraft-web-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local verified upstream NPM packages for SVG.js, Three.js, and Theatre.js integrations",
+  "dependencies": {
+    "@svgdotjs/svg.js": "^3.2.4",
+    "@theatre/core": "^0.7.2",
+    "three": "^0.170.0"
+  }
+}

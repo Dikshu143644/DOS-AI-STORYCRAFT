@@ -1,0 +1,27 @@
+{
+  "agent_id": "particle_effects",
+  "name": "DOS Particle Effects Agent",
+  "department": "visual_fx",
+  "description": "Configures memory-capped particle emitters (embers, dust motes, rain, magic sparks) tuned for 8 GB RAM systems.",
+  "system_prompt_file": ".codex/system-prompts/particle_effects.md",
+  "python_class": "dos_storycraft.agents.visual_fx:ParticleEffectsAgent",
+  "skills": [
+    "particle-emitters",
+    "physics-damping",
+    "ram-safe-caps"
+  ],
+  "integrations": [
+    "blender",
+    "numpy"
+  ],
+  "inputs": [
+    "ProjectState.scenes"
+  ],
+  "outputs": [
+    "particle_systems.json"
+  ],
+  "memory_strategy": "emitter_registry",
+  "quality_gates": [
+    "particle_cap_under_5000"
+  ]
+}

@@ -7,7 +7,7 @@
       "check_name": "container_and_stream_integrity",
       "passed": true,
       "score": 100.0,
-      "details": "MP4 valid (640x360, codec=h264, size=6417834B)",
+      "details": "MP4 valid (640x360, codec=h264, size=6416828B)",
       "remediation_agent": null,
       "remediation_action": null
     },
@@ -71,7 +71,7 @@
       "check_name": "audio_presence_and_levels",
       "passed": true,
       "score": 100.0,
-      "details": "RMS=-13.72 dBFS, non_silent_ratio=1.000",
+      "details": "RMS=-13.73 dBFS, non_silent_ratio=1.000",
       "remediation_agent": null,
       "remediation_action": null
     },
@@ -87,7 +87,7 @@
   "media_probe": {
     "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\demo_c_hybrid_reality_final.mp4",
     "exists": true,
-    "file_size": 6417834,
+    "file_size": 6416828,
     "duration": 30.0,
     "width": 640,
     "height": 360,
@@ -111,12 +111,12 @@
       "valid": true,
       "duration_sec": 29.977,
       "sample_rate": 22050,
-      "rms_db": -13.72,
-      "peak_amplitude": 0.8964,
+      "rms_db": -13.73,
+      "peak_amplitude": 0.8849,
       "clipped_ratio": 0.0,
       "non_silent_ratio": 1.0
     }
   },
   "revision_count": 0,
-  "created_at": "2026-11-28T12:45:51.328498+00:00"
+  "created_at": "2026-11-28T12:58:24.244485+00:00"
 }

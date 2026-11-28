@@ -60,7 +60,21 @@ def create_app(workspace_dir: Path | str = ".") -> FastAPI:
 
     @app.get("/api/health")
     def health() -> Dict[str, Any]:
-        return {"status": "ok", "studio": "DOS AI STORYCRAFT", "version": "0.1.0"}
+        return {"status": "ok", "studio": "DOS AI STORYCRAFT", "version": "0.4.0"}
+
+    def _project_media_urls(project_id: str, final_video_path: Optional[str]) -> Dict[str, Optional[str]]:
+        video_url: Optional[str] = None
+        if final_video_path and Path(final_video_path).exists():
+            try:
+                rel = Path(final_video_path).resolve().relative_to(projects_dir.resolve()).as_posix()
+                video_url = f"/projects-media/{rel}"
+            except Exception:
+                video_url = None
+        sb_file = store.project_dir(project_id) / "assets" / "storyboard.png"
+        return {
+            "video_url": video_url,
+            "storyboard_url": f"/projects-media/{project_id}/assets/storyboard.png" if sb_file.exists() else None,
+        }
 
     @app.get("/api/resources")
     def get_resources() -> Dict[str, Any]:
@@ -124,15 +138,7 @@ def create_app(workspace_dir: Path | str = ".") -> FastAPI:
         out: List[Dict[str, Any]] = []
         for pid in store.list_projects():
             st = store.load(pid)
-            pdir = store.project_dir(pid)
-            final_url = None
-            if st.final_video_path and Path(st.final_video_path).exists():
-                try:
-                    rel = Path(st.final_video_path).resolve().relative_to(projects_dir.resolve()).as_posix()
-                    final_url = f"/projects-media/{rel}"
-                except Exception:
-                    pass
-            sb_file = pdir / "assets" / "storyboard.png"
+            urls = _project_media_urls(pid, st.final_video_path)
             out.append(
                 {
                     "project_id": st.project_id,
@@ -142,8 +148,8 @@ def create_app(workspace_dir: Path | str = ".") -> FastAPI:
                     "quality_tier": st.request.quality_tier.value,
                     "target_duration_sec": st.request.target_duration_sec,
                     "final_video_path": st.final_video_path,
-                    "video_url": final_url,
-                    "storyboard_url": f"/projects-media/{pid}/assets/storyboard.png" if sb_file.exists() else None,
+                    "video_url": urls["video_url"],
+                    "storyboard_url": urls["storyboard_url"],
                     "qa_passed": st.qa_reports[-1].passed if st.qa_reports else None,
                     "qa_score": st.qa_reports[-1].overall_score if st.qa_reports else None,
                     "updated_at": st.updated_at,
@@ -156,15 +162,7 @@ def create_app(workspace_dir: Path | str = ".") -> FastAPI:
         try:
             st = store.load(project_id)
             data = st.model_dump()
-            pdir = store.project_dir(project_id)
-            if st.final_video_path and Path(st.final_video_path).exists():
-                try:
-                    rel = Path(st.final_video_path).resolve().relative_to(projects_dir.resolve()).as_posix()
-                    data["video_url"] = f"/projects-media/{rel}"
-                except Exception:
-                    data["video_url"] = None
-            sb_file = pdir / "assets" / "storyboard.png"
-            data["storyboard_url"] = f"/projects-media/{project_id}/assets/storyboard.png" if sb_file.exists() else None
+            data.update(_project_media_urls(project_id, st.final_video_path))
             return data
         except FileNotFoundError:
             raise HTTPException(status_code=404, detail="Project not found")
@@ -208,6 +206,7 @@ def create_app(workspace_dir: Path | str = ".") -> FastAPI:
                             "storyboard_url": f"/demos-media/{d.name}/assets/storyboard.png" if sb_file.exists() else None,
                             "has_qa": qa_file.exists(),
                             "files": [f.name for f in sorted(d.iterdir()) if f.is_file()],
+                            "summary": summary,
                         }
                     )
         return {"demos": demos}
@@ -230,7 +229,9 @@ def create_app(workspace_dir: Path | str = ".") -> FastAPI:
         )
         director = CentralProductionDirector(workspace_dir=ws)
         state = await asyncio.to_thread(director.produce, req)
-        return state.model_dump()
+        data = state.model_dump()
+        data.update(_project_media_urls(state.project_id, state.final_video_path))
+        return data
 
     return app
 

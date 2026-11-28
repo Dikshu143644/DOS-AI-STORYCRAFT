@@ -8,4 +8,6 @@
   - Demo A (`demo_a_2d_cartoon_30s.mp4`): 30.00s, QA **100.0/100** (`anim2d:cartoon`)
   - Demo B (`demo_b_3d_vfx_30s.mp4`): 30.00s, QA **96.32/100** (`blender_5_eevee`)
   - Demo C (`demo_c_hybrid_reality_30s.mp4`): 30.00s, QA **99.56/100** (`dos_hybrid_reality`)
-- **[M14–M15]** Verified DOS Studio OS FastAPI dashboard, ran full `pytest -v` suite (`12/12 passed`), cleaned temporary files, and pushed complete deliverables to GitHub.
+- **[M14–M15]** Built and verified the initial DOS Studio OS FastAPI dashboard and `12/12` pytest suite.
+- **[v0.4.0 Upgrade]** Upgraded visual engines (`web_motion_adapter.py` Three.js@0.170.0 PBR + `UnrealBloomPass` + `Reflector` + `TextGeometry`, multi-act `anim2d_adapter.py`, continuous chapter `orchestrator.py`) and re-rendered all 3 mandatory 30-second demos (`Demo A` QA 100.0, `Demo B` 720p24 QA 98.75, `Demo C` QA 98.07). Added `docs/PROJECT_GROWTH.md`.
+- **[v0.5.0 Apple Spatial UI]** Generated 4 custom Apple visionOS bento visuals, built the iOS/visionOS Spatial Glassmorphism Bento SaaS frontend (`index.html`, `styles.css`, `app.js`), verified in headless Chromium (`0` console/page errors, all images loaded), and passed full `python -m pytest -v` (`12/12 passed`).

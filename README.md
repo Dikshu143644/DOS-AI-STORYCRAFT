@@ -16,7 +16,7 @@
 - **DOS Hybrid Reality Animation (`dos_storycraft/hybrid_reality/`)**: Original methodology blending 2D cel characters, 3D Blender atmospheric backdrops, volumetric mist/god-rays, rim lighting, particle systems, and HUD overlays with quantitative benchmarking.
 - **20 Production Workflows (`dos_storycraft/workflows/`)**: Tailored pipelines for 2D Cartoon, Anime, 3D Story, Cinematic Film, Animal Story, Children's, Emotional, Comedy, Fantasy, Sci-Fi, Educational, Scientific Explainer, Tech Explainer, Product Commercial, Motion Graphics, Documentary, Game Cinematic, Music-Sync, Hybrid Reality, and Custom formats.
 - **Hardware-Aware Execution (`dos_storycraft/resources/`)**: Tailored for CPU/iGPU systems (tested on Windows 11, Intel Core i5-1035G1, 8 GB RAM, Intel UHD Graphics) with 5 quality tiers (`draft`, `preview`, `standard`, `high`, `cinematic`).
-- **DOS Studio OS Dashboard (`dos_storycraft/dashboard/`)**: FastAPI + dark-mode web studio console for creating productions, inspecting agents/skills/workflows/integrations, viewing live telemetry, and playing demo reels.
+- **DOS Studio OS Web App (`dos_storycraft/dashboard/`)**: FastAPI + Apple iOS / visionOS-inspired Spatial Glassmorphism Bento Grid SaaS web interface featuring bespoke studio artwork, Apple-style pill buttons and segmented controls, live hardware telemetry, one-click production launch, showcase demo players, and full inspector modals.
 
 ---
 

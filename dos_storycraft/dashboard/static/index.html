@@ -3,106 +3,290 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DOS AI STORYCRAFT — Studio OS</title>
+  <title>DOS AI STORYCRAFT — Spatial Studio OS</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-  <div class="studio-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-badge">DOS</div>
-        <div>
-          <h1>STORYCRAFT</h1>
-          <span>STUDIO OS v0.1</span>
-        </div>
-      </div>
-      <nav class="nav">
-        <button class="nav-btn active" data-tab="overview">Studio Overview</button>
-        <button class="nav-btn" data-tab="create">New Production</button>
-        <button class="nav-btn" data-tab="agents">Agents (30+)</button>
-        <button class="nav-btn" data-tab="skills">Skills (28+)</button>
-        <button class="nav-btn" data-tab="workflows">Workflows (20)</button>
-        <button class="nav-btn" data-tab="integrations">Integrations</button>
-        <button class="nav-btn" data-tab="demos">Demo Productions</button>
-        <button class="nav-btn" data-tab="research">R&amp;D Lab</button>
-      </nav>
-      <div class="sys-widget" id="sysWidget">
-        <div class="sys-title">SYSTEM TELEMETRY</div>
-        <div id="sysMetrics">Probing hardware...</div>
-      </div>
-    </aside>
+  <!-- Spatial Ambient Orbs -->
+  <div class="spatial-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="noise-layer"></div>
+  </div>
 
-    <main class="main-content">
-      <header class="topbar">
-        <div>
-          <h2 id="tabTitle">Studio Overview</h2>
-          <p class="subtitle">Autonomous Multi-Agent Animation, VFX &amp; Hybrid Reality Ecosystem</p>
-        </div>
-        <div class="status-pill" id="studioStatus">READY</div>
-      </header>
+  <!-- Floating Apple visionOS Top Navigation Bar -->
+  <header class="vision-topbar">
+    <div class="brand-pill glass-pill">
+      <span class="apple-dot"></span>
+      <span class="brand-name">DOS StoryCraft</span>
+      <span class="brand-ver">OS 2.0</span>
+    </div>
 
-      <section id="tab-overview" class="tab-panel active">
-        <div class="kpi-grid" id="kpiGrid"></div>
-        <div class="split-grid">
-          <div class="card">
-            <h3>Active &amp; Completed Projects</h3>
-            <div id="projectsList" class="list-box">Loading projects...</div>
+    <nav class="vision-dock glass-pill" role="tablist" aria-label="Studio Navigation">
+      <button class="dock-btn active" data-tab="overview">Studio</button>
+      <button class="dock-btn" data-tab="create">Create</button>
+      <button class="dock-btn" data-tab="demos">Showcase</button>
+      <button class="dock-btn" data-tab="agents">Agents</button>
+      <button class="dock-btn" data-tab="skills">Skills</button>
+      <button class="dock-btn" data-tab="workflows">Workflows</button>
+      <button class="dock-btn" data-tab="integrations">Engines</button>
+      <button class="dock-btn" data-tab="research">R&amp;D</button>
+    </nav>
+
+    <div class="status-cluster glass-pill">
+      <span class="live-indicator"></span>
+      <span id="topTelemetry">Probing Studio...</span>
+    </div>
+  </header>
+
+  <main class="spatial-viewport">
+    <!-- TAB 1: OVERVIEW BENTO GRID -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="bento-grid">
+        <!-- Hero Spatial Tile -->
+        <article class="bento-tile span-8 row-2 hero-tile">
+          <img src="/static/assets/hero_spatial_studio.jpg" alt="DOS AI StoryCraft Spatial Studio" class="hero-art" />
+          <div class="hero-scrim"></div>
+          <div class="hero-content">
+            <span class="ios-badge">AUTONOMOUS MULTI-AGENT STUDIO • 32 AGENTS</span>
+            <h2>Direct Cinema.<br/>Autonomously.</h2>
+            <p>From a single creative prompt to QA-verified 2D cartoons, Three.js PBR 3D films, and DOS Hybrid Reality productions.</p>
+            <div class="hero-actions">
+              <button class="ios-btn-primary" data-jump="create">
+                <span>New Production</span>
+                <span class="btn-arrow">→</span>
+              </button>
+              <button class="ios-btn-glass" data-jump="demos">Watch 30s Demo Reels</button>
+            </div>
           </div>
-          <div class="card">
-            <h3>Live Studio Event Stream</h3>
-            <div id="eventsList" class="log-box">Waiting for telemetry...</div>
-          </div>
-        </div>
-        <div id="projectInspector" class="card" style="display:none;"></div>
-      </section>
+        </article>
 
-      <section id="tab-create" class="tab-panel">
-        <div class="card">
-          <h3>Launch Autonomous Production</h3>
-          <form id="produceForm" class="form-grid">
-            <label>Project Title <input type="text" id="projTitle" value="Lanterns in the Rain" required /></label>
-            <label>Workflow Category
+        <!-- Hardware Telemetry Spatial Tile -->
+        <article class="bento-tile span-4 telemetry-tile">
+          <div class="tile-header">
+            <span class="ios-eyebrow">HARDWARE TELEMETRY</span>
+            <span class="ios-chip ok" id="tierChip">STANDARD</span>
+          </div>
+          <div id="sysMetrics" class="telemetry-body">Loading hardware metrics...</div>
+        </article>
+
+        <!-- Studio Counts Mini Bento -->
+        <article class="bento-tile span-4 stats-tile">
+          <div class="tile-header">
+            <span class="ios-eyebrow">ECOSYSTEM SCALE</span>
+            <span class="ios-chip">LIVE</span>
+          </div>
+          <div class="mini-kpi-grid" id="kpiGrid"></div>
+        </article>
+
+        <!-- 3 Visual Showcase Bento Cards -->
+        <article class="bento-tile span-4 media-bento" data-jump="demos">
+          <img src="/static/assets/bento_2d_animation.jpg" alt="2D Multi-Act Cartoon" class="bento-bg" />
+          <div class="bento-scrim"></div>
+          <div class="bento-overlay">
+            <span class="ios-chip">DEMO A • 30s</span>
+            <h3>2D Multi-Act Cartoon</h3>
+            <p>Cel-shaded characters, turning clockwork gears, lip-sync visemes &amp; -14 LUFS audio.</p>
+          </div>
+        </article>
+
+        <article class="bento-tile span-4 media-bento" data-jump="demos">
+          <img src="/static/assets/bento_3d_cinema.jpg" alt="Three.js PBR 3D Cinema" class="bento-bg" />
+          <div class="bento-scrim"></div>
+          <div class="bento-overlay">
+            <span class="ios-chip accent">DEMO B • 720p24</span>
+            <h3>Three.js PBR 3D Cinema</h3>
+            <p>Reflective marble studio, UnrealBloomPass, volumetric god-rays &amp; 3D beveled logo.</p>
+          </div>
+        </article>
+
+        <article class="bento-tile span-4 media-bento" data-jump="demos">
+          <img src="/static/assets/bento_hybrid_reality.jpg" alt="DOS Hybrid Reality" class="bento-bg" />
+          <div class="bento-scrim"></div>
+          <div class="bento-overlay">
+            <span class="ios-chip purple">DEMO C • HYBRID</span>
+            <h3>DOS Hybrid Reality</h3>
+            <p>3D temple worlds fused with transparent WebGL HUD runes, mist &amp; firefly particles.</p>
+          </div>
+        </article>
+
+        <!-- Recent Projects & QA -->
+        <article class="bento-tile span-7">
+          <div class="tile-header">
+            <div>
+              <span class="ios-eyebrow">PRODUCTION PIPELINE</span>
+              <h3>Studio Projects &amp; QA Scores</h3>
+            </div>
+            <button class="ios-btn-glass sm" id="refreshBtn">Refresh</button>
+          </div>
+          <div id="projectsList" class="glass-list">Loading projects...</div>
+        </article>
+
+        <!-- Live Event Telemetry -->
+        <article class="bento-tile span-5">
+          <div class="tile-header">
+            <div>
+              <span class="ios-eyebrow">ORCHESTRATOR BUS</span>
+              <h3>Live Agent Events</h3>
+            </div>
+          </div>
+          <div id="eventsList" class="event-feed">Waiting for events...</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: CREATE PRODUCTION (APPLE SAAS BUILDER) -->
+    <section id="tab-create" class="tab-panel">
+      <div class="bento-grid">
+        <article class="bento-tile span-7">
+          <div class="tile-header">
+            <div>
+              <span class="ios-eyebrow">CREATIVE DIRECTOR</span>
+              <h3>Launch Autonomous Production</h3>
+            </div>
+          </div>
+
+          <div class="preset-pills">
+            <span class="preset-label">Quick Briefs:</span>
+            <button type="button" class="ios-pill-tag" data-sample="cinema">3D Ancient Gate &amp; Logo</button>
+            <button type="button" class="ios-pill-tag" data-sample="cartoon">2D Origami Fox Story</button>
+            <button type="button" class="ios-pill-tag" data-sample="hybrid">Hybrid Reality Temple</button>
+          </div>
+
+          <form id="produceForm" class="ios-form">
+            <div class="field">
+              <label for="projTitle">Project Title</label>
+              <input type="text" id="projTitle" value="Astral Gate Odyssey" required />
+            </div>
+            <div class="field">
+              <label for="projWorkflow">Production Workflow</label>
               <select id="projWorkflow">
-                <option value="">Auto-Detect from Brief</option>
+                <option value="">Auto-Detect from Creative Brief</option>
               </select>
-            </label>
-            <label>Quality Tier
-              <select id="projQuality">
-                <option value="draft">Draft (360p / 12fps)</option>
-                <option value="preview" selected>Preview (480p / 15fps)</option>
-                <option value="standard">Standard (720p / 24fps)</option>
-                <option value="high">High (1080p / 24fps)</option>
-                <option value="cinematic">Cinematic (1080p / 30fps)</option>
-              </select>
-            </label>
-            <label>Target Duration (sec) <input type="number" id="projDuration" value="12" min="4" max="180" /></label>
-            <label class="full">Creative Brief
-              <textarea id="projBrief" rows="4" required>Create an emotional hybrid reality animated story about a small fox holding a glowing paper lantern walking through a misty 3D stone courtyard.</textarea>
-            </label>
-            <div class="full">
-              <button type="submit" class="primary-btn">Execute Autonomous Pipeline</button>
+            </div>
+            <div class="field">
+              <label>Quality Tier</label>
+              <div class="ios-segmented" id="qualitySeg">
+                <button type="button" class="seg-btn" data-val="draft">Draft</button>
+                <button type="button" class="seg-btn active" data-val="preview">Preview</button>
+                <button type="button" class="seg-btn" data-val="standard">720p HD</button>
+                <button type="button" class="seg-btn" data-val="high">1080p</button>
+              </div>
+              <input type="hidden" id="projQuality" value="preview" />
+            </div>
+            <div class="field">
+              <label for="projDuration">Duration: <b id="durLabel">12s</b></label>
+              <input type="range" id="projDuration" value="12" min="4" max="45" step="1" class="ios-slider" />
+            </div>
+            <div class="field full">
+              <label for="projBrief">Creative Brief</label>
+              <textarea id="projBrief" rows="4" required>Create a cinematic 3D animated film about a boy and his glowing crystal star companion awakening an ancient mossy stone gate and converging into the DOS AI StoryCraft studio emblem.</textarea>
+            </div>
+            <div class="field full row-actions">
+              <button type="submit" class="ios-btn-primary lg" id="produceSubmit">Execute Autonomous Studio Pipeline</button>
+              <span class="hint-text" id="produceStateHint">Ready • Hardware-throttled for 8 GB RAM</span>
             </div>
           </form>
-          <pre id="produceOutput" class="code-out"></pre>
-        </div>
-      </section>
+        </article>
 
-      <section id="tab-agents" class="tab-panel">
+        <article class="bento-tile span-5">
+          <div class="tile-header">
+            <div>
+              <span class="ios-eyebrow">LIVE OUTPUT</span>
+              <h3>Render Preview &amp; QA</h3>
+            </div>
+          </div>
+          <div id="produceResultBox" class="result-placeholder">
+            <p>Submit a brief to run the multi-agent DAG, synthesize voice/SFX/music, render frames, and run automated QA.</p>
+          </div>
+          <pre id="produceOutput" class="ios-code"></pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: SHOWCASE (30s DEMOS) -->
+    <section id="tab-demos" class="tab-panel">
+      <div class="section-bar">
+        <div>
+          <span class="ios-eyebrow">MANDATORY STUDIO REELS</span>
+          <h2>30-Second QA-Verified Productions</h2>
+        </div>
+      </div>
+      <div id="demosGrid" class="bento-grid"></div>
+    </section>
+
+    <!-- TAB 4: SPECIALIST AGENTS -->
+    <section id="tab-agents" class="tab-panel">
+      <div class="section-bar glass-bar">
+        <div>
+          <span class="ios-eyebrow">STUDIO ORGANIZATION</span>
+          <h2>32 Specialist AI Agents</h2>
+        </div>
         <div class="filter-bar">
-          <input type="search" id="agentSearch" placeholder="Filter agents by name, skill, or ID..." />
-          <select id="agentDeptFilter">
+          <input type="search" id="agentSearch" placeholder="Search agents or skills..." class="ios-search" />
+          <select id="agentDept" class="ios-select">
             <option value="">All Departments</option>
           </select>
         </div>
-        <div id="agentsGrid" class="cards-grid"></div>
-      </section>
-      <section id="tab-skills" class="tab-panel"><div id="skillsGrid" class="cards-grid"></div></section>
-      <section id="tab-workflows" class="tab-panel"><div id="workflowsGrid" class="cards-grid"></div></section>
-      <section id="tab-integrations" class="tab-panel"><div id="integrationsGrid" class="cards-grid"></div></section>
-      <section id="tab-demos" class="tab-panel"><div id="demosGrid" class="cards-grid"></div></section>
-      <section id="tab-research" class="tab-panel"><div id="researchPanel" class="card"></div></section>
-    </main>
+      </div>
+      <div id="agentsGrid" class="cards-bento"></div>
+    </section>
+
+    <!-- TAB 5: SKILLS -->
+    <section id="tab-skills" class="tab-panel">
+      <div class="section-bar">
+        <div>
+          <span class="ios-eyebrow">SKILL PLAYBOOKS</span>
+          <h2>28 Validated Studio Skills</h2>
+        </div>
+      </div>
+      <div id="skillsGrid" class="cards-bento"></div>
+    </section>
+
+    <!-- TAB 6: WORKFLOWS -->
+    <section id="tab-workflows" class="tab-panel">
+      <div class="section-bar">
+        <div>
+          <span class="ios-eyebrow">ORCHESTRATION DAGS</span>
+          <h2>20 Video Production Workflows</h2>
+        </div>
+      </div>
+      <div id="workflowsGrid" class="cards-bento"></div>
+    </section>
+
+    <!-- TAB 7: SOFTWARE INTEGRATIONS -->
+    <section id="tab-integrations" class="tab-panel">
+      <div class="section-bar">
+        <div>
+          <span class="ios-eyebrow">ADAPTER BUS</span>
+          <h2>Creative Engines &amp; Adapters</h2>
+        </div>
+      </div>
+      <div id="integrationsGrid" class="cards-bento"></div>
+    </section>
+
+    <!-- TAB 8: R&D LAB -->
+    <section id="tab-research" class="tab-panel">
+      <div id="researchPanel" class="bento-grid"></div>
+    </section>
+  </main>
+
+  <!-- Spatial Project Inspector Modal -->
+  <div id="projectModal" class="ios-modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-glass">
+      <div class="modal-top">
+        <div>
+          <span class="ios-eyebrow">PROJECT INSPECTOR</span>
+          <h3 id="modalTitle">Project Details</h3>
+        </div>
+        <button class="ios-btn-glass sm" id="closeModal">Done</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
   </div>
+
   <script src="/static/app.js"></script>
 </body>
 </html>

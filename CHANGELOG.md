@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [0.5.0] - 2026-11-28
+### Added — Apple iOS / visionOS Spatial Glassmorphism SaaS Web App
+- **Spatial Glassmorphism Bento SaaS UI (`dos_storycraft/dashboard/static/`):** Redesigned DOS Studio OS in Apple iOS / visionOS style with floating translucent navigation dock (`backdrop-filter: blur(32px) saturate(190%)`), 12-column Bento Grid layout, Apple-style pill buttons, segmented Quality Tier selector, interactive duration slider, searchable 32-agent/28-skill/20-workflow/13-adapter views, Demo Showcase cards with generated poster art, and Project Inspector modal.
+- **Custom Studio Artwork (`dos_storycraft/dashboard/static/assets/`):** Generated bespoke 3D spatial glassmorphism hero (`hero_spatial_studio.jpg`) and showcase cards (`bento_2d_animation.jpg`, `bento_3d_cinema.jpg`, `bento_hybrid_reality.jpg`).
+- **Dashboard API & Test Verification (`dos_storycraft/dashboard/server.py`):** Added `/api/produce` media URL hydration, `/api/demos` `summary` compatibility, headless Chromium visual verification, and `pytest -v` (`12/12 passed`).
+
 ## [0.4.0] - 2026-11-28
 ### Upgraded Visual & Narrative Production Quality
 - **Three.js PBR + UnrealBloomPass Cinema Engine (`dos_storycraft/integrations/web_motion_adapter.py`):** Replaced primitive 2D canvas shapes with real `three@0.170.0` WebGL PBR rendering (`RoomEnvironment` IBL, `ACESFilmicToneMapping`, `UnrealBloomPass`, `Reflector` marble reflections, `TextGeometry` beveled 3D typography, custom GLSL volumetric light-shaft cones) served via an ephemeral HTTP runtime server into Headless Chromium.

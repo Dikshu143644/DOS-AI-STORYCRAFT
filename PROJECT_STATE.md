@@ -1,6 +1,6 @@
 # PROJECT STATE
 
-- **Current Phase:** v0.4.0 Complete (Upgraded Multi-Act Three.js PBR 720p24 + 2D Engines & 3 QA-Verified 30s Demos); Building Apple iOS/visionOS Spatial Glassmorphism SaaS Web App next
+- **Current Phase:** v0.5.0 Complete (Apple iOS / visionOS Spatial Glassmorphism Bento SaaS Web UI + Upgraded Multi-Act 30s Demos + Project Growth Docs)
 - **GitHub Repository:** https://github.com/Dikshu143644/DOS-AI-STORYCRAFT
 - **Active Branch:** `main`
 - **Verified Tests:** `12 passed` (`python -m pytest -v`)

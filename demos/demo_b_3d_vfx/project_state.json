@@ -2,12 +2,12 @@
   "project_id": "demo_b_3d_vfx",
   "request": {
     "project_id": "demo_b_3d_vfx",
-    "title": "Embers of the Astral Forge",
-    "brief": "Create a 30-second cinematic 3D animated film with dramatic camera orbit, volumetric mist, glowing astral core crystal, and floating ember particle VFX.",
+    "title": "DOS AI StoryCraft",
+    "brief": "Create a 30-second cinematic 3D animated film: a boy in his lamp-lit study gazes at a glowing star orb, journeys with his crystal star sprite to awaken an ancient mossy stone gate with golden runes, and enters a radiant studio finale where iridescent glass cards and liquid gold ribbons converge into the 3D DOS AI StoryCraft emblem.",
     "workflow": "cinematic_film",
     "target_duration_sec": 30.0,
-    "quality_tier": "draft",
-    "visual_style": "cinematic_3d_eevee_vfx",
+    "quality_tier": "standard",
+    "visual_style": "threejs_pbr_cinematic_vfx",
     "aspect_ratio": "16:9",
     "export_formats": [
       "mp4"
@@ -16,9 +16,9 @@
   },
   "plan": {
     "project_id": "demo_b_3d_vfx",
-    "title": "Embers of the Astral Forge",
+    "title": "DOS AI StoryCraft",
     "detected_workflow": "cinematic_film",
-    "visual_style": "cinematic_3d_eevee_vfx",
+    "visual_style": "threejs_pbr_cinematic_vfx",
     "complexity_score": 8,
     "selected_agents": [
       "creative_director",
@@ -30,7 +30,6 @@
       "cinematography",
       "cartoon",
       "animation_2d",
-      "particle_effects",
       "sound_design",
       "voice_dialogue",
       "lip_sync",
@@ -76,8 +75,7 @@
       {
         "stage": "vfx_camera",
         "agents": [
-          "cinematography",
-          "particle_effects"
+          "cinematography"
         ]
       },
       {
@@ -101,11 +99,11 @@
         ]
       }
     ],
-    "created_at": "2026-11-28T12:34:33.625707+00:00"
+    "created_at": "2026-11-28T14:57:24.329596+00:00"
   },
   "script": {
     "project_id": "demo_b_3d_vfx",
-    "title": "Embers of the Astral Forge",
+    "title": "DOS AI StoryCraft",
     "workflow": "cinematic_film",
     "target_duration_sec": 30.0,
     "actual_duration_sec": 30.0,
@@ -126,13 +124,13 @@
             "scene_id": "scene_1",
             "index": 1,
             "duration_sec": 4.68,
-            "description": "[Act I — Hook & World Setup] Wide/medium action: Create a 30-second cinematic 3D animated film with dramatic camera orbit, volumetric mist, glowing astral core crystal, and floating ember particle VFX",
+            "description": "[Act I — Hook & World Setup] Wide/medium action: Create a 30-second cinematic 3D animated film: a boy in his lamp-lit study gazes at a glowing star orb, journeys with his crystal star sprite to awaken an ancient mossy stone gate with golden runes, and enters a radiant studio finale where iridescent glass cards and liquid gold ribbons converge into the 3D DOS AI StoryCraft emblem",
             "camera_move": "push_in",
             "lighting_preset": "cinematic_rim",
             "characters": [
               "nova"
             ],
-            "dialogue": "Nova steps forward: Create a 30-second cinematic 3D animated film with dramatic camera orbit, volume.",
+            "dialogue": "Nova steps forward: Create a 30-second cinematic 3D animated film: a boy in his lamp-lit study gazes.",
             "speaker_id": "nova",
             "sfx_cues": [
               "ambience_layer",
@@ -182,7 +180,7 @@
             "scene_id": "scene_2",
             "index": 3,
             "duration_sec": 6.24,
-            "description": "[Act II — Turning Point & Action] Wide/medium action: Create a 30-second cinematic 3D animated film with dramatic camera orbit, volumetric mist, glowing astral core crystal, and floating ember particle VFX",
+            "description": "[Act II — Turning Point & Action] Wide/medium action: Create a 30-second cinematic 3D animated film: a boy in his lamp-lit study gazes at a glowing star orb, journeys with his crystal star sprite to awaken an ancient mossy stone gate with golden runes, and enters a radiant studio finale where iridescent glass cards and liquid gold ribbons converge into the 3D DOS AI StoryCraft emblem",
             "camera_move": "orbit",
             "lighting_preset": "soft_key_fill",
             "characters": [
@@ -238,7 +236,7 @@
             "scene_id": "scene_3",
             "index": 5,
             "duration_sec": 4.68,
-            "description": "[Act III — Climax & Resolution] Wide/medium action: Create a 30-second cinematic 3D animated film with dramatic camera orbit, volumetric mist, glowing astral core crystal, and floating ember particle VFX",
+            "description": "[Act III — Climax & Resolution] Wide/medium action: Create a 30-second cinematic 3D animated film: a boy in his lamp-lit study gazes at a glowing star orb, journeys with his crystal star sprite to awaken an ancient mossy stone gate with golden runes, and enters a radiant studio finale where iridescent glass cards and liquid gold ribbons converge into the 3D DOS AI StoryCraft emblem",
             "camera_move": "crane_up",
             "lighting_preset": "golden_hour",
             "characters": [
@@ -369,13 +367,13 @@
           "scene_id": "scene_1",
           "index": 1,
           "duration_sec": 4.68,
-          "description": "[Act I — Hook & World Setup] Wide/medium action: Create a 30-second cinematic 3D animated film with dramatic camera orbit, volumetric mist, glowing astral core crystal, and floating ember particle VFX",
+          "description": "[Act I — Hook & World Setup] Wide/medium action: Create a 30-second cinematic 3D animated film: a boy in his lamp-lit study gazes at a glowing star orb, journeys with his crystal star sprite to awaken an ancient mossy stone gate with golden runes, and enters a radiant studio finale where iridescent glass cards and liquid gold ribbons converge into the 3D DOS AI StoryCraft emblem",
           "camera_move": "push_in",
           "lighting_preset": "cinematic_rim",
           "characters": [
             "nova"
           ],
-          "dialogue": "Nova steps forward: Create a 30-second cinematic 3D animated film with dramatic camera orbit, volume.",
+          "dialogue": "Nova steps forward: Create a 30-second cinematic 3D animated film: a boy in his lamp-lit study gazes.",
           "speaker_id": "nova",
           "sfx_cues": [
             "ambience_layer",
@@ -384,7 +382,7 @@
           "vfx_cues": [
             "atmospheric_particles"
           ],
-          "render_engine": "webgl_3d_volumetric_vfx",
+          "render_engine": "blender_eevee",
           "layer_outputs": {
             "blender_scene": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\demo_b_3d_vfx.usda",
             "camera_rig": "24mm_push_in",
@@ -412,7 +410,7 @@
           "vfx_cues": [
             "rim_highlight"
           ],
-          "render_engine": "webgl_3d_volumetric_vfx",
+          "render_engine": "blender_eevee",
           "layer_outputs": {
             "blender_scene": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\demo_b_3d_vfx.usda",
             "camera_rig": "35mm_pan",
@@ -433,7 +431,7 @@
           "scene_id": "scene_2",
           "index": 3,
           "duration_sec": 6.24,
-          "description": "[Act II — Turning Point & Action] Wide/medium action: Create a 30-second cinematic 3D animated film with dramatic camera orbit, volumetric mist, glowing astral core crystal, and floating ember particle VFX",
+          "description": "[Act II — Turning Point & Action] Wide/medium action: Create a 30-second cinematic 3D animated film: a boy in his lamp-lit study gazes at a glowing star orb, journeys with his crystal star sprite to awaken an ancient mossy stone gate with golden runes, and enters a radiant studio finale where iridescent glass cards and liquid gold ribbons converge into the 3D DOS AI StoryCraft emblem",
           "camera_move": "orbit",
           "lighting_preset": "golden_hour",
           "characters": [
@@ -448,7 +446,7 @@
           "vfx_cues": [
             "atmospheric_particles"
           ],
-          "render_engine": "webgl_3d_volumetric_vfx",
+          "render_engine": "blender_eevee",
           "layer_outputs": {
             "blender_scene": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\demo_b_3d_vfx.usda",
             "camera_rig": "50mm_orbit",
@@ -476,7 +474,7 @@
           "vfx_cues": [
             "rim_highlight"
           ],
-          "render_engine": "webgl_3d_volumetric_vfx",
+          "render_engine": "blender_eevee",
           "layer_outputs": {
             "blender_scene": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\demo_b_3d_vfx.usda",
             "camera_rig": "85mm_pan",
@@ -497,7 +495,7 @@
           "scene_id": "scene_3",
           "index": 5,
           "duration_sec": 4.68,
-          "description": "[Act III — Climax & Resolution] Wide/medium action: Create a 30-second cinematic 3D animated film with dramatic camera orbit, volumetric mist, glowing astral core crystal, and floating ember particle VFX",
+          "description": "[Act III — Climax & Resolution] Wide/medium action: Create a 30-second cinematic 3D animated film: a boy in his lamp-lit study gazes at a glowing star orb, journeys with his crystal star sprite to awaken an ancient mossy stone gate with golden runes, and enters a radiant studio finale where iridescent glass cards and liquid gold ribbons converge into the 3D DOS AI StoryCraft emblem",
           "camera_move": "crane_up",
           "lighting_preset": "soft_key_fill",
           "characters": [
@@ -512,7 +510,7 @@
           "vfx_cues": [
             "bloom_flare"
           ],
-          "render_engine": "webgl_3d_volumetric_vfx",
+          "render_engine": "blender_eevee",
           "layer_outputs": {
             "blender_scene": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\demo_b_3d_vfx.usda",
             "camera_rig": "24mm_crane_up",
@@ -540,7 +538,7 @@
           "vfx_cues": [
             "rim_highlight"
           ],
-          "render_engine": "webgl_3d_volumetric_vfx",
+          "render_engine": "blender_eevee",
           "layer_outputs": {
             "blender_scene": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\demo_b_3d_vfx.usda",
             "camera_rig": "35mm_push_in",
@@ -557,8 +555,8 @@
       "asset_type": "project",
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\production_plan.json",
-      "version": 2,
-      "checksum": "0609f5e41d1cafa6",
+      "version": 1,
+      "checksum": "9c2f896f5864ce28",
       "dependencies": [],
       "tags": [
         "preproduction",
@@ -566,7 +564,7 @@
         "cinematic_film"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:34:33.662885+00:00"
+      "created_at": "2026-11-28T14:57:24.340665+00:00"
     },
     "script_json": {
       "asset_id": "script_json",
@@ -575,14 +573,14 @@
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\script.json",
       "version": 1,
-      "checksum": "bc86a77734e7c321",
+      "checksum": "2fc8d309c2444f80",
       "dependencies": [],
       "tags": [
         "preproduction",
         "script"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:51.384588+00:00"
+      "created_at": "2026-11-28T14:57:24.347712+00:00"
     },
     "script_md": {
       "asset_id": "script_md",
@@ -591,14 +589,14 @@
       "format": "md",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\script.md",
       "version": 1,
-      "checksum": "170efe5ce6e22750",
+      "checksum": "1bf0c72906cb41ee",
       "dependencies": [],
       "tags": [
         "preproduction",
         "script"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:51.403990+00:00"
+      "created_at": "2026-11-28T14:57:24.355710+00:00"
     },
     "turnaround_nova": {
       "asset_id": "turnaround_nova",
@@ -615,7 +613,7 @@
         "nova"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:51.452371+00:00"
+      "created_at": "2026-11-28T14:57:24.371551+00:00"
     },
     "turnaround_pip": {
       "asset_id": "turnaround_pip",
@@ -632,7 +630,7 @@
         "pip"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:51.475824+00:00"
+      "created_at": "2026-11-28T14:57:24.376549+00:00"
     },
     "character_bibles": {
       "asset_id": "character_bibles",
@@ -648,7 +646,7 @@
         "character"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:51.487743+00:00"
+      "created_at": "2026-11-28T14:57:24.386627+00:00"
     },
     "environment_specs": {
       "asset_id": "environment_specs",
@@ -664,7 +662,7 @@
         "environment"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:51.516440+00:00"
+      "created_at": "2026-11-28T14:57:24.391643+00:00"
     },
     "environment_layout_svg": {
       "asset_id": "environment_layout_svg",
@@ -681,7 +679,7 @@
         "concept"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:51.541439+00:00"
+      "created_at": "2026-11-28T14:57:24.396640+00:00"
     },
     "storyboard_png": {
       "asset_id": "storyboard_png",
@@ -690,14 +688,14 @@
       "format": "png",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\storyboard.png",
       "version": 1,
-      "checksum": "8b6736feffdb9308",
+      "checksum": "7ea553bec27cb163",
       "dependencies": [],
       "tags": [
         "preproduction",
         "storyboard"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.071617+00:00"
+      "created_at": "2026-11-28T14:57:24.522501+00:00"
     },
     "storyboard_json": {
       "asset_id": "storyboard_json",
@@ -713,7 +711,7 @@
         "storyboard"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.092196+00:00"
+      "created_at": "2026-11-28T14:57:24.528330+00:00"
     },
     "continuity_lock": {
       "asset_id": "continuity_lock",
@@ -729,7 +727,7 @@
         "character_lock"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.138229+00:00"
+      "created_at": "2026-11-28T14:57:24.556228+00:00"
     },
     "resource_telemetry": {
       "asset_id": "resource_telemetry",
@@ -737,15 +735,15 @@
       "asset_type": "project",
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\resource_telemetry.json",
-      "version": 2,
-      "checksum": "ff8061a27e0e6706",
+      "version": 1,
+      "checksum": "13042515d39e2c14",
       "dependencies": [],
       "tags": [
         "studio_ops",
         "resources"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:34:34.529095+00:00"
+      "created_at": "2026-11-28T14:57:24.563614+00:00"
     },
     "scene_usda": {
       "asset_id": "scene_usda",
@@ -761,7 +759,7 @@
         "usd"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.209953+00:00"
+      "created_at": "2026-11-28T14:57:24.581350+00:00"
     },
     "scene_gltf": {
       "asset_id": "scene_gltf",
@@ -777,7 +775,7 @@
         "gltf"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.232740+00:00"
+      "created_at": "2026-11-28T14:57:24.586887+00:00"
     },
     "anim3d_rig_keyframes": {
       "asset_id": "anim3d_rig_keyframes",
@@ -786,14 +784,14 @@
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\anim3d_rig_keyframes.json",
       "version": 1,
-      "checksum": "ce7e250680bf4a32",
+      "checksum": "8c8f348175608a45",
       "dependencies": [],
       "tags": [
         "animation",
         "3d"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.242899+00:00"
+      "created_at": "2026-11-28T14:57:24.596852+00:00"
     },
     "mocap_tracks": {
       "asset_id": "mocap_tracks",
@@ -802,14 +800,14 @@
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\mocap_tracks.json",
       "version": 1,
-      "checksum": "81cb97c51337aeb8",
+      "checksum": "171fb001266caf01",
       "dependencies": [],
       "tags": [
         "animation",
         "mocap"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.270895+00:00"
+      "created_at": "2026-11-28T14:57:24.607390+00:00"
     },
     "mocap_bvh": {
       "asset_id": "mocap_bvh",
@@ -818,7 +816,7 @@
       "format": "bvh",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\mocap_clip.bvh",
       "version": 1,
-      "checksum": "f239a3e5c2833867",
+      "checksum": "b7efdc987bc2251f",
       "dependencies": [],
       "tags": [
         "animation",
@@ -826,7 +824,7 @@
         "bvh"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.288452+00:00"
+      "created_at": "2026-11-28T14:57:24.611892+00:00"
     },
     "cinematography_plan": {
       "asset_id": "cinematography_plan",
@@ -842,7 +840,7 @@
         "cinematography"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.306146+00:00"
+      "created_at": "2026-11-28T14:57:24.623449+00:00"
     },
     "dialogue_script": {
       "asset_id": "dialogue_script",
@@ -851,14 +849,14 @@
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\dialogue_script.json",
       "version": 1,
-      "checksum": "29427f331d753dd1",
+      "checksum": "c9eadeb656556f37",
       "dependencies": [],
       "tags": [
         "post_audio",
         "dialogue"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.364743+00:00"
+      "created_at": "2026-11-28T14:57:24.637574+00:00"
     },
     "subtitles_srt": {
       "asset_id": "subtitles_srt",
@@ -867,14 +865,14 @@
       "format": "srt",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\subtitles.srt",
       "version": 1,
-      "checksum": "88cf5410d232f4e8",
+      "checksum": "dad74a362b97c07e",
       "dependencies": [],
       "tags": [
         "post_audio",
         "subtitles"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.399385+00:00"
+      "created_at": "2026-11-28T14:57:24.643125+00:00"
     },
     "sound_mix_sheet": {
       "asset_id": "sound_mix_sheet",
@@ -890,7 +888,7 @@
         "sound_design"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.415847+00:00"
+      "created_at": "2026-11-28T14:57:24.651678+00:00"
     },
     "music_score_plan": {
       "asset_id": "music_score_plan",
@@ -906,7 +904,7 @@
         "music"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.441904+00:00"
+      "created_at": "2026-11-28T14:57:24.658727+00:00"
     },
     "volumetric_sim_config": {
       "asset_id": "volumetric_sim_config",
@@ -915,14 +913,14 @@
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\volumetric_sim_config.json",
       "version": 1,
-      "checksum": "41d559458b617a59",
+      "checksum": "cf9892e60ff7956a",
       "dependencies": [],
       "tags": [
         "visual_fx",
         "volumetric"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.554018+00:00"
+      "created_at": "2026-11-28T14:57:24.671013+00:00"
     },
     "vfx_shot_sheet": {
       "asset_id": "vfx_shot_sheet",
@@ -938,7 +936,7 @@
         "vfx"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.590348+00:00"
+      "created_at": "2026-11-28T14:57:24.677554+00:00"
     },
     "color_grade_spec": {
       "asset_id": "color_grade_spec",
@@ -954,7 +952,7 @@
         "color_grading"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.753230+00:00"
+      "created_at": "2026-11-28T14:57:24.704145+00:00"
     },
     "studio_look_cube": {
       "asset_id": "studio_look_cube",
@@ -971,7 +969,7 @@
         "lut"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.823541+00:00"
+      "created_at": "2026-11-28T14:57:24.709142+00:00"
     },
     "timeline_edl": {
       "asset_id": "timeline_edl",
@@ -980,14 +978,14 @@
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\timeline_edl.json",
       "version": 1,
-      "checksum": "3e20f1c17fac2bcc",
+      "checksum": "6dc07edd67b408b6",
       "dependencies": [],
       "tags": [
         "post_audio",
         "editing"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.854454+00:00"
+      "created_at": "2026-11-28T14:57:24.720211+00:00"
     },
     "timeline_edl_cmx": {
       "asset_id": "timeline_edl_cmx",
@@ -996,7 +994,7 @@
       "format": "edl",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\timeline.edl",
       "version": 1,
-      "checksum": "6defecc4ab2931a5",
+      "checksum": "632c7a6e8d8acb1f",
       "dependencies": [],
       "tags": [
         "post_audio",
@@ -1004,7 +1002,7 @@
         "edl"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:18:52.888247+00:00"
+      "created_at": "2026-11-28T14:57:24.726141+00:00"
     },
     "qa_report": {
       "asset_id": "qa_report",
@@ -1012,15 +1010,15 @@
       "asset_type": "project",
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\qa_report.json",
-      "version": 2,
-      "checksum": "88a6e44dc5f867eb",
+      "version": 1,
+      "checksum": "4858a1cf779d990a",
       "dependencies": [],
       "tags": [
         "studio_ops",
         "qa"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:34:35.713611+00:00"
+      "created_at": "2026-11-28T14:57:24.759357+00:00"
     },
     "audio_voice": {
       "asset_id": "audio_voice",
@@ -1028,14 +1026,14 @@
       "asset_type": "sfx",
       "format": "wav",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\audio\\voice_master.wav",
-      "version": 2,
-      "checksum": "57b522b3b134680f",
+      "version": 1,
+      "checksum": "042884deae4dd7a4",
       "dependencies": [],
       "tags": [
         "edge_tts"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:34:48.754222+00:00"
+      "created_at": "2026-11-28T14:57:31.542746+00:00"
     },
     "audio_music": {
       "asset_id": "audio_music",
@@ -1048,7 +1046,7 @@
       "dependencies": [],
       "tags": [],
       "approved": true,
-      "created_at": "2026-11-28T12:19:11.687190+00:00"
+      "created_at": "2026-11-28T14:57:31.571397+00:00"
     },
     "audio_master": {
       "asset_id": "audio_master",
@@ -1056,33 +1054,33 @@
       "asset_type": "music",
       "format": "wav",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\audio\\master_audio.wav",
-      "version": 2,
-      "checksum": "9243ebb9207053c5",
+      "version": 1,
+      "checksum": "c30388ac3884b3f7",
       "dependencies": [
         "audio_voice",
         "audio_music"
       ],
       "tags": [],
       "approved": true,
-      "created_at": "2026-11-28T12:34:48.797301+00:00"
+      "created_at": "2026-11-28T14:57:31.592480+00:00"
     },
     "final_master_video": {
       "asset_id": "final_master_video",
-      "name": "Embers of the Astral Forge Master MP4",
+      "name": "DOS AI StoryCraft Master MP4",
       "asset_type": "video",
       "format": "mp4",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\demo_b_3d_vfx_final.mp4",
-      "version": 2,
-      "checksum": "e9d3860f77a8ffb9",
+      "version": 1,
+      "checksum": "d7186784e6f21bcc",
       "dependencies": [
         "audio_master"
       ],
       "tags": [
         "cinematic_film",
-        "draft"
+        "standard"
       ],
       "approved": true,
-      "created_at": "2026-11-28T12:46:12.495956+00:00"
+      "created_at": "2026-11-28T15:26:24.334911+00:00"
     }
   },
   "stage_status": {
@@ -1116,15 +1114,15 @@
   "agent_results": [
     {
       "agent_id": "creative_director",
-      "task_id": "creative_director_11510a35",
+      "task_id": "creative_director_119adff0",
       "status": "success",
-      "summary": "Planned cinematic_film production (cinematic_3d_eevee_vfx) with 20 agents and complexity 8/10.",
+      "summary": "Planned cinematic_film production (threejs_pbr_cinematic_vfx) with 19 agents and complexity 8/10.",
       "outputs": {
         "plan": {
           "project_id": "demo_b_3d_vfx",
-          "title": "Embers of the Astral Forge",
+          "title": "DOS AI StoryCraft",
           "detected_workflow": "cinematic_film",
-          "visual_style": "cinematic_3d_eevee_vfx",
+          "visual_style": "threejs_pbr_cinematic_vfx",
           "complexity_score": 8,
           "selected_agents": [
             "creative_director",
@@ -1136,7 +1134,6 @@
             "cinematography",
             "cartoon",
             "animation_2d",
-            "particle_effects",
             "sound_design",
             "voice_dialogue",
             "lip_sync",
@@ -1182,8 +1179,7 @@
             {
               "stage": "vfx_camera",
               "agents": [
-                "cinematography",
-                "particle_effects"
+                "cinematography"
               ]
             },
             {
@@ -1207,7 +1203,7 @@
               ]
             }
           ],
-          "created_at": "2026-11-28T12:18:51.335890+00:00"
+          "created_at": "2026-11-28T14:57:24.329596+00:00"
         },
         "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\production_plan.json"
       },
@@ -1215,11 +1211,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\production_plan.json"
       ],
       "errors": [],
-      "duration_sec": 0.0235
+      "duration_sec": 0.0117
     },
     {
       "agent_id": "storytelling",
-      "task_id": "storytelling_a9dd76ab",
+      "task_id": "storytelling_3e3451fc",
       "status": "success",
       "summary": "Authored 3 scenes and 6 shots totaling 30.0s.",
       "outputs": {
@@ -1232,11 +1228,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\script.md"
       ],
       "errors": [],
-      "duration_sec": 0.0462
+      "duration_sec": 0.0148
     },
     {
       "agent_id": "character_design",
-      "task_id": "character_design_836c7452",
+      "task_id": "character_design_34b8bdb8",
       "status": "success",
       "summary": "Designed 2 character bibles with SVG turnaround sheets.",
       "outputs": {
@@ -1252,11 +1248,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\character_bibles.json"
       ],
       "errors": [],
-      "duration_sec": 0.0636
+      "duration_sec": 0.0277
     },
     {
       "agent_id": "environment_design",
-      "task_id": "environment_design_056d4d25",
+      "task_id": "environment_design_16208d20",
       "status": "success",
       "summary": "Designed 3 environment color scripts and parallax layout SVG.",
       "outputs": {
@@ -1272,11 +1268,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\environment_layout.svg"
       ],
       "errors": [],
-      "duration_sec": 0.0525
+      "duration_sec": 0.0097
     },
     {
       "agent_id": "storyboard",
-      "task_id": "storyboard_5413f15d",
+      "task_id": "storyboard_3a6b2253",
       "status": "success",
       "summary": "Rendered 6-panel storyboard PNG (1248x660).",
       "outputs": {
@@ -1289,11 +1285,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\storyboard.json"
       ],
       "errors": [],
-      "duration_sec": 0.5609
+      "duration_sec": 0.1327
     },
     {
       "agent_id": "character_consistency",
-      "task_id": "character_consistency_29232992",
+      "task_id": "character_consistency_a225f181",
       "status": "success",
       "summary": "Locked identity hashes for 2 characters (valid=True, unmapped=0).",
       "outputs": {
@@ -1348,21 +1344,21 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\continuity_lock.json"
       ],
       "errors": [],
-      "duration_sec": 0.0208
+      "duration_sec": 0.0131
     },
     {
       "agent_id": "resource_management",
-      "task_id": "resource_management_c6bed08c",
+      "task_id": "resource_management_02f51725",
       "status": "success",
-      "summary": "Profiled host (8 cores, 324 MB avail RAM): max_workers=1.",
+      "summary": "Profiled host (8 cores, 1057 MB avail RAM): max_workers=1.",
       "outputs": {
-        "requested_tier": "draft",
+        "requested_tier": "standard",
         "effective_concurrency": 1,
         "system_snapshot": {
           "cpu_cores": 8,
           "total_ram_mb": 7987,
-          "available_ram_mb": 324,
-          "disk_free_gb": 12.31,
+          "available_ram_mb": 1057,
+          "disk_free_gb": 12.17,
           "recommended_tier": "standard",
           "max_render_workers": 1,
           "queue": []
@@ -1372,13 +1368,13 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\resource_telemetry.json"
       ],
       "errors": [],
-      "duration_sec": 0.0149
+      "duration_sec": 0.0072
     },
     {
       "agent_id": "animation_3d",
-      "task_id": "animation_3d_b63d1c8b",
+      "task_id": "animation_3d_56ba049f",
       "status": "success",
-      "summary": "Exported 3D USD/glTF scene graphs and Eevee animation specs (4 samples) for 6 shots.",
+      "summary": "Exported 3D USD/glTF scene graphs and Eevee animation specs (16 samples) for 6 shots.",
       "outputs": {
         "usda": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\demo_b_3d_vfx.usda",
         "gltf": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\demo_b_3d_vfx.gltf",
@@ -1390,11 +1386,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\anim3d_rig_keyframes.json"
       ],
       "errors": [],
-      "duration_sec": 0.0714
+      "duration_sec": 0.0246
     },
     {
       "agent_id": "motion_capture",
-      "task_id": "motion_capture_10005e57",
+      "task_id": "motion_capture_50e6cf78",
       "status": "success",
       "summary": "Retargeted 6 motion-capture clips and exported BVH skeleton track.",
       "outputs": {
@@ -1406,11 +1402,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\mocap_clip.bvh"
       ],
       "errors": [],
-      "duration_sec": 0.0454
+      "duration_sec": 0.0152
     },
     {
       "agent_id": "cinematography",
-      "task_id": "cinematography_876bebbd",
+      "task_id": "cinematography_5891d096",
       "status": "success",
       "summary": "Framed 6 shots with focal lengths, camera moves, and lighting presets.",
       "outputs": {
@@ -1421,11 +1417,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\cinematography_plan.json"
       ],
       "errors": [],
-      "duration_sec": 0.0174
+      "duration_sec": 0.0114
     },
     {
       "agent_id": "voice_dialogue",
-      "task_id": "voice_dialogue_5e2c1387",
+      "task_id": "voice_dialogue_05c4c6e3",
       "status": "success",
       "summary": "Prepared 4 Edge-TTS dialogue lines and exported timed SRT subtitles.",
       "outputs": {
@@ -1437,11 +1433,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\subtitles.srt"
       ],
       "errors": [],
-      "duration_sec": 0.0604
+      "duration_sec": 0.0156
     },
     {
       "agent_id": "sound_design",
-      "task_id": "sound_design_c4c44ef4",
+      "task_id": "sound_design_5f23c9bb",
       "status": "success",
       "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
       "outputs": {
@@ -1452,11 +1448,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\sound_mix_sheet.json"
       ],
       "errors": [],
-      "duration_sec": 0.017
+      "duration_sec": 0.009
     },
     {
       "agent_id": "music_scoring",
-      "task_id": "music_scoring_5a57e75d",
+      "task_id": "music_scoring_32e17d4a",
       "status": "success",
       "summary": "Composed adaptive 96 BPM score map with 4 dialogue ducking windows.",
       "outputs": {
@@ -1468,11 +1464,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\music_score_plan.json"
       ],
       "errors": [],
-      "duration_sec": 0.0253
+      "duration_sec": 0.0062
     },
     {
       "agent_id": "volumetric_simulation",
-      "task_id": "volumetric_simulation_3d5f803f",
+      "task_id": "volumetric_simulation_69e7366f",
       "status": "success",
       "summary": "Configured 3 Eevee-safe volumetric scatter domains.",
       "outputs": {
@@ -1483,11 +1479,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\volumetric_sim_config.json"
       ],
       "errors": [],
-      "duration_sec": 0.0867
+      "duration_sec": 0.0094
     },
     {
       "agent_id": "vfx",
-      "task_id": "vfx_75dbe827",
+      "task_id": "vfx_ceaeb9e1",
       "status": "success",
       "summary": "Built VFX pass specs for 6 shots.",
       "outputs": {
@@ -1498,11 +1494,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\vfx_shot_sheet.json"
       ],
       "errors": [],
-      "duration_sec": 0.0366
+      "duration_sec": 0.0061
     },
     {
       "agent_id": "sound_design",
-      "task_id": "sound_design_c4c44ef4",
+      "task_id": "sound_design_5f23c9bb",
       "status": "success",
       "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
       "outputs": {
@@ -1513,11 +1509,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\sound_mix_sheet.json"
       ],
       "errors": [],
-      "duration_sec": 0.0349
+      "duration_sec": 0.0069
     },
     {
       "agent_id": "color_grading",
-      "task_id": "color_grading_1029d04c",
+      "task_id": "color_grading_f60ceabe",
       "status": "success",
       "summary": "Generated warm_filmic_vibrance Rec.709 color grade and 3D .cube LUT.",
       "outputs": {
@@ -1529,13 +1525,13 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\studio_look.cube"
       ],
       "errors": [],
-      "duration_sec": 0.1211
+      "duration_sec": 0.0158
     },
     {
       "agent_id": "video_editing",
-      "task_id": "video_editing_fd3b3177",
+      "task_id": "video_editing_50f4dd68",
       "status": "success",
-      "summary": "Edited 6-cut timeline (30.0s @ 12fps) with CMX 3600 EDL.",
+      "summary": "Edited 6-cut timeline (30.0s @ 24fps) with CMX 3600 EDL.",
       "outputs": {
         "cut_count": 6,
         "total_duration_sec": 30.0,
@@ -1546,11 +1542,11 @@
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\timeline.edl"
       ],
       "errors": [],
-      "duration_sec": 0.0645
+      "duration_sec": 0.0173
     },
     {
       "agent_id": "quality_control",
-      "task_id": "quality_control_d6e690c9",
+      "task_id": "quality_control_ddb33322",
       "status": "success",
       "summary": "QA audit completed: score=100.0/100, passed=True (4/4 checks).",
       "outputs": {
@@ -1586,7 +1582,7 @@
             "check_name": "hardware_ram_safety",
             "passed": true,
             "score": 100.0,
-            "details": "Tier=draft, concurrency=1, blender_samples=4.",
+            "details": "Tier=standard, concurrency=1, blender_samples=16.",
             "remediation_agent": null,
             "remediation_action": null
           }
@@ -1596,503 +1592,13 @@
           "scene_count": 3
         },
         "revision_count": 0,
-        "created_at": "2026-11-28T12:18:52.924024+00:00"
+        "created_at": "2026-11-28T14:57:24.738720+00:00"
       },
       "produced_assets": [
         "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\qa_report.json"
       ],
       "errors": [],
-      "duration_sec": 0.0189
-    },
-    {
-      "agent_id": "creative_director",
-      "task_id": "creative_director_11510a35",
-      "status": "success",
-      "summary": "Planned cinematic_film production (cinematic_3d_eevee_vfx) with 20 agents and complexity 8/10.",
-      "outputs": {
-        "plan": {
-          "project_id": "demo_b_3d_vfx",
-          "title": "Embers of the Astral Forge",
-          "detected_workflow": "cinematic_film",
-          "visual_style": "cinematic_3d_eevee_vfx",
-          "complexity_score": 8,
-          "selected_agents": [
-            "creative_director",
-            "storytelling",
-            "character_design",
-            "character_consistency",
-            "environment_design",
-            "storyboard",
-            "cinematography",
-            "cartoon",
-            "animation_2d",
-            "particle_effects",
-            "sound_design",
-            "voice_dialogue",
-            "lip_sync",
-            "video_editing",
-            "compositing",
-            "color_grading",
-            "rendering",
-            "resource_management",
-            "quality_control",
-            "publishing_export"
-          ],
-          "selected_skills": [
-            "story-structuring",
-            "character-turnaround",
-            "visual-storyboard",
-            "ffmpeg-mastering"
-          ],
-          "selected_integrations": [
-            "ffmpeg",
-            "pillow",
-            "svg",
-            "edge_tts"
-          ],
-          "stages": [
-            {
-              "stage": "preproduction",
-              "agents": [
-                "creative_director",
-                "storytelling",
-                "character_design",
-                "character_consistency",
-                "environment_design",
-                "storyboard"
-              ]
-            },
-            {
-              "stage": "animation",
-              "agents": [
-                "cartoon",
-                "animation_2d"
-              ]
-            },
-            {
-              "stage": "vfx_camera",
-              "agents": [
-                "cinematography",
-                "particle_effects"
-              ]
-            },
-            {
-              "stage": "post_audio",
-              "agents": [
-                "sound_design",
-                "voice_dialogue",
-                "lip_sync",
-                "video_editing",
-                "compositing",
-                "color_grading",
-                "rendering"
-              ]
-            },
-            {
-              "stage": "studio_ops",
-              "agents": [
-                "resource_management",
-                "quality_control",
-                "publishing_export"
-              ]
-            }
-          ],
-          "created_at": "2026-11-28T12:34:33.625707+00:00"
-        },
-        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\production_plan.json"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\production_plan.json"
-      ],
-      "errors": [],
-      "duration_sec": 0.0475
-    },
-    {
-      "agent_id": "storytelling",
-      "task_id": "storytelling_a9dd76ab",
-      "status": "success",
-      "summary": "Authored 3 scenes and 6 shots totaling 30.0s.",
-      "outputs": {
-        "scene_count": 3,
-        "shot_count": 6,
-        "script_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\script.json"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\script.json",
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\script.md"
-      ],
-      "errors": [],
-      "duration_sec": 0.0891
-    },
-    {
-      "agent_id": "character_design",
-      "task_id": "character_design_836c7452",
-      "status": "success",
-      "summary": "Designed 2 character bibles with SVG turnaround sheets.",
-      "outputs": {
-        "characters": [
-          "nova",
-          "pip"
-        ],
-        "character_bibles_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\character_bibles.json"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\nova_turnaround.svg",
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\pip_turnaround.svg",
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\character_bibles.json"
-      ],
-      "errors": [],
-      "duration_sec": 0.1612
-    },
-    {
-      "agent_id": "environment_design",
-      "task_id": "environment_design_056d4d25",
-      "status": "success",
-      "summary": "Designed 3 environment color scripts and parallax layout SVG.",
-      "outputs": {
-        "environments": [
-          "luminous_workshop",
-          "kinetic_sky_corridor",
-          "golden_horizon_overlook"
-        ],
-        "spec_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\environment_specs.json"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\environment_specs.json",
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\environment_layout.svg"
-      ],
-      "errors": [],
-      "duration_sec": 0.0894
-    },
-    {
-      "agent_id": "storyboard",
-      "task_id": "storyboard_5413f15d",
-      "status": "success",
-      "summary": "Rendered 6-panel storyboard PNG (1248x660).",
-      "outputs": {
-        "storyboard_png": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\storyboard.png",
-        "storyboard_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\storyboard.json",
-        "panel_count": 6
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\storyboard.png",
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\storyboard.json"
-      ],
-      "errors": [],
-      "duration_sec": 0.3602
-    },
-    {
-      "agent_id": "character_consistency",
-      "task_id": "character_consistency_29232992",
-      "status": "success",
-      "summary": "Locked identity hashes for 2 characters (valid=True, unmapped=0).",
-      "outputs": {
-        "project_id": "demo_b_3d_vfx",
-        "validation": {
-          "valid": true,
-          "character_count": 2,
-          "issues": []
-        },
-        "repaired_characters": [],
-        "unmapped_shot_references": [],
-        "locks": {
-          "nova": {
-            "name": "Nova",
-            "consistency_hash": "c998aed8b515",
-            "locked_palette_hex": [
-              "#2563EB",
-              "#F59E0B",
-              "#10B981",
-              "#1E293B",
-              "#F8FAFC"
-            ],
-            "proportions": {
-              "head_to_body": 0.18,
-              "shoulder_width": 0.34,
-              "eye_scale": 1.0
-            },
-            "proportion_tolerance_pct": 5.0,
-            "max_palette_delta_e": 3.0
-          },
-          "pip": {
-            "name": "Pip",
-            "consistency_hash": "929be705cb40",
-            "locked_palette_hex": [
-              "#EC4899",
-              "#8B5CF6",
-              "#06B6D4",
-              "#0F172A",
-              "#F1F5F9"
-            ],
-            "proportions": {
-              "head_to_body": 0.18,
-              "shoulder_width": 0.34,
-              "eye_scale": 1.0
-            },
-            "proportion_tolerance_pct": 5.0,
-            "max_palette_delta_e": 3.0
-          }
-        }
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\continuity_lock.json"
-      ],
-      "errors": [],
-      "duration_sec": 0.0721
-    },
-    {
-      "agent_id": "resource_management",
-      "task_id": "resource_management_c6bed08c",
-      "status": "success",
-      "summary": "Profiled host (8 cores, 410 MB avail RAM): max_workers=1.",
-      "outputs": {
-        "requested_tier": "draft",
-        "effective_concurrency": 1,
-        "system_snapshot": {
-          "cpu_cores": 8,
-          "total_ram_mb": 7987,
-          "available_ram_mb": 410,
-          "disk_free_gb": 12.14,
-          "recommended_tier": "standard",
-          "max_render_workers": 1,
-          "queue": []
-        }
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\resource_telemetry.json"
-      ],
-      "errors": [],
-      "duration_sec": 0.0216
-    },
-    {
-      "agent_id": "animation_3d",
-      "task_id": "animation_3d_b63d1c8b",
-      "status": "success",
-      "summary": "Exported 3D USD/glTF scene graphs and Eevee animation specs (4 samples) for 6 shots.",
-      "outputs": {
-        "usda": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\demo_b_3d_vfx.usda",
-        "gltf": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\demo_b_3d_vfx.gltf",
-        "rig_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\anim3d_rig_keyframes.json"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\demo_b_3d_vfx.usda",
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\demo_b_3d_vfx.gltf",
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\anim3d_rig_keyframes.json"
-      ],
-      "errors": [],
-      "duration_sec": 0.2014
-    },
-    {
-      "agent_id": "motion_capture",
-      "task_id": "motion_capture_10005e57",
-      "status": "success",
-      "summary": "Retargeted 6 motion-capture clips and exported BVH skeleton track.",
-      "outputs": {
-        "clip_count": 6,
-        "bvh_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\mocap_clip.bvh"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\mocap_tracks.json",
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\mocap_clip.bvh"
-      ],
-      "errors": [],
-      "duration_sec": 0.0917
-    },
-    {
-      "agent_id": "cinematography",
-      "task_id": "cinematography_876bebbd",
-      "status": "success",
-      "summary": "Framed 6 shots with focal lengths, camera moves, and lighting presets.",
-      "outputs": {
-        "shot_count": 6,
-        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\cinematography_plan.json"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\cinematography_plan.json"
-      ],
-      "errors": [],
-      "duration_sec": 0.0298
-    },
-    {
-      "agent_id": "voice_dialogue",
-      "task_id": "voice_dialogue_5e2c1387",
-      "status": "success",
-      "summary": "Prepared 4 Edge-TTS dialogue lines and exported timed SRT subtitles.",
-      "outputs": {
-        "line_count": 4,
-        "srt_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\subtitles.srt"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\dialogue_script.json",
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\subtitles.srt"
-      ],
-      "errors": [],
-      "duration_sec": 0.0566
-    },
-    {
-      "agent_id": "sound_design",
-      "task_id": "sound_design_c4c44ef4",
-      "status": "success",
-      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
-      "outputs": {
-        "cue_count": 12,
-        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\sound_mix_sheet.json"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\sound_mix_sheet.json"
-      ],
-      "errors": [],
-      "duration_sec": 0.0251
-    },
-    {
-      "agent_id": "music_scoring",
-      "task_id": "music_scoring_5a57e75d",
-      "status": "success",
-      "summary": "Composed adaptive 96 BPM score map with 4 dialogue ducking windows.",
-      "outputs": {
-        "bpm": 96,
-        "duck_count": 4,
-        "score_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\music_score_plan.json"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\music_score_plan.json"
-      ],
-      "errors": [],
-      "duration_sec": 0.0396
-    },
-    {
-      "agent_id": "volumetric_simulation",
-      "task_id": "volumetric_simulation_3d5f803f",
-      "status": "success",
-      "summary": "Configured 3 Eevee-safe volumetric scatter domains.",
-      "outputs": {
-        "domain_count": 3,
-        "config_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\volumetric_sim_config.json"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\volumetric_sim_config.json"
-      ],
-      "errors": [],
-      "duration_sec": 0.0311
-    },
-    {
-      "agent_id": "vfx",
-      "task_id": "vfx_75dbe827",
-      "status": "success",
-      "summary": "Built VFX pass specs for 6 shots.",
-      "outputs": {
-        "shot_count": 6,
-        "vfx_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\vfx_shot_sheet.json"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\vfx_shot_sheet.json"
-      ],
-      "errors": [],
-      "duration_sec": 0.0152
-    },
-    {
-      "agent_id": "sound_design",
-      "task_id": "sound_design_c4c44ef4",
-      "status": "success",
-      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
-      "outputs": {
-        "cue_count": 12,
-        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\sound_mix_sheet.json"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\sound_mix_sheet.json"
-      ],
-      "errors": [],
-      "duration_sec": 0.0457
-    },
-    {
-      "agent_id": "color_grading",
-      "task_id": "color_grading_1029d04c",
-      "status": "success",
-      "summary": "Generated warm_filmic_vibrance Rec.709 color grade and 3D .cube LUT.",
-      "outputs": {
-        "look_name": "warm_filmic_vibrance",
-        "cube_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\studio_look.cube"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\color_grade_spec.json",
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\studio_look.cube"
-      ],
-      "errors": [],
-      "duration_sec": 0.1213
-    },
-    {
-      "agent_id": "video_editing",
-      "task_id": "video_editing_fd3b3177",
-      "status": "success",
-      "summary": "Edited 6-cut timeline (30.0s @ 12fps) with CMX 3600 EDL.",
-      "outputs": {
-        "cut_count": 6,
-        "total_duration_sec": 30.0,
-        "edl_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\timeline.edl"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\timeline_edl.json",
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\assets\\timeline.edl"
-      ],
-      "errors": [],
-      "duration_sec": 0.1909
-    },
-    {
-      "agent_id": "quality_control",
-      "task_id": "quality_control_d6e690c9",
-      "status": "success",
-      "summary": "QA audit completed: score=100.0/100, passed=True (4/4 checks).",
-      "outputs": {
-        "project_id": "demo_b_3d_vfx",
-        "passed": true,
-        "overall_score": 100.0,
-        "checks": [
-          {
-            "check_name": "timeline_duration_alignment",
-            "passed": true,
-            "score": 100.0,
-            "details": "Scene total 30.00s vs target 30.00s.",
-            "remediation_agent": null,
-            "remediation_action": null
-          },
-          {
-            "check_name": "character_continuity_lock",
-            "passed": true,
-            "score": 100.0,
-            "details": "Characters=2, issues=0",
-            "remediation_agent": null,
-            "remediation_action": null
-          },
-          {
-            "check_name": "asset_file_integrity",
-            "passed": true,
-            "score": 100.0,
-            "details": "Verified 33 registered assets; missing=0.",
-            "remediation_agent": null,
-            "remediation_action": null
-          },
-          {
-            "check_name": "hardware_ram_safety",
-            "passed": true,
-            "score": 100.0,
-            "details": "Tier=draft, concurrency=1, blender_samples=4.",
-            "remediation_agent": null,
-            "remediation_action": null
-          }
-        ],
-        "media_probe": {
-          "registered_assets": 33,
-          "scene_count": 3
-        },
-        "revision_count": 2,
-        "created_at": "2026-11-28T12:34:35.606107+00:00"
-      },
-      "produced_assets": [
-        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\qa_report.json"
-      ],
-      "errors": [],
-      "duration_sec": 0.2019
+      "duration_sec": 0.029
     }
   ],
   "qa_reports": [
@@ -2129,7 +1635,7 @@
           "check_name": "hardware_ram_safety",
           "passed": true,
           "score": 100.0,
-          "details": "Tier=draft, concurrency=1, blender_samples=4.",
+          "details": "Tier=standard, concurrency=1, blender_samples=16.",
           "remediation_agent": null,
           "remediation_action": null
         }
@@ -2139,18 +1645,18 @@
         "scene_count": 3
       },
       "revision_count": 0,
-      "created_at": "2026-11-28T12:18:52.924024+00:00"
+      "created_at": "2026-11-28T14:57:24.738720+00:00"
     },
     {
       "project_id": "demo_b_3d_vfx",
       "passed": true,
-      "overall_score": 96.32,
+      "overall_score": 98.75,
       "checks": [
         {
           "check_name": "container_and_stream_integrity",
           "passed": true,
           "score": 100.0,
-          "details": "MP4 valid (640x360, codec=h264, size=1564241B)",
+          "details": "MP4 valid (1280x720, codec=h264, size=11022492B)",
           "remediation_agent": null,
           "remediation_action": null
         },
@@ -2158,7 +1664,7 @@
           "check_name": "duration_and_fps_accuracy",
           "passed": true,
           "score": 100.0,
-          "details": "duration=30.00s (target=30.0), fps=12.00",
+          "details": "duration=30.00s (target=30.0), fps=24.00",
           "remediation_agent": null,
           "remediation_action": null
         },
@@ -2166,7 +1672,7 @@
           "check_name": "brightness_and_exposure",
           "passed": true,
           "score": 100.0,
-          "details": "Mean luma=83.70 (allowed [14.0, 238.0])",
+          "details": "Mean luma=102.99 (allowed [14.0, 238.0])",
           "remediation_agent": null,
           "remediation_action": null
         },
@@ -2174,7 +1680,7 @@
           "check_name": "contrast_dynamic_range",
           "passed": true,
           "score": 100.0,
-          "details": "Luma std-dev=42.98 (min=18.0)",
+          "details": "Luma std-dev=59.65 (min=18.0)",
           "remediation_agent": null,
           "remediation_action": null
         },
@@ -2182,15 +1688,15 @@
           "check_name": "frame_sharpness",
           "passed": true,
           "score": 100.0,
-          "details": "Laplacian variance=87.35 (min=25.0)",
+          "details": "Laplacian variance=327.96 (min=25.0)",
           "remediation_agent": null,
           "remediation_action": null
         },
         {
           "check_name": "motion_continuity",
           "passed": true,
-          "score": 63.2,
-          "details": "Mean frame-to-frame delta=0.948 (min=0.25)",
+          "score": 100.0,
+          "details": "Mean frame-to-frame delta=4.390 (min=0.25)",
           "remediation_agent": null,
           "remediation_action": null
         },
@@ -2198,15 +1704,15 @@
           "check_name": "transition_detection",
           "passed": true,
           "score": 100.0,
-          "details": "Sampled 10 frame anchors; detected 0 shot transitions.",
+          "details": "Sampled 10 frame anchors; detected 2 shot transitions.",
           "remediation_agent": null,
           "remediation_action": null
         },
         {
           "check_name": "character_palette_consistency",
           "passed": true,
-          "score": 100.0,
-          "details": "CharacterBible palette presence=0.955 (min=0.45)",
+          "score": 87.46,
+          "details": "CharacterBible palette presence=0.551 (min=0.45)",
           "remediation_agent": null,
           "remediation_action": null
         },
@@ -2214,7 +1720,7 @@
           "check_name": "audio_presence_and_levels",
           "passed": true,
           "score": 100.0,
-          "details": "RMS=-13.7 dBFS, non_silent_ratio=1.000",
+          "details": "RMS=-13.72 dBFS, non_silent_ratio=1.000",
           "remediation_agent": null,
           "remediation_action": null
         },
@@ -2230,208 +1736,41 @@
       "media_probe": {
         "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\demo_b_3d_vfx_final.mp4",
         "exists": true,
-        "file_size": 1564241,
+        "file_size": 11022492,
         "duration": 30.0,
-        "width": 640,
-        "height": 360,
-        "fps": 12.0,
+        "width": 1280,
+        "height": 720,
+        "fps": 24.0,
         "video_codec": "h264",
         "audio_codec": "aac",
         "has_video": true,
         "has_audio": true,
         "probe_tool": "ffmpeg",
-        "total_frames": 360,
-        "fps_cap": 12.0,
+        "total_frames": 720,
+        "fps_cap": 24.0,
         "sampled_frames": 10,
-        "mean_brightness": 83.7,
-        "mean_contrast": 42.98,
-        "mean_sharpness": 87.35,
-        "mean_motion_delta": 0.948,
-        "max_motion_delta": 1.432,
-        "transitions_detected": 0,
-        "palette_match_ratio": 0.955,
+        "mean_brightness": 102.99,
+        "mean_contrast": 59.65,
+        "mean_sharpness": 327.96,
+        "mean_motion_delta": 4.39,
+        "max_motion_delta": 12.067,
+        "transitions_detected": 2,
+        "palette_match_ratio": 0.551,
         "audio_metrics": {
           "valid": true,
           "duration_sec": 29.977,
           "sample_rate": 22050,
-          "rms_db": -13.7,
-          "peak_amplitude": 0.8945,
+          "rms_db": -13.72,
+          "peak_amplitude": 0.883,
           "clipped_ratio": 0.0,
           "non_silent_ratio": 1.0
         }
       },
       "revision_count": 0,
-      "created_at": "2026-11-28T12:29:06.138855+00:00"
-    },
-    {
-      "project_id": "demo_b_3d_vfx",
-      "passed": true,
-      "overall_score": 100.0,
-      "checks": [
-        {
-          "check_name": "timeline_duration_alignment",
-          "passed": true,
-          "score": 100.0,
-          "details": "Scene total 30.00s vs target 30.00s.",
-          "remediation_agent": null,
-          "remediation_action": null
-        },
-        {
-          "check_name": "character_continuity_lock",
-          "passed": true,
-          "score": 100.0,
-          "details": "Characters=2, issues=0",
-          "remediation_agent": null,
-          "remediation_action": null
-        },
-        {
-          "check_name": "asset_file_integrity",
-          "passed": true,
-          "score": 100.0,
-          "details": "Verified 33 registered assets; missing=0.",
-          "remediation_agent": null,
-          "remediation_action": null
-        },
-        {
-          "check_name": "hardware_ram_safety",
-          "passed": true,
-          "score": 100.0,
-          "details": "Tier=draft, concurrency=1, blender_samples=4.",
-          "remediation_agent": null,
-          "remediation_action": null
-        }
-      ],
-      "media_probe": {
-        "registered_assets": 33,
-        "scene_count": 3
-      },
-      "revision_count": 2,
-      "created_at": "2026-11-28T12:34:35.606107+00:00"
-    },
-    {
-      "project_id": "demo_b_3d_vfx",
-      "passed": true,
-      "overall_score": 97.97,
-      "checks": [
-        {
-          "check_name": "container_and_stream_integrity",
-          "passed": true,
-          "score": 100.0,
-          "details": "MP4 valid (640x360, codec=h264, size=16004051B)",
-          "remediation_agent": null,
-          "remediation_action": null
-        },
-        {
-          "check_name": "duration_and_fps_accuracy",
-          "passed": true,
-          "score": 100.0,
-          "details": "duration=30.00s (target=30.0), fps=12.00",
-          "remediation_agent": null,
-          "remediation_action": null
-        },
-        {
-          "check_name": "brightness_and_exposure",
-          "passed": true,
-          "score": 100.0,
-          "details": "Mean luma=31.46 (allowed [14.0, 238.0])",
-          "remediation_agent": null,
-          "remediation_action": null
-        },
-        {
-          "check_name": "contrast_dynamic_range",
-          "passed": true,
-          "score": 79.67,
-          "details": "Luma std-dev=31.55 (min=18.0)",
-          "remediation_agent": null,
-          "remediation_action": null
-        },
-        {
-          "check_name": "frame_sharpness",
-          "passed": true,
-          "score": 100.0,
-          "details": "Laplacian variance=1779.12 (min=25.0)",
-          "remediation_agent": null,
-          "remediation_action": null
-        },
-        {
-          "check_name": "motion_continuity",
-          "passed": true,
-          "score": 100.0,
-          "details": "Mean frame-to-frame delta=12.402 (min=0.25)",
-          "remediation_agent": null,
-          "remediation_action": null
-        },
-        {
-          "check_name": "transition_detection",
-          "passed": true,
-          "score": 100.0,
-          "details": "Sampled 10 frame anchors; detected 1 shot transitions.",
-          "remediation_agent": null,
-          "remediation_action": null
-        },
-        {
-          "check_name": "character_palette_consistency",
-          "passed": true,
-          "score": 100.0,
-          "details": "CharacterBible palette presence=0.952 (min=0.45)",
-          "remediation_agent": null,
-          "remediation_action": null
-        },
-        {
-          "check_name": "audio_presence_and_levels",
-          "passed": true,
-          "score": 100.0,
-          "details": "RMS=-13.71 dBFS, non_silent_ratio=1.000",
-          "remediation_agent": null,
-          "remediation_action": null
-        },
-        {
-          "check_name": "audio_clipping_and_av_sync",
-          "passed": true,
-          "score": 100.0,
-          "details": "clipped_ratio=0.00000, audio_dur=29.98s, video_dur=30.00s, drift=0.023s",
-          "remediation_agent": null,
-          "remediation_action": null
-        }
-      ],
-      "media_probe": {
-        "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\demo_b_3d_vfx_final.mp4",
-        "exists": true,
-        "file_size": 16004051,
-        "duration": 30.0,
-        "width": 640,
-        "height": 360,
-        "fps": 12.0,
-        "video_codec": "h264",
-        "audio_codec": "aac",
-        "has_video": true,
-        "has_audio": true,
-        "probe_tool": "ffmpeg",
-        "total_frames": 360,
-        "fps_cap": 12.0,
-        "sampled_frames": 10,
-        "mean_brightness": 31.46,
-        "mean_contrast": 31.55,
-        "mean_sharpness": 1779.12,
-        "mean_motion_delta": 12.402,
-        "max_motion_delta": 13.495,
-        "transitions_detected": 1,
-        "palette_match_ratio": 0.952,
-        "audio_metrics": {
-          "valid": true,
-          "duration_sec": 29.977,
-          "sample_rate": 22050,
-          "rms_db": -13.71,
-          "peak_amplitude": 0.8966,
-          "clipped_ratio": 0.0,
-          "non_silent_ratio": 1.0
-        }
-      },
-      "revision_count": 0,
-      "created_at": "2026-11-28T12:46:20.561943+00:00"
+      "created_at": "2026-11-28T15:26:33.227363+00:00"
     }
   ],
   "final_video_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\demo_b_3d_vfx_final.mp4",
   "status": "completed",
-  "updated_at": "2026-11-28T12:46:20.645223+00:00"
+  "updated_at": "2026-11-28T15:26:33.254407+00:00"
 }

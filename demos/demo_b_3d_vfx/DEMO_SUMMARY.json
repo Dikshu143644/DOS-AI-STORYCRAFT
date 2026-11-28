@@ -1,11 +1,11 @@
 {
   "demo": "demo_b_3d_vfx",
-  "title": "Embers of the Astral Forge",
+  "title": "DOS AI StoryCraft",
   "workflow": "cinematic_film",
   "video": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\demos\\demo_b_3d_vfx\\demo_b_3d_vfx_30s.mp4",
   "duration_sec": 30.0,
   "qa_passed": true,
-  "qa_score": 97.97,
+  "qa_score": 98.75,
   "agents_used": [
     "animation_3d",
     "character_consistency",
@@ -33,6 +33,8 @@
     "edge_tts"
   ],
   "render_engines_used": [
-    "webgl_3d_volumetric_vfx"
+    "threejs_pbr:study_orb_story",
+    "threejs_pbr:ancient_gate_story",
+    "threejs_pbr:studio_logo_convergence"
   ]
 }

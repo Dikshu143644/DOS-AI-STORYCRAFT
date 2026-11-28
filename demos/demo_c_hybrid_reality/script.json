@@ -6,8 +6,7 @@
   "actual_duration_sec": 30.0,
   "characters_referenced": [
     "Hybrid",
-    "Reality",
-    "Blender"
+    "Reality"
   ],
   "scenes": [
     {
@@ -22,7 +21,7 @@
           "scene_id": "scene_1",
           "index": 1,
           "duration_sec": 4.68,
-          "description": "[Act I — Hook & World Setup] Wide/medium action: Create a 30-second DOS Hybrid Reality Animation combining a 2D anime character inside a 3D Blender misty temple courtyard with holographic HUD runes, god rays, and firefly particles",
+          "description": "[Act I — Hook & World Setup] Wide/medium action: Create a 30-second DOS Hybrid Reality Animation combining a 2D anime character inside a 3D ancient stone temple and luminous studio world with holographic HUD runes, god rays, and firefly particles",
           "camera_move": "push_in",
           "lighting_preset": "cinematic_rim",
           "characters": [
@@ -78,7 +77,7 @@
           "scene_id": "scene_2",
           "index": 3,
           "duration_sec": 6.24,
-          "description": "[Act II — Turning Point & Action] Wide/medium action: Create a 30-second DOS Hybrid Reality Animation combining a 2D anime character inside a 3D Blender misty temple courtyard with holographic HUD runes, god rays, and firefly particles",
+          "description": "[Act II — Turning Point & Action] Wide/medium action: Create a 30-second DOS Hybrid Reality Animation combining a 2D anime character inside a 3D ancient stone temple and luminous studio world with holographic HUD runes, god rays, and firefly particles",
           "camera_move": "orbit",
           "lighting_preset": "soft_key_fill",
           "characters": [
@@ -134,7 +133,7 @@
           "scene_id": "scene_3",
           "index": 5,
           "duration_sec": 4.68,
-          "description": "[Act III — Climax & Resolution] Wide/medium action: Create a 30-second DOS Hybrid Reality Animation combining a 2D anime character inside a 3D Blender misty temple courtyard with holographic HUD runes, god rays, and firefly particles",
+          "description": "[Act III — Climax & Resolution] Wide/medium action: Create a 30-second DOS Hybrid Reality Animation combining a 2D anime character inside a 3D ancient stone temple and luminous studio world with holographic HUD runes, god rays, and firefly particles",
           "camera_move": "crane_up",
           "lighting_preset": "golden_hour",
           "characters": [

@@ -1,13 +1,13 @@
 {
   "project_id": "demo_b_3d_vfx",
   "passed": true,
-  "overall_score": 97.97,
+  "overall_score": 98.75,
   "checks": [
     {
       "check_name": "container_and_stream_integrity",
       "passed": true,
       "score": 100.0,
-      "details": "MP4 valid (640x360, codec=h264, size=16004051B)",
+      "details": "MP4 valid (1280x720, codec=h264, size=11022492B)",
       "remediation_agent": null,
       "remediation_action": null
     },
@@ -15,7 +15,7 @@
       "check_name": "duration_and_fps_accuracy",
       "passed": true,
       "score": 100.0,
-      "details": "duration=30.00s (target=30.0), fps=12.00",
+      "details": "duration=30.00s (target=30.0), fps=24.00",
       "remediation_agent": null,
       "remediation_action": null
     },
@@ -23,15 +23,15 @@
       "check_name": "brightness_and_exposure",
       "passed": true,
       "score": 100.0,
-      "details": "Mean luma=31.46 (allowed [14.0, 238.0])",
+      "details": "Mean luma=102.99 (allowed [14.0, 238.0])",
       "remediation_agent": null,
       "remediation_action": null
     },
     {
       "check_name": "contrast_dynamic_range",
       "passed": true,
-      "score": 79.67,
-      "details": "Luma std-dev=31.55 (min=18.0)",
+      "score": 100.0,
+      "details": "Luma std-dev=59.65 (min=18.0)",
       "remediation_agent": null,
       "remediation_action": null
     },
@@ -39,7 +39,7 @@
       "check_name": "frame_sharpness",
       "passed": true,
       "score": 100.0,
-      "details": "Laplacian variance=1779.12 (min=25.0)",
+      "details": "Laplacian variance=327.96 (min=25.0)",
       "remediation_agent": null,
       "remediation_action": null
     },
@@ -47,7 +47,7 @@
       "check_name": "motion_continuity",
       "passed": true,
       "score": 100.0,
-      "details": "Mean frame-to-frame delta=12.402 (min=0.25)",
+      "details": "Mean frame-to-frame delta=4.390 (min=0.25)",
       "remediation_agent": null,
       "remediation_action": null
     },
@@ -55,15 +55,15 @@
       "check_name": "transition_detection",
       "passed": true,
       "score": 100.0,
-      "details": "Sampled 10 frame anchors; detected 1 shot transitions.",
+      "details": "Sampled 10 frame anchors; detected 2 shot transitions.",
       "remediation_agent": null,
       "remediation_action": null
     },
     {
       "check_name": "character_palette_consistency",
       "passed": true,
-      "score": 100.0,
-      "details": "CharacterBible palette presence=0.952 (min=0.45)",
+      "score": 87.46,
+      "details": "CharacterBible palette presence=0.551 (min=0.45)",
       "remediation_agent": null,
       "remediation_action": null
     },
@@ -71,7 +71,7 @@
       "check_name": "audio_presence_and_levels",
       "passed": true,
       "score": 100.0,
-      "details": "RMS=-13.71 dBFS, non_silent_ratio=1.000",
+      "details": "RMS=-13.72 dBFS, non_silent_ratio=1.000",
       "remediation_agent": null,
       "remediation_action": null
     },
@@ -87,36 +87,36 @@
   "media_probe": {
     "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_b_3d_vfx\\demo_b_3d_vfx_final.mp4",
     "exists": true,
-    "file_size": 16004051,
+    "file_size": 11022492,
     "duration": 30.0,
-    "width": 640,
-    "height": 360,
-    "fps": 12.0,
+    "width": 1280,
+    "height": 720,
+    "fps": 24.0,
     "video_codec": "h264",
     "audio_codec": "aac",
     "has_video": true,
     "has_audio": true,
     "probe_tool": "ffmpeg",
-    "total_frames": 360,
-    "fps_cap": 12.0,
+    "total_frames": 720,
+    "fps_cap": 24.0,
     "sampled_frames": 10,
-    "mean_brightness": 31.46,
-    "mean_contrast": 31.55,
-    "mean_sharpness": 1779.12,
-    "mean_motion_delta": 12.402,
-    "max_motion_delta": 13.495,
-    "transitions_detected": 1,
-    "palette_match_ratio": 0.952,
+    "mean_brightness": 102.99,
+    "mean_contrast": 59.65,
+    "mean_sharpness": 327.96,
+    "mean_motion_delta": 4.39,
+    "max_motion_delta": 12.067,
+    "transitions_detected": 2,
+    "palette_match_ratio": 0.551,
     "audio_metrics": {
       "valid": true,
       "duration_sec": 29.977,
       "sample_rate": 22050,
-      "rms_db": -13.71,
-      "peak_amplitude": 0.8966,
+      "rms_db": -13.72,
+      "peak_amplitude": 0.883,
       "clipped_ratio": 0.0,
       "non_silent_ratio": 1.0
     }
   },
   "revision_count": 0,
-  "created_at": "2026-11-28T12:46:20.561943+00:00"
+  "created_at": "2026-11-28T15:26:33.227363+00:00"
 }

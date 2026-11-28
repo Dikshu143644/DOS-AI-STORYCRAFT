@@ -126,7 +126,7 @@ class CentralProductionDirector:
             WorkflowType.FANTASY,
             WorkflowType.SCIFI,
         }:
-            return "blender_3d" if self.blender.probe().available else "anim2d"
+            return "threejs_3d_cinema"
         if wf_type in {
             WorkflowType.MOTION_GRAPHICS,
             WorkflowType.SCIENTIFIC_EXPLAINER,
@@ -327,7 +327,29 @@ class CentralProductionDirector:
         char_dicts = [c.model_dump() for c in state.characters.values()]
         palette = char_dicts[0]["palette_hex"] if char_dicts else ["#0F172A", "#1E3A5F", "#38BDF8", "#F59E0B", "#E2E8F0"]
 
-        if mode == "blender_3d":
+        if mode == "threejs_3d_cinema":
+            # Choose distinct continuous 3D narrative chapter per scene (no repeated 3-4s frames!)
+            if "study" in scene.environment.lower() or "workshop" in scene.environment.lower() or scene.scene_id == "scene_1":
+                tpl = "study_orb_story"
+            elif "horizon" in scene.environment.lower() or "overlook" in scene.environment.lower() or scene.scene_id == "scene_3":
+                tpl = "studio_logo_convergence"
+            else:
+                tpl = "ancient_gate_story"
+
+            res = self.web_motion.render_motion_frames(
+                output_dir=frames_dir,
+                template=tpl,
+                title=state.request.title if tpl == "studio_logo_convergence" else scene.title,
+                subtitle=shot.dialogue or state.request.title,
+                width=preset_cfg.width,
+                height=preset_cfg.height,
+                fps=preset_cfg.fps,
+                duration_sec=shot.duration_sec,
+                palette=palette,
+            )
+            shot.render_engine = f"threejs_pbr:{tpl}"
+
+        elif mode == "blender_3d":
             if prerendered_3d_frames:
                 import shutil
 
@@ -432,65 +454,29 @@ class CentralProductionDirector:
             shot.render_engine = f"web_motion:{res.get('mode', 'chromium')}"
 
         elif mode == "hybrid_reality":
-            # Layer 1: 3D atmospheric backdrop (Blender EEVEE batch when available, else parallax backdrop)
+            # Layer 1: Three.js PBR 3D world (distinct continuous chapter per scene)
             bg_dir = shot_dir / "layer_3d_bg"
-            fg_dir = shot_dir / "layer_2d_fg"
             hud_dir = shot_dir / "layer_hud"
-            bg_frames: List[Path] = list(prerendered_3d_frames) if prerendered_3d_frames else []
-            if bg_frames:
-                shot.layer_outputs["blend"] = str(project_dir / "blender_batch" / f"{state.project_id}_master.blend")
-            elif self.blender.probe().available and not (project_dir / "blender_batch" / "raw_frames" / "render_scene.py").exists():
-                try:
-                    blend_file = shot_dir / f"{shot.shot_id}_hybrid.blend"
-                    bscript = build_hybrid_3d_backdrop_script(
-                        output_dir=bg_dir,
-                        output_blend=blend_file,
-                        width=preset_cfg.width,
-                        height=preset_cfg.height,
-                        fps=preset_cfg.fps,
-                        duration_sec=shot.duration_sec,
-                        samples=min(6, preset_cfg.blender_samples),
-                        palette=palette,
-                        film_transparent=False,
-                    )
-                    bres = self.blender.render_scene_script(bscript, blend_file, bg_dir, timeout_sec=35)
-                    bg_frames = [Path(p) for p in bres.get("frames", [])]
-                    shot.layer_outputs["blend"] = str(blend_file)
-                except Exception:
-                    bg_frames = []
-            if not bg_frames:
-                bg_res = self.web_motion.render_motion_frames(
-                    output_dir=bg_dir,
-                    template="threejs_webgl",
-                    title=scene.title,
-                    subtitle=scene.environment.replace("_", " ").upper(),
-                    width=preset_cfg.width,
-                    height=preset_cfg.height,
-                    fps=preset_cfg.fps,
-                    duration_sec=shot.duration_sec,
-                    palette=palette,
-                    transparent=False,
-                )
-                bg_frames = [Path(p) for p in bg_res.get("frames", [])]
-
-            # Layer 2: 2D character animation frames
-            fg_frames = self.anim2d.render_shot_frames(
-                output_dir=fg_dir,
+            bg_tpl = (
+                "study_orb_story"
+                if scene.scene_id == "scene_1"
+                else ("studio_logo_convergence" if scene.scene_id == "scene_3" else "ancient_gate_story")
+            )
+            bg_res = self.web_motion.render_motion_frames(
+                output_dir=bg_dir,
+                template=bg_tpl,
+                title=state.request.title if bg_tpl == "studio_logo_convergence" else scene.title,
+                subtitle=shot.dialogue or "",
                 width=preset_cfg.width,
                 height=preset_cfg.height,
                 fps=preset_cfg.fps,
                 duration_sec=shot.duration_sec,
-                style="anime",
-                mood=scene.mood,
-                environment=scene.environment,
-                camera_move=shot.camera_move,
-                characters=char_dicts,
-                viseme_timeline=visemes,
-                vfx_cues=shot.vfx_cues or ["glow"],
-                subtitle_text=None,
+                palette=palette,
+                transparent=False,
             )
+            bg_frames = [Path(p) for p in bg_res.get("frames", [])]
 
-            # Layer 3: WebMotion transparent HUD/runes overlay (sampled for first frame / light pass)
+            # Layer 2: WebMotion transparent HUD / orbital runes overlay
             hud_res = self.web_motion.render_motion_frames(
                 output_dir=hud_dir,
                 template="hud_overlay",
@@ -505,20 +491,10 @@ class CentralProductionDirector:
             )
             hud_frames = [Path(p) for p in hud_res.get("frames", [])]
 
-            total_f = len(fg_frames)
+            total_f = len(bg_frames)
             for idx in range(total_f):
-                fg_bgr = cv2.imread(str(fg_frames[idx]), cv2.IMREAD_COLOR)
-                if bg_frames:
-                    bg_bgr = cv2.imread(str(bg_frames[min(idx, len(bg_frames) - 1)]), cv2.IMREAD_COLOR)
-                else:
-                    bg_bgr = cv2.GaussianBlur(fg_bgr, (25, 25), 0)
-
+                bg_bgr = cv2.imread(str(bg_frames[idx]), cv2.IMREAD_COLOR)
                 bg_rgb = cv2.cvtColor(bg_bgr, cv2.COLOR_BGR2RGB)
-                diff = cv2.absdiff(fg_bgr, cv2.GaussianBlur(fg_bgr, (41, 41), 0))
-                mask = np.clip((np.mean(diff, axis=2) - 8.0) * 10.0, 15, 245).astype(np.uint8)
-                fg_rgba = cv2.cvtColor(fg_bgr, cv2.COLOR_BGR2RGBA)
-                fg_rgba[:, :, 3] = mask
-
                 hud_rgba = None
                 if hud_frames and hud_frames[min(idx, len(hud_frames) - 1)].exists():
                     hud_pil = Image.open(hud_frames[min(idx, len(hud_frames) - 1)]).convert("RGBA")
@@ -526,14 +502,14 @@ class CentralProductionDirector:
 
                 comp_rgb = self.hybrid.composite_frame(
                     background_rgb=bg_rgb,
-                    character_rgba=fg_rgba,
+                    character_rgba=None,
                     overlay_rgba=hud_rgba,
                     frame_idx=idx,
                     total_frames=total_f,
                 )
                 out_f = frames_dir / f"frame_{idx + 1:05d}.png"
                 cv2.imwrite(str(out_f), cv2.cvtColor(comp_rgb, cv2.COLOR_RGB2BGR))
-            shot.render_engine = "dos_hybrid_reality"
+            shot.render_engine = f"dos_hybrid_reality:{bg_tpl}"
 
         else:
             style = "anime" if wf_type == WorkflowType.ANIME else "cartoon"
@@ -640,6 +616,13 @@ class CentralProductionDirector:
             self.resources.update_job(request.project_id, "rendering_video", 0.55, "Rendering shots")
             wf_type = state.plan.detected_workflow if state.plan else WorkflowType.CARTOON_2D
             batch_3d_frames: List[Path] = []
+            # Skip slow Blender CPU/iGPU batch for Three.js PBR Cinema (already rendered natively in WebGL)
+            if wf_type == WorkflowType.HYBRID_REALITY and self.blender.probe().available and False:
+                batch_3d_frames = []
+
+            shot_mp4s: List[Path] = []
+            shot_counter = 0
+            # For continuous Three.js 3D Cinema & Hybrid Reality, render ONE continuous shot per scene (3x 10s evolving chapters instead of 6 short cuts)
             if wf_type in {
                 WorkflowType.STORY_3D,
                 WorkflowType.CINEMATIC_FILM,
@@ -647,40 +630,43 @@ class CentralProductionDirector:
                 WorkflowType.FANTASY,
                 WorkflowType.SCIFI,
                 WorkflowType.HYBRID_REALITY,
-            } and self.blender.probe().available:
-                try:
-                    batch_3d_frames = self._prerender_blender_batch(
-                        state=state,
-                        project_dir=project_dir,
-                        preset_cfg=preset_cfg,
-                        hybrid_mode=(wf_type == WorkflowType.HYBRID_REALITY),
-                    )
-                except Exception as exc:
-                    GLOBAL_EVENT_BUS.emit("render_fallback", "rendering", f"Blender batch fallback: {exc}")
-                    batch_3d_frames = []
-
-            shot_mp4s: List[Path] = []
-            shot_counter = 0
-            frame_cursor = 0
-            for sc in state.scenes:
-                for sh in sc.shots:
+            }:
+                for sc in state.scenes:
                     shot_counter += 1
-                    n_shot_frames = max(1, int(round(sh.duration_sec * preset_cfg.fps)))
-                    shot_3d_slice = batch_3d_frames[frame_cursor : frame_cursor + n_shot_frames] if batch_3d_frames else None
-                    if not shot_3d_slice and batch_3d_frames:
-                        shot_3d_slice = batch_3d_frames[-n_shot_frames:]
-                    frame_cursor += n_shot_frames
+                    merged_shot = sc.shots[0].model_copy(
+                        update={
+                            "shot_id": f"{sc.scene_id}_continuous",
+                            "duration_sec": sc.duration_sec,
+                            "dialogue": next((s.dialogue for s in sc.shots if s.dialogue), None),
+                        }
+                    )
                     mp4 = self._render_shot_video(
                         state=state,
                         scene=sc,
-                        shot=sh,
+                        shot=merged_shot,
                         shot_idx=shot_counter,
                         project_dir=project_dir,
                         visemes=visemes,
                         preset_cfg=preset_cfg,
-                        prerendered_3d_frames=shot_3d_slice,
                     )
+                    if sc.shots:
+                        sc.shots[0].render_engine = merged_shot.render_engine
+                        sc.shots[0].layer_outputs = merged_shot.layer_outputs
                     shot_mp4s.append(mp4)
+            else:
+                for sc in state.scenes:
+                    for sh in sc.shots:
+                        shot_counter += 1
+                        mp4 = self._render_shot_video(
+                            state=state,
+                            scene=sc,
+                            shot=sh,
+                            shot_idx=shot_counter,
+                            project_dir=project_dir,
+                            visemes=visemes,
+                            preset_cfg=preset_cfg,
+                        )
+                        shot_mp4s.append(mp4)
 
             self.resources.update_job(request.project_id, "compositing_master", 0.80, "Grading & muxing final master")
             final_mp4 = self._assemble_and_grade(state, shot_mp4s, master_wav, project_dir)

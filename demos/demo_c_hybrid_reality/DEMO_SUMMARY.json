@@ -5,7 +5,7 @@
   "video": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\demos\\demo_c_hybrid_reality\\demo_c_hybrid_reality_30s.mp4",
   "duration_sec": 30.0,
   "qa_passed": true,
-  "qa_score": 99.56,
+  "qa_score": 98.07,
   "agents_used": [
     "animation_2d",
     "animation_3d",
@@ -37,6 +37,8 @@
     "opencv_mediapipe"
   ],
   "render_engines_used": [
-    "dos_hybrid_reality"
+    "dos_hybrid_reality:study_orb_story",
+    "dos_hybrid_reality:ancient_gate_story",
+    "dos_hybrid_reality:studio_logo_convergence"
   ]
 }

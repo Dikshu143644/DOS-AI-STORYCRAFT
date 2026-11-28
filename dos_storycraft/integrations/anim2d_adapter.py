@@ -181,6 +181,49 @@ def _render_parallax_background(
     draw.rectangle((0, ground_top, width, height), fill=(g_col[0], g_col[1], g_col[2], 255))
     draw.line((0, ground_top, width, ground_top), fill=_shade_rgb(hill_near, 1.18) + (180,), width=3)
 
+    # Distinct Act Props so every scene environment looks visually unique
+    env_low = environment.lower()
+    if "workshop" in env_low or "studio" in env_low:
+        # Cozy timber arches & hanging glowing paper lanterns
+        beam_col = (58, 38, 28, 240)
+        draw.rectangle((0, 0, int(width * 0.06), height), fill=beam_col)
+        draw.rectangle((int(width * 0.94), 0, width, height), fill=beam_col)
+        draw.rectangle((0, 0, width, int(height * 0.07)), fill=beam_col)
+        for l_idx in range(3):
+            lx = int(width * (0.22 + l_idx * 0.28) + math.sin(progress * math.pi * 2 + l_idx) * 8)
+            ly = int(height * (0.20 + (l_idx % 2) * 0.07))
+            draw.line((lx, 0, lx, ly - 18), fill=(210, 170, 120, 210), width=2)
+            draw.ellipse((lx - 32, ly - 24, lx + 32, ly + 24), fill=(255, 196, 86, 55))
+            draw.rounded_rectangle((lx - 14, ly - 16, lx + 14, ly + 18), radius=6, fill=(255, 205, 105, 235), outline=(140, 62, 24, 255), width=2)
+    elif "corridor" in env_low or "bridge" in env_low or "clockwork" in env_low or "tower" in env_low:
+        # Giant turning golden clockwork gears & stone bridge balustrade
+        for g_idx, (gx, gy, gr, teeth) in enumerate([
+            (int(width * 0.18), int(height * 0.34), int(height * 0.17), 12),
+            (int(width * 0.82), int(height * 0.38), int(height * 0.21), 14),
+        ]):
+            rot = progress * math.pi * (2.0 if g_idx == 0 else -1.5)
+            draw.ellipse((gx - gr, gy - gr, gx + gr, gy + gr), outline=(218, 165, 68, 165), width=max(4, int(height * 0.018)))
+            draw.ellipse((gx - gr // 2, gy - gr // 2, gx + gr // 2, gy + gr // 2), outline=(245, 200, 105, 145), width=3)
+            for t_i in range(teeth):
+                ang = rot + (2.0 * math.pi * t_i / teeth)
+                x0, y0 = gx + math.cos(ang) * (gr - 4), gy + math.sin(ang) * (gr - 4)
+                x1, y1 = gx + math.cos(ang) * (gr + 16), gy + math.sin(ang) * (gr + 16)
+                draw.line((x0, y0, x1, y1), fill=(245, 195, 92, 190), width=max(4, int(height * 0.015)))
+        # Bridge rail
+        rail_y = int(ground_top - height * 0.06)
+        draw.line((0, rail_y, width, rail_y), fill=(120, 140, 175, 190), width=4)
+        for px in range(0, width, max(40, width // 10)):
+            draw.rectangle((px - 4, rail_y, px + 4, ground_top), fill=(90, 108, 142, 210))
+    elif "horizon" in env_low or "overlook" in env_low or "sunrise" in env_low:
+        # Radiant golden sunbeam fan & celebratory floating lanterns
+        sun_x, sun_y = int(width * 0.5), int(height * 0.36)
+        for r_idx in range(7):
+            a = -2.4 + r_idx * 0.35 + math.sin(progress * math.pi * 2) * 0.05
+            draw.polygon(
+                [(sun_x, sun_y), (sun_x + math.cos(a - 0.08) * width, sun_y + math.sin(a - 0.08) * width), (sun_x + math.cos(a + 0.08) * width, sun_y + math.sin(a + 0.08) * width)],
+                fill=(255, 224, 145, 26),
+            )
+
     if key != "neon_scifi":
         tuft_col = _shade_rgb(hill_near, 1.25)
         for g_idx in range(28):

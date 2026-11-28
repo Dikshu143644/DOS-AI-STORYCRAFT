@@ -9,8 +9,13 @@ from __future__ import annotations
 
 import json
 import shutil
+import sys
 from pathlib import Path
 from typing import List
+
+_ROOT = str(Path(__file__).resolve().parents[1])
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
 
 from dos_storycraft.core import ProductionRequest, ProjectStateStore, QualityTier, WorkflowType
 from dos_storycraft.director import CentralProductionDirector
@@ -101,15 +106,16 @@ def run_all_demos(
                     "final_name": "demo_b_3d_vfx_30s.mp4",
                     "request": ProductionRequest(
                         project_id="demo_b_3d_vfx",
-                        title="Embers of the Astral Forge",
+                        title="DOS AI StoryCraft",
                         brief=(
-                            "Create a 30-second cinematic 3D animated film with dramatic camera orbit, "
-                            "volumetric mist, glowing astral core crystal, and floating ember particle VFX."
+                            "Create a 30-second cinematic 3D animated film: a boy in his lamp-lit study gazes at a glowing star orb, "
+                            "journeys with his crystal star sprite to awaken an ancient mossy stone gate with golden runes, "
+                            "and enters a radiant studio finale where iridescent glass cards and liquid gold ribbons converge into the 3D DOS AI StoryCraft emblem."
                         ),
                         workflow=WorkflowType.CINEMATIC_FILM,
                         target_duration_sec=30.0,
-                        quality_tier=QualityTier.DRAFT,  # 640x360 @ 12fps tuned for i5-1035G1 Blender EEVEE
-                        visual_style="cinematic_3d_eevee_vfx",
+                        quality_tier=QualityTier.STANDARD,  # 1280x720 @ 24fps Three.js PBR + Bloom
+                        visual_style="threejs_pbr_cinematic_vfx",
                     ),
                 },
                 {
@@ -120,11 +126,11 @@ def run_all_demos(
                         title="Lanterns Across Two Worlds",
                         brief=(
                             "Create a 30-second DOS Hybrid Reality Animation combining a 2D anime character "
-                            "inside a 3D Blender misty temple courtyard with holographic HUD runes, god rays, and firefly particles."
+                            "inside a 3D ancient stone temple and luminous studio world with holographic HUD runes, god rays, and firefly particles."
                         ),
                         workflow=WorkflowType.HYBRID_REALITY,
                         target_duration_sec=30.0,
-                        quality_tier=QualityTier.DRAFT,
+                        quality_tier=QualityTier.PREVIEW,
                         visual_style="cel_in_3d_volumetric",
                     ),
                 },

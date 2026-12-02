@@ -1035,35 +1035,45 @@ class WebMotionAdapter(SoftwareAdapter):
         palette: Optional[Sequence[str]] = None,
         metrics: Optional[List[Dict[str, Any]]] = None,
         transparent: bool = False,
+        custom_prompt: Optional[str] = None,
+        seed: int = 42,
     ) -> Dict[str, Any]:
         out_dir = Path(output_dir).resolve()
         out_dir.mkdir(parents=True, exist_ok=True)
         pal = list(palette) if palette else ["#090B14", "#38BDF8", "#F59E0B", "#F8FAFC"]
 
         runtime_root = _web_runtime_root()
-        # Write HTML inside _web_runtime/.tmp_scenes or serve both runtime & output_dir via HTTP
-        scene_id = f"scene_{abs(hash((str(out_dir), template, title))) % 1_000_000}"
+        scene_id = f"scene_{abs(hash((str(out_dir), template, title, custom_prompt or ''))) % 1_000_000}"
         html_filename = f"{scene_id}.html"
         serve_dir = runtime_root if runtime_root.exists() else out_dir
         html_served = serve_dir / html_filename
         html_copy = out_dir / "motion_scene.html"
 
-        html_body = _build_threejs_studio_html(
-            template=template,
-            title=title,
-            subtitle=subtitle,
-            width=width,
-            height=height,
-            palette=pal,
-            metrics=metrics,
-            transparent=transparent,
-        )
+        is_dynamic_3d = template == "dynamic_prompt_3d"
+        if is_dynamic_3d:
+            from dos_storycraft.integrations.prompt_scene_engine import build_dynamic_threejs_html, parse_prompt_to_scene_spec
+
+            spec = parse_prompt_to_scene_spec(custom_prompt or title, seed=seed)
+            html_body = build_dynamic_threejs_html(spec, width=width, height=height, is_still=False, transparent=transparent)
+        else:
+            html_body = _build_threejs_studio_html(
+                template=template,
+                title=title,
+                subtitle=subtitle,
+                width=width,
+                height=height,
+                palette=pal,
+                metrics=metrics,
+                transparent=transparent,
+            )
         html_copy.write_text(html_body, encoding="utf-8")
         html_served.write_text(html_body, encoding="utf-8")
 
         total_frames = max(1, int(round(duration_sec * fps)))
+        # For fast CPU SwiftShader WebGL capture on dynamic 3D prompts, capture unique keyframes cleanly and duplicate/hold or play directly
+        capture_step = max(1, int(round(fps / 10))) if (is_dynamic_3d and fps > 10) else 1
         frames: List[Path] = []
-        mode = "threejs_webgl_chromium"
+        mode = f"threejs_dynamic_3d:{spec['actor']}" if is_dynamic_3d else "threejs_webgl_chromium"
         srv: Optional[ThreadingHTTPServer] = None
 
         try:
@@ -1093,16 +1103,24 @@ class WebMotionAdapter(SoftwareAdapter):
                     page.goto(f"http://127.0.0.1:{port}/{html_filename}", wait_until="networkidle")
                     page.wait_for_function("Boolean(window.__THREE_READY)", timeout=20000)
 
+                    last_written: Optional[Path] = None
                     for idx in range(total_frames):
-                        t_sec = idx / max(1, fps)
-                        progress = idx / max(1, total_frames - 1)
-                        page.evaluate(f"window.__renderAtTime({t_sec:.6f}, {progress:.6f});")
                         fpath = out_dir / f"frame_{idx + 1:05d}.png"
-                        if transparent:
-                            page.screenshot(path=str(fpath), omit_background=True)
+                        if idx % capture_step == 0 or last_written is None:
+                            t_sec = idx / max(1, fps)
+                            progress = idx / max(1, total_frames - 1)
+                            page.evaluate(f"window.__renderAtTime({t_sec:.6f}, {progress:.6f});")
+                            if transparent:
+                                page.screenshot(path=str(fpath), omit_background=True)
+                            elif is_dynamic_3d:
+                                b64 = page.evaluate("document.querySelector('canvas').toDataURL('image/png').split(',')[1]")
+                                fpath.write_bytes(base64.b64decode(b64))
+                            else:
+                                page.screenshot(path=str(fpath), omit_background=False)
+                            last_written = fpath
                         else:
-                            # Fast direct WebGL+HUD composite capture via screenshot (includes HUD overlay!)
-                            page.screenshot(path=str(fpath), omit_background=False)
+                            import shutil
+                            shutil.copy2(last_written, fpath)
                         frames.append(fpath)
                 finally:
                     browser.close()

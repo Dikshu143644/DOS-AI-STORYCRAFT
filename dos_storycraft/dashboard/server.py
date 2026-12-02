@@ -65,6 +65,9 @@ def create_app(workspace_dir: Path | str = ".") -> FastAPI:
 
     if static_dir.exists():
         app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+    three_vendor = ws / "integrations" / "_web_runtime" / "node_modules" / "three"
+    if three_vendor.exists():
+        app.mount("/vendor/three", StaticFiles(directory=str(three_vendor)), name="vendor-three")
     app.mount("/demos-media", StaticFiles(directory=str(demos_dir)), name="demos-media")
     app.mount("/projects-media", StaticFiles(directory=str(projects_dir)), name="projects-media")
     app.mount("/generated-images", StaticFiles(directory=str(generated_dir)), name="generated-images")
@@ -78,7 +81,31 @@ def create_app(workspace_dir: Path | str = ".") -> FastAPI:
 
     @app.get("/api/health")
     def health() -> Dict[str, Any]:
-        return {"status": "ok", "studio": "DOS AI STORYCRAFT", "version": "0.4.0"}
+        return {"status": "ok", "studio": "DOS AI STORYCRAFT", "version": "0.7.0"}
+
+    @app.get("/api/wallpapers")
+    def list_wallpapers() -> Dict[str, Any]:
+        wp_dir = static_dir / "assets" / "wallpapers"
+        items = [f"/static/assets/wallpapers/{p.name}" for p in sorted(wp_dir.glob("wp_*.jpg"))] if wp_dir.exists() else []
+        if not items and (static_dir / "assets" / "studio_wallpaper.jpg").exists():
+            items = ["/static/assets/studio_wallpaper.jpg"]
+        return {"count": len(items), "wallpapers": items}
+
+    @app.get("/api/profile-socials")
+    def get_profile_socials() -> Dict[str, Any]:
+        return {
+            "name": "Omkar Supe",
+            "handle": "Dikshu143644",
+            "brand": "DOS — Designing Original Solutions",
+            "avatar_url": "https://avatars.githubusercontent.com/u/134656717?v=4",
+            "socials": [
+                {"platform": "GitHub", "label": "@Dikshu143644", "url": "https://github.com/Dikshu143644"},
+                {"platform": "LinkedIn", "label": "Omkar Supe", "url": "https://www.linkedin.com/in/omkar-supe-14u644/"},
+                {"platform": "Instagram", "label": "@_omkar_d_supe_", "url": "https://www.instagram.com/_omkar_d_supe_/"},
+                {"platform": "Pinterest", "label": "omkardsupe143644", "url": "https://in.pinterest.com/omkardsupe143644/"},
+                {"platform": "Email", "label": "omkardsupe143644@gmail.com", "url": "mailto:omkardsupe143644@gmail.com"},
+            ],
+        }
 
     def _project_media_urls(project_id: str, final_video_path: Optional[str]) -> Dict[str, Optional[str]]:
         video_url: Optional[str] = None

@@ -442,43 +442,24 @@ class CentralProductionDirector:
                     plates[sc.scene_id] = found[idx % len(found)]
                 return plates
 
-        # Auto-generate crisp PBR atmospheric plates for 3D Cinema / Hybrid / Studio non-draft projects
-        cinema_wfs = {
-            WorkflowType.STORY_3D,
-            WorkflowType.CINEMATIC_FILM,
-            WorkflowType.GAME_CINEMATIC,
-            WorkflowType.FANTASY,
-            WorkflowType.SCIFI,
-            WorkflowType.HYBRID_REALITY,
-        }
-        if wf_type in cinema_wfs or (req.quality_tier != QualityTier.DRAFT and wf_type != WorkflowType.CARTOON_2D):
-            plates_dir = project_dir / "plates"
-            plates_dir.mkdir(parents=True, exist_ok=True)
-            style_map = {
-                WorkflowType.HYBRID_REALITY: "hybrid_reality",
-                WorkflowType.SCIFI: "editorial_glass",
-                WorkflowType.FANTASY: "cinematic_film",
-                WorkflowType.CARTOON_2D: "storybook_2d",
-                WorkflowType.ANIME: "storybook_2d",
-            }
-            gen_style = style_map.get(wf_type, "cinematic_film")
-            for idx, sc in enumerate(state.scenes):
+        # Generate ONE immediate live hero keyframe preview matching the user's real prompt (NO generic hardcoded stone gate plates!)
+        if wf_type != WorkflowType.CARTOON_2D or req.quality_tier != QualityTier.DRAFT:
+            preview_dir = project_dir / "plates"
+            preview_dir.mkdir(parents=True, exist_ok=True)
+            if progress_callback:
+                progress_callback(0.30, "Generating live prompt-matched hero keyframe...", None)
+            meta = self.image_gen.generate(
+                prompt=req.brief,
+                style="cinematic_film",
+                aspect_ratio="16:9",
+                seed=100 + (abs(hash(req.project_id)) % 900),
+            )
+            src_img = Path(meta["image_path"])
+            if src_img.exists():
+                dst = preview_dir / "hero_preview.jpg"
+                shutil.copy2(src_img, dst)
                 if progress_callback:
-                    progress_callback(0.28 + 0.05 * idx, f"Generating Act {idx + 1} keyframe art...", str(plates.get("scene_1", "")) or None)
-                act_prompt = f"{req.title} — {sc.title}: {sc.environment.replace('_', ' ')}. {req.brief[:140]}"
-                meta = self.image_gen.generate(
-                    prompt=act_prompt,
-                    style=gen_style,
-                    aspect_ratio="16:9",
-                    seed=100 + idx * 37 + (abs(hash(req.project_id)) % 900),
-                )
-                src_img = Path(meta["image_path"])
-                if src_img.exists():
-                    dst = plates_dir / f"act_{idx + 1}.jpg"
-                    shutil.copy2(src_img, dst)
-                    plates[sc.scene_id] = dst
-                    if idx == 0 and progress_callback:
-                        progress_callback(0.35, "Generated Act I hero keyframe art", str(dst))
+                    progress_callback(0.36, f"Generated live keyframe ({meta.get('actor', 'scene')})", str(dst))
         return plates
 
     def _render_shot_video(
@@ -549,26 +530,20 @@ class CentralProductionDirector:
             return shot_mp4
 
         if mode == "threejs_3d_cinema":
-            # Choose distinct continuous 3D narrative chapter per scene (no repeated 3-4s frames!)
-            if "study" in scene.environment.lower() or "workshop" in scene.environment.lower() or scene.scene_id == "scene_1":
-                tpl = "study_orb_story"
-            elif "horizon" in scene.environment.lower() or "overlook" in scene.environment.lower() or scene.scene_id == "scene_3":
-                tpl = "studio_logo_convergence"
-            else:
-                tpl = "ancient_gate_story"
-
             res = self.web_motion.render_motion_frames(
                 output_dir=frames_dir,
-                template=tpl,
-                title=state.request.title if tpl == "studio_logo_convergence" else scene.title,
+                template="dynamic_prompt_3d",
+                title=scene.title,
                 subtitle=shot.dialogue or state.request.title,
                 width=preset_cfg.width,
                 height=preset_cfg.height,
                 fps=preset_cfg.fps,
                 duration_sec=shot.duration_sec,
                 palette=palette,
+                custom_prompt=f"{state.request.brief} {scene.mood}",
+                seed=42 + shot_idx * 19,
             )
-            shot.render_engine = f"threejs_pbr:{tpl}"
+            shot.render_engine = str(res.get("mode", "threejs_dynamic_3d"))
 
         elif mode == "blender_3d":
             if prerendered_3d_frames:
@@ -675,18 +650,12 @@ class CentralProductionDirector:
             shot.render_engine = f"web_motion:{res.get('mode', 'chromium')}"
 
         elif mode == "hybrid_reality":
-            # Layer 1: Three.js PBR 3D world (distinct continuous chapter per scene)
             bg_dir = shot_dir / "layer_3d_bg"
             hud_dir = shot_dir / "layer_hud"
-            bg_tpl = (
-                "study_orb_story"
-                if scene.scene_id == "scene_1"
-                else ("studio_logo_convergence" if scene.scene_id == "scene_3" else "ancient_gate_story")
-            )
             bg_res = self.web_motion.render_motion_frames(
                 output_dir=bg_dir,
-                template=bg_tpl,
-                title=state.request.title if bg_tpl == "studio_logo_convergence" else scene.title,
+                template="dynamic_prompt_3d",
+                title=scene.title,
                 subtitle=shot.dialogue or "",
                 width=preset_cfg.width,
                 height=preset_cfg.height,
@@ -694,6 +663,8 @@ class CentralProductionDirector:
                 duration_sec=shot.duration_sec,
                 palette=palette,
                 transparent=False,
+                custom_prompt=f"{state.request.brief} {scene.mood}",
+                seed=42 + shot_idx * 19,
             )
             bg_frames = [Path(p) for p in bg_res.get("frames", [])]
 
@@ -701,16 +672,21 @@ class CentralProductionDirector:
             hud_res = self.web_motion.render_motion_frames(
                 output_dir=hud_dir,
                 template="hud_overlay",
-                title=scene.title,
-                subtitle=shot.dialogue or state.request.title,
+                title="HYBRID REALITY",
+                subtitle=scene.title,
                 width=preset_cfg.width,
                 height=preset_cfg.height,
-                fps=preset_cfg.fps,
+                fps=min(6, preset_cfg.fps),
                 duration_sec=shot.duration_sec,
-                palette=palette,
+                palette=["#090B14", "#5AC8FA", "#F59E0B", "#FAF7F2"],
                 transparent=True,
             )
-            hud_frames = [Path(p) for p in hud_res.get("frames", [])]
+            raw_hud = [Path(p) for p in hud_res.get("frames", [])]
+            hud_frames = (
+                [raw_hud[min(len(raw_hud) - 1, int(i * len(raw_hud) / max(1, len(bg_frames))))] for i in range(max(1, len(bg_frames)))]
+                if raw_hud
+                else []
+            )
 
             total_f = len(bg_frames)
             for idx in range(total_f):

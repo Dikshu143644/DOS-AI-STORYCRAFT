@@ -1,6 +1,6 @@
 # PROJECT STATE
 
-- **Current Phase:** v0.6.0 Complete (Apple Editorial Film Atelier Liquid Glass UI + Image Lab & Async Video Studio + Time-Locked Per-Act Voice/SFX + 2.5D Plate Feature Demos + 32/32 Agents Active)
+- **Current Phase:** v0.7.0 Complete (Pro Apple Editorial Film Atelier: 15 Rotating Hero Wallpapers, 60-Frame Scroll-Scrub Cinema, Horizontal Card Deck, Interactive Three.js 3D Exploded Model Opening Viewer, Prompt-Driven 3D Actor Engine, Noise-Free Audio/SFX, GitHub Socials Footer & Live Local Server)
 - **GitHub Repository:** https://github.com/Dikshu143644/DOS-AI-STORYCRAFT
 - **Active Branch:** `main`
 - **Verified Tests:** `12 passed` (`python -m pytest -v`)

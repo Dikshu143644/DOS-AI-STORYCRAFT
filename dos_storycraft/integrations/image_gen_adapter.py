@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional
 import cv2
 import numpy as np
 
+from dos_storycraft.integrations.prompt_scene_engine import build_dynamic_threejs_html, parse_prompt_to_scene_spec
 from dos_storycraft.integrations.web_motion_adapter import _has_three_runtime, find_chromium_exe
 
 
@@ -378,7 +379,8 @@ class ImageGenerationAdapter:
         out_jpg = self.gallery_dir / f"{img_id}.jpg"
         meta_json = self.gallery_dir / f"{img_id}.json"
 
-        engine_used = "threejs_pbr_studio"
+        spec = parse_prompt_to_scene_spec(prompt, style=style, seed=use_seed)
+        engine_used = f"threejs_pbr_studio:{spec['actor']}_{spec['setting']}"
         runtime_root = self.workspace_dir / "integrations" / "_web_runtime"
         exe = find_chromium_exe()
 
@@ -389,7 +391,7 @@ class ImageGenerationAdapter:
             try:
                 from playwright.sync_api import sync_playwright  # type: ignore
 
-                html_file.write_text(_build_shader_art_html(prompt, style, width, height, use_seed), encoding="utf-8")
+                html_file.write_text(build_dynamic_threejs_html(spec, width=width, height=height, is_still=True), encoding="utf-8")
                 srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(_QuietHandler, directory=str(runtime_root)))
                 port = srv.server_address[1]
                 threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -403,7 +405,7 @@ class ImageGenerationAdapter:
                     try:
                         page = browser.new_page(viewport={"width": width, "height": height})
                         page.goto(f"http://127.0.0.1:{port}/{html_file.name}", wait_until="networkidle")
-                        page.wait_for_function("Boolean(window.__IMG_READY)", timeout=15000)
+                        page.wait_for_function("Boolean(window.__IMG_READY)", timeout=20000)
                         png_tmp = self.gallery_dir / f"{img_id}.tmp.png"
                         page.screenshot(path=str(png_tmp), omit_background=False)
                         arr = cv2.imread(str(png_tmp), cv2.IMREAD_COLOR)
@@ -422,14 +424,17 @@ class ImageGenerationAdapter:
                 html_file.unlink(missing_ok=True)
 
         if not rendered_ok:
-            if engine_used == "threejs_pbr_studio":
-                engine_used = "procedural_matte"
+            if engine_used.startswith("threejs_pbr_studio"):
+                engine_used = f"procedural_matte:{spec['actor']}"
             arr = _pil_atmospheric_fallback(prompt, style, width, height, use_seed)
             cv2.imwrite(str(out_jpg), arr, [int(cv2.IMWRITE_JPEG_QUALITY), 94])
 
         meta = {
             "image_id": img_id,
             "prompt": prompt,
+            "actor": spec["actor"],
+            "action": spec["action"],
+            "setting": spec["setting"],
             "style": style,
             "style_label": STYLE_PRESETS.get(style, {}).get("label", style),
             "aspect_ratio": aspect_ratio,

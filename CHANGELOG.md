@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## [0.7.0] - 2026-12-02
+### Added & Fixed — Dynamic Prompt Actors, Zero-Noise SFX, Scroll Cinema & 3D Exploded Model
+- **Dynamic Prompt-to-3D Scene & Actor Engine (`dos_storycraft/integrations/prompt_scene_engine.py`, `image_gen_adapter.py`, `web_motion_adapter.py`, `orchestrator.py`):** Replaced generic fallback gate templates with real prompt parsing (`actor`, `action`, `setting`, `mood`) so custom prompts like `"cat is walking"`, `"rocket in space"`, or `"robot in city"` generate articulated walking/flying Three.js 3D actors and matching environments in both Image Lab and Video Studio.
+- **100% Noise-Free Audio & SFX (`audio_adapter.py`):** Removed white-noise static generators from all procedural SFX and room ambience, replacing them with phase-coherent harmonic synthesis, physical droplets/bells, smooth sub-bass glides, and `< 7.5 kHz` low-pass de-hissing (`hi_freq_hiss_ratio <= 0.000025`).
+- **Pro Apple Web Interactions (`index.html`, `styles.css`, `app.js`, `exploded_3d.js`, `server.py`):**
+  - **15 Rotating Wallpapers (`/api/wallpapers`):** Preserves `studio_wallpaper.jpg` while automatically rotating Hero & background across 15 curated backdrops on every page refresh.
+  - **60-Frame Scroll-Scrub Cinema Stage (`scroll_frames/frame_001..060.jpg`):** Sticky scroll-driven HD `<canvas>` with 4 milestone chapters.
+  - **Horizontal Scroll Walkthrough Rail:** Interactive horizontal snap-scrolling cards explaining every studio capability.
+  - **Interactive 3D Model Opening Viewer (`/vendor/three/` + `exploded_3d.js`):** Real-time Three.js modular rig with **Fan-Out** (linear split + live callout pins), **See-Through** (clear glass housing), **Rebuild** (technician sequential reassembly), and **Power-Up** (ignition coils + beam projection).
+  - **GitHub Profile Socials Footer (`/api/profile-socials`):** Verified links from `Dikshu143644` (GitHub, LinkedIn, Instagram, Pinterest, Email).
+
 ## [0.6.0] - 2026-12-02
 ### Upgraded — Editorial Atelier UI, Image Lab, Time-Locked Audio & Feature-Grade Plates
 - **Apple Editorial Film Atelier UI (`dos_storycraft/dashboard/`):** Replaced neon dark aesthetic with a custom warm travertine architectural studio backdrop (`studio_wallpaper.jpg`), crisp ivory Apple Liquid Glass cards, tactile ink buttons, interactive **Image Lab** (`POST /api/generate-image` + `"Animate into Video →"`), non-blocking **Async Video Studio** (`POST /api/produce/start` + `/api/jobs/{id}` with live keyframe preview), interactive **32/32 Specialist Agent Runner** (`POST /api/agents/{id}/run`), interactive **Workflows**, live **Re-Probe Engines**, and live **Hybrid Reality Benchmark**.

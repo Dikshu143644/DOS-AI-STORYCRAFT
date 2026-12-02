@@ -61,13 +61,12 @@ def _soft_limit_and_normalize(stereo: np.ndarray, target_lufs: float = -14.0) ->
     if arr.size == 0:
         return arr
 
-    # Remove DC offset
+    # Remove DC offset & cap quiet-passage noise amplification
     arr = arr - np.mean(arr, axis=0, keepdims=True)
     rms = float(np.sqrt(np.mean(arr * arr)))
-    if rms > 1e-6:
-        # Approx LUFS -> RMS linear mapping: LUFS ~= 20*log10(rms) - 0.691
+    if rms > 1e-5:
         target_rms = 10.0 ** ((target_lufs + 0.691) / 20.0)
-        gain = min(12.0, target_rms / rms)
+        gain = min(5.0, target_rms / rms)
         arr = arr * gain
 
     # Smooth tanh soft limiter
@@ -206,7 +205,7 @@ def generate_sfx(
     duration_sec: float = 1.5,
     sample_rate: int = 44100,
 ) -> Path:
-    """Synthesize procedural stereo SFX cleanly using pure NumPy + wave."""
+    """Synthesize zero-noise harmonic & modal stereo SFX using pure NumPy."""
     out = Path(output_wav)
     dur = max(0.25, float(duration_sec))
     n = int(round(dur * sample_rate))
@@ -215,55 +214,63 @@ def generate_sfx(
     key = cue.lower().strip()
 
     if "wind" in key or "breeze" in key:
-        noise = rng.normal(0.0, 1.0, n).astype(np.float32)
-        low = _butter_lowpass_1pole(noise, 480.0, sample_rate)
-        sway = 0.45 + 0.55 * np.sin(2.0 * np.pi * (0.35 / max(0.5, dur * 0.5)) * t + 0.4) ** 2
+        sway = 0.45 + 0.55 * np.sin(2.0 * np.pi * (0.42 / max(0.5, dur * 0.5)) * t + 0.3) ** 2
         env = np.minimum(1.0, t / 0.25) * np.minimum(1.0, (dur - t) / 0.25)
-        left = low * sway * env * 0.65
-        right = np.roll(low, 650) * sway * env * 0.65
-    elif "rain" in key:
-        noise = rng.normal(0.0, 1.0, n).astype(np.float32)
-        hiss = _butter_lowpass_1pole(noise, 2400.0, sample_rate) - _butter_lowpass_1pole(noise, 300.0, sample_rate)
-        droplets = np.zeros(n, dtype=np.float32)
-        for _ in range(int(dur * 18)):
-            pos = int(rng.integers(0, max(1, n - 800)))
-            dt = np.arange(700, dtype=np.float32) / sample_rate
-            f = float(rng.uniform(900, 2600))
-            droplets[pos : pos + 700] += np.exp(-dt * 45.0) * np.sin(2.0 * np.pi * f * dt) * 0.25
+        pad_l = 0.38 * np.sin(2.0 * np.pi * 146.83 * t) + 0.24 * np.sin(2.0 * np.pi * 220.0 * t + 0.4)
+        pad_r = 0.38 * np.sin(2.0 * np.pi * 147.2 * t) + 0.24 * np.sin(2.0 * np.pi * 293.66 * t + 0.9)
+        left = pad_l * sway * env * 0.55
+        right = pad_r * sway * env * 0.55
+    elif "rain" in key or "water" in key:
+        droplets_l = np.zeros(n, dtype=np.float32)
+        droplets_r = np.zeros(n, dtype=np.float32)
+        scale_notes = [587.33, 659.25, 783.99, 987.77, 1174.66]
+        for k in range(max(4, int(dur * 10))):
+            pos = int(rng.integers(0, max(1, n - 1800)))
+            dt = np.arange(1600, dtype=np.float32) / sample_rate
+            f = scale_notes[k % len(scale_notes)]
+            drop = np.exp(-dt * 24.0) * np.sin(2.0 * np.pi * (f + 160.0 * np.exp(-dt * 40.0)) * dt) * 0.28
+            pan = float(rng.uniform(0.2, 0.8))
+            droplets_l[pos : pos + 1600] += drop * (1.0 - pan)
+            droplets_r[pos : pos + 1600] += drop * pan
         env = np.minimum(1.0, t / 0.15) * np.minimum(1.0, (dur - t) / 0.15)
-        left = (hiss * 0.45 + droplets) * env
-        right = (np.roll(hiss, 300) * 0.45 + np.roll(droplets, 210)) * env
+        left = droplets_l * env
+        right = droplets_r * env
     elif "fire" in key or "crackle" in key or "torch" in key:
-        base = _butter_lowpass_1pole(rng.normal(0.0, 1.0, n).astype(np.float32), 260.0, sample_rate) * 0.35
-        crackles = np.zeros(n, dtype=np.float32)
-        for _ in range(int(dur * 24)):
-            pos = int(rng.integers(0, max(1, n - 450)))
-            dt = np.arange(400, dtype=np.float32) / sample_rate
-            pop = rng.normal(0.0, 1.0, 400).astype(np.float32) * np.exp(-dt * 65.0)
-            crackles[pos : pos + 400] += pop * float(rng.uniform(0.3, 0.9))
-        left = base + crackles
-        right = np.roll(base, 400) + np.roll(crackles, 180)
+        warm = 0.22 * np.sin(2.0 * np.pi * 82.41 * t) + 0.14 * np.sin(2.0 * np.pi * 123.47 * t)
+        crackles_l = np.zeros(n, dtype=np.float32)
+        crackles_r = np.zeros(n, dtype=np.float32)
+        for _ in range(max(4, int(dur * 10))):
+            pos = int(rng.integers(0, max(1, n - 900)))
+            dt = np.arange(800, dtype=np.float32) / sample_rate
+            f_pop = float(rng.uniform(520.0, 980.0))
+            pop = np.exp(-dt * 42.0) * np.sin(2.0 * np.pi * f_pop * dt) * float(rng.uniform(0.18, 0.38))
+            pan = float(rng.uniform(0.25, 0.75))
+            crackles_l[pos : pos + 800] += pop * (1.0 - pan)
+            crackles_r[pos : pos + 800] += pop * pan
+        env = np.minimum(1.0, t / 0.12) * np.minimum(1.0, (dur - t) / 0.18)
+        left = (warm + crackles_l) * env
+        right = (warm + crackles_r) * env
     elif "chime" in key or "magic" in key or "sparkle" in key or "twinkle" in key:
         notes = [523.25, 659.25, 783.99, 1046.5, 1318.5]
         left = np.zeros(n, dtype=np.float32)
         right = np.zeros(n, dtype=np.float32)
         for idx, freq in enumerate(notes):
-            t0 = (idx * dur * 0.14)
+            t0 = idx * dur * 0.13
             mask = t >= t0
             dt = np.maximum(0.0, t - t0)
-            tone = np.where(mask, np.exp(-dt * 3.8) * (np.sin(2.0 * np.pi * freq * dt) + 0.3 * np.sin(4.0 * np.pi * freq * dt)), 0.0)
-            pan = 0.25 + 0.5 * (idx / max(1, len(notes) - 1))
-            left += tone * (1.0 - pan) * 0.45
-            right += tone * pan * 0.45
+            tone = np.where(mask, np.exp(-dt * 3.6) * np.minimum(1.0, dt / 0.008) * (np.sin(2.0 * np.pi * freq * dt) + 0.25 * np.sin(4.0 * np.pi * freq * dt)), 0.0)
+            pan = 0.28 + 0.44 * (idx / max(1, len(notes) - 1))
+            left += tone * (1.0 - pan) * 0.46
+            right += tone * pan * 0.46
     elif "whoosh" in key or "riser" in key or "swoosh" in key:
-        noise = rng.normal(0.0, 1.0, n).astype(np.float32)
-        swept = _butter_lowpass_1pole(noise, 1800.0, sample_rate)
-        bell = np.sin(np.pi * (t / dur)) ** 1.8
-        tone_freq = 110.0 + 380.0 * (t / dur) ** 2
-        phase = 2.0 * np.pi * np.cumsum(tone_freq) / sample_rate
-        sub = np.sin(phase) * bell * 0.45
-        left = (swept * bell * 0.65 + sub)
-        right = (np.roll(swept, 220) * bell * 0.65 + sub)
+        # Clean harmonic stereo filter sweep (zero hiss)
+        bell = (np.sin(np.pi * (t / dur)) ** 1.7) * np.minimum(1.0, t / 0.04)
+        freq_l = 95.0 + 320.0 * (t / dur) ** 1.8
+        freq_r = 96.5 + 324.0 * (t / dur) ** 1.8
+        phase_l = 2.0 * np.pi * np.cumsum(freq_l) / sample_rate
+        phase_r = 2.0 * np.pi * np.cumsum(freq_r) / sample_rate
+        left = (0.62 * np.sin(phase_l) + 0.25 * np.sin(2.0 * phase_l)) * bell
+        right = (0.62 * np.sin(phase_r) + 0.25 * np.sin(2.0 * phase_r)) * bell
     elif "clock" in key or "gear" in key or "tick" in key:
         left = np.zeros(n, dtype=np.float32)
         right = np.zeros(n, dtype=np.float32)
@@ -274,44 +281,45 @@ def generate_sfx(
             if seg_len <= 8:
                 continue
             dt = np.arange(seg_len, dtype=np.float32) / sample_rate
-            f_click = 1850.0 if k % 2 == 0 else 1420.0
-            tick = np.exp(-dt * 75.0) * (np.sin(2.0 * np.pi * f_click * dt) + 0.4 * np.sin(2.0 * np.pi * 420.0 * dt))
-            pan = 0.35 if k % 2 == 0 else 0.65
-            left[pos : pos + seg_len] += tick * (1.0 - pan) * 0.9
-            right[pos : pos + seg_len] += tick * pan * 0.9
-        brass = np.sin(2.0 * np.pi * 110.0 * t) * 0.14
+            f_click = 1320.0 if k % 2 == 0 else 1046.5
+            tick = np.minimum(1.0, dt / 0.003) * np.exp(-dt * 68.0) * (np.sin(2.0 * np.pi * f_click * dt) + 0.4 * np.sin(2.0 * np.pi * 440.0 * dt))
+            pan = 0.38 if k % 2 == 0 else 0.62
+            left[pos : pos + seg_len] += tick * (1.0 - pan) * 0.85
+            right[pos : pos + seg_len] += tick * pan * 0.85
+        brass = np.sin(2.0 * np.pi * 110.0 * t) * 0.12 * np.minimum(1.0, t / 0.08) * np.minimum(1.0, (dur - t) / 0.08)
         left += brass
         right += brass
     elif "stone" in key or "gate" in key or "rumble" in key:
-        freq = 86.0 * np.exp(-t * 1.4) + 34.0
+        freq = 82.0 * np.exp(-t * 1.3) + 38.0
         phase = 2.0 * np.pi * np.cumsum(freq) / sample_rate
-        env = np.minimum(1.0, t / 0.12) * np.minimum(1.0, (dur - t) / 0.25)
-        grind = _butter_lowpass_1pole(rng.normal(0.0, 1.0, n).astype(np.float32), 420.0, sample_rate)
-        scrape = _butter_lowpass_1pole(rng.normal(0.0, 1.0, n).astype(np.float32), 1600.0, sample_rate) * 0.25
-        left = (np.sin(phase) * 0.65 + grind * 0.55 + scrape) * env
-        right = (np.sin(phase) * 0.65 + np.roll(grind, 440) * 0.55 + np.roll(scrape, 220)) * env
+        env = np.minimum(1.0, t / 0.14) * np.minimum(1.0, (dur - t) / 0.22)
+        fifth = np.sin(phase * 1.5) * 0.35
+        warm_harmonic = np.sin(phase * 2.0) * 0.18
+        left = (np.sin(phase) * 0.68 + fifth + warm_harmonic) * env
+        right = (np.sin(phase + 0.12) * 0.68 + fifth + warm_harmonic) * env
     elif "boom" in key or "impact" in key or "thunder" in key:
-        freq = 120.0 * np.exp(-t * 4.5) + 36.0
+        freq = 115.0 * np.exp(-t * 4.2) + 38.0
         phase = 2.0 * np.pi * np.cumsum(freq) / sample_rate
-        env = np.exp(-t * 2.4) * np.minimum(1.0, t / 0.01)
-        rumble = _butter_lowpass_1pole(rng.normal(0.0, 1.0, n).astype(np.float32), 240.0, sample_rate) * env * 0.6
-        left = np.sin(phase) * env * 0.8 + rumble
-        right = np.sin(phase) * env * 0.8 + np.roll(rumble, 320)
+        env = np.exp(-t * 2.5) * np.minimum(1.0, t / 0.012)
+        sub_body = np.sin(phase) * 0.78 + np.sin(phase * 1.5) * 0.22
+        left = sub_body * env
+        right = sub_body * env
     elif "ambience" in key or "room" in key:
-        air = _butter_lowpass_1pole(rng.normal(0.0, 1.0, n).astype(np.float32), 550.0, sample_rate)
-        env = np.minimum(1.0, t / 0.3) * np.minimum(1.0, (dur - t) / 0.3)
-        drone = np.sin(2.0 * np.pi * 110.0 * t) * 0.18 + np.sin(2.0 * np.pi * 164.81 * t) * 0.12
-        left = (air * 0.35 + drone) * env
-        right = (np.roll(air, 512) * 0.35 + drone) * env
+        env = np.minimum(1.0, t / 0.35) * np.minimum(1.0, (dur - t) / 0.35)
+        drone = 0.22 * np.sin(2.0 * np.pi * 110.0 * t) + 0.16 * np.sin(2.0 * np.pi * 164.81 * t) + 0.10 * np.sin(2.0 * np.pi * 246.94 * t)
+        left = drone * env
+        right = (drone * 0.96 + 0.08 * np.sin(2.0 * np.pi * 220.0 * t)) * env
     else:
-        # Crisp cinematic accent / resonance swell
-        env = np.exp(-t * 3.5) * np.minimum(1.0, t / 0.02)
-        sig = 0.5 * np.sin(2.0 * np.pi * 246.94 * t) + 0.3 * np.sin(2.0 * np.pi * 493.88 * t)
-        noise = _butter_lowpass_1pole(rng.normal(0.0, 1.0, n).astype(np.float32), 850.0, sample_rate) * 0.25
-        left = (sig + noise) * env
-        right = np.roll(left, 180)
+        env = np.exp(-t * 3.4) * np.minimum(1.0, t / 0.025)
+        left = (0.52 * np.sin(2.0 * np.pi * 261.63 * t) + 0.26 * np.sin(2.0 * np.pi * 523.25 * t)) * env
+        right = (0.52 * np.sin(2.0 * np.pi * 261.63 * t + 0.15) + 0.26 * np.sin(2.0 * np.pi * 392.0 * t)) * env
 
-    stereo = _soft_limit_and_normalize(np.stack([left, right], axis=1), target_lufs=-16.0)
+    # Strict de-hiss safety fade & lowpass < 7.5kHz on synthetic SFX
+    fade_edge = np.minimum(1.0, t / 0.025) * np.minimum(1.0, (dur - t) / 0.03)
+    left = _butter_lowpass_1pole(left * fade_edge, 7500.0, sample_rate)
+    right = _butter_lowpass_1pole(right * fade_edge, 7500.0, sample_rate)
+    target_db = -24.0 if ("ambience" in key or "room" in key) else -17.0
+    stereo = _soft_limit_and_normalize(np.stack([left, right], axis=1), target_lufs=target_db)
     return _write_wav_stereo(out, stereo, sample_rate=sample_rate)
 
 

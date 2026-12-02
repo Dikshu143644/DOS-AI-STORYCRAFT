@@ -113,10 +113,15 @@ def test_dashboard_api_endpoints() -> None:
     probe_res = client.post("/api/integrations/probe")
     assert probe_res.status_code == 200
     assert "ffmpeg" in probe_res.json()["integrations"]
+    wp_res = client.get("/api/wallpapers")
+    assert wp_res.status_code == 200 and wp_res.json()["count"] >= 10
+    soc_res = client.get("/api/profile-socials")
+    assert soc_res.status_code == 200 and len(soc_res.json()["socials"]) >= 4
     img_res = client.post(
         "/api/generate-image",
-        json={"prompt": "Ancient stone temple gate with sunbeams", "style": "cinematic_film", "aspect_ratio": "16:9"},
+        json={"prompt": "Create a cinematic 3D animated video where cat is walking", "style": "cinematic_film", "aspect_ratio": "16:9"},
     )
     assert img_res.status_code == 200
+    assert img_res.json()["actor"] == "cat"
     assert img_res.json()["image_url"].startswith("/generated-images/")
     assert Path(img_res.json()["image_path"]).exists()

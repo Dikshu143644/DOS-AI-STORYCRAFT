@@ -5,11 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DOS AI STORYCRAFT — Editorial Cinema Studio</title>
   <link rel="stylesheet" href="/static/styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
-  <!-- Architectural Film Atelier Wallpaper Backdrop -->
+  <!-- Architectural Film Atelier Rotating Wallpaper Backdrop -->
   <div class="atelier-backdrop" aria-hidden="true">
-    <div class="wallpaper-img"></div>
+    <div class="wallpaper-img" id="globalWallpaper"></div>
     <div class="warm-veil"></div>
     <div class="grain-layer"></div>
   </div>
@@ -44,15 +52,16 @@
     <section id="tab-overview" class="tab-panel active">
       <div class="bento-grid">
         <article class="bento-tile span-8 row-2 hero-tile">
-          <img src="/static/assets/hero_spatial_studio.jpg" alt="DOS AI StoryCraft Cinema Studio" class="hero-art" />
+          <img src="/static/assets/hero_spatial_studio.jpg" alt="DOS AI StoryCraft Cinema Studio" class="hero-art" id="heroArtImg" />
           <div class="hero-scrim"></div>
           <div class="hero-content">
             <div class="hero-meta-row">
               <span class="atelier-badge">MULTI-AGENT PRODUCTION HOUSE</span>
               <span class="atelier-badge subtle" id="heroAgentStatus">32 / 32 SPECIALISTS ACTIVE</span>
+              <button type="button" class="atelier-badge interactive" id="cycleBackdropBtn" title="Switch hero & studio wallpaper (15 curated scenes)">↻ Scene <span id="heroSceneCounter">1/15</span></button>
             </div>
             <h1>Direct Cinema.<br/><em>Autonomously.</em></h1>
-            <p>Generate bespoke concept art plates, compose time-locked Edge-TTS voice-over &amp; SFX, and produce QA-verified 2D, 3D PBR, and Hybrid Reality films.</p>
+            <p>Generate bespoke concept art plates, compose noise-free time-locked Edge-TTS voice-over &amp; SFX, and produce prompt-driven 3D animations and Hybrid Reality films.</p>
             <div class="hero-actions">
               <button class="apple-btn-ink" data-jump="create">
                 <span>Open Video Studio</span>
@@ -141,6 +150,85 @@
           <div id="eventsList" class="event-feed">Waiting for events...</div>
         </article>
       </div>
+
+      <!-- HORIZONTAL SCROLLING APP WALKTHROUGH & CAPABILITY CARDS -->
+      <section class="studio-section" id="studioHorizontalSection">
+        <div class="section-bar">
+          <div>
+            <span class="eyebrow">HOW THIS STUDIO WORKS</span>
+            <h2>Explore the Pipeline — Horizontal Deck</h2>
+          </div>
+          <div class="rail-controls">
+            <button type="button" class="rail-nav-btn" id="railPrevBtn" aria-label="Scroll Left">‹</button>
+            <button type="button" class="rail-nav-btn" id="railNextBtn" aria-label="Scroll Right">›</button>
+          </div>
+        </div>
+        <div class="horizontal-rail" id="studioHorizontalRail"></div>
+      </section>
+
+      <!-- PRO APPLE SCROLL-SCRUB 60-FRAME SEQUENCE SHOWCASE -->
+      <section class="studio-section" id="scrollCinemaStage">
+        <div class="bento-tile scroll-cinema-card">
+          <div class="section-bar" style="margin-bottom:14px;">
+            <div>
+              <span class="eyebrow">SCROLL-DRIVEN FRAME SEQUENCE • 60 KEYFRAMES</span>
+              <h2>Scroll to Direct the Camera</h2>
+            </div>
+            <span class="apple-chip terracotta" id="scrollFrameBadge">FRAME 01 / 60</span>
+          </div>
+          <div class="scroll-cinema-grid">
+            <div class="scroll-canvas-wrap">
+              <canvas id="scrollScrubCanvas" width="960" height="540"></canvas>
+              <div class="meter-track" style="margin-top:10px;"><div class="meter-fill" id="scrollScrubProgress" style="width:2%"></div></div>
+            </div>
+            <div class="scroll-milestones" id="scrollMilestones">
+              <div class="milestone-item active" data-range="0-25">
+                <span class="eyebrow">01 • PREPRODUCTION</span>
+                <h4>All 32 Agents Plan &amp; Write</h4>
+                <p>Storytelling, Character Design, Environment Specs &amp; Storyboard align into an acyclic execution DAG.</p>
+              </div>
+              <div class="milestone-item" data-range="25-55">
+                <span class="eyebrow">02 • DYNAMIC 3D / 2D MOTION</span>
+                <h4>Articulated Actors &amp; PBR Shaders</h4>
+                <p>Prompt-parsed 3D rigs walk, fly, or orbit inside textured worlds alongside 2.5D plate camera pushes.</p>
+              </div>
+              <div class="milestone-item" data-range="55-80">
+                <span class="eyebrow">03 • NOISE-FREE AUDIO MATRIX</span>
+                <h4>Time-Locked Voice &amp; SFX</h4>
+                <p>Each act's Edge-TTS narration lands cleanly on timestamp, ducked over harmonic music &amp; clean SFX.</p>
+              </div>
+              <div class="milestone-item" data-range="80-100">
+                <span class="eyebrow">04 • 10-POINT QA MASTER</span>
+                <h4>Color Graded &amp; Ready to Ship</h4>
+                <p>FFmpeg grades ACES looks and Automated QA signs off every stream metric before delivery.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE 3D EXPLODED-VIEW MODEL OPENING VIEWPORT -->
+      <section class="studio-section" id="model3dStage">
+        <div class="bento-tile model3d-shell">
+          <div class="section-bar" style="margin-bottom:14px;">
+            <div>
+              <span class="eyebrow">INTERACTIVE 3D ARCHITECTURE INSPECTOR • DRAG TO ORBIT</span>
+              <h2>3D Model Opening — Modular Studio Core</h2>
+            </div>
+            <div class="apple-segmented" id="model3dModes" style="min-width:360px;">
+              <button type="button" class="seg-btn active" data-mode3d="fanout">Fan-Out</button>
+              <button type="button" class="seg-btn" data-mode3d="seethrough">See-Through</button>
+              <button type="button" class="seg-btn" data-mode3d="rebuild">Rebuild</button>
+              <button type="button" class="seg-btn" data-mode3d="powerup">Power-Up</button>
+            </div>
+          </div>
+          <p id="model3dModeDesc" class="hint-text" style="margin-bottom:14px;">Fan-Out: Each modular engine layer separates cleanly along a horizontal axis with live callout pins explaining its studio role.</p>
+          <div class="model3d-viewport">
+            <div id="model3dCanvasHost" class="model3d-canvas-host"></div>
+            <div id="model3dLabels" class="model3d-labels"></div>
+          </div>
+        </div>
+      </section>
     </section>
 
     <!-- TAB 2: IMAGE GENERATION LAB -->
@@ -385,6 +473,27 @@
     </section>
   </main>
 
+  <!-- Social & Developer Footer (Verified GitHub Profile) -->
+  <footer class="atelier-footer" id="atelierFooter">
+    <div class="bento-tile footer-glass">
+      <div class="footer-left">
+        <img id="footerAvatar" src="https://avatars.githubusercontent.com/u/134656717?v=4" alt="Omkar Supe" class="footer-avatar" />
+        <div>
+          <span class="eyebrow">CREATED BY OMKAR SUPE • DIKSHU143644</span>
+          <h3 id="footerBrand">DOS — Designing Original Solutions</h3>
+          <p class="hint-text">Transforming original ideas into autonomous cinema &amp; multi-agent engineering systems.</p>
+        </div>
+      </div>
+      <div class="footer-socials" id="atelierFooterSocials">
+        <a href="https://github.com/Dikshu143644" target="_blank" rel="noopener" class="apple-btn-ink sm">GitHub</a>
+        <a href="https://www.linkedin.com/in/omkar-supe-14u644/" target="_blank" rel="noopener" class="apple-btn-glass sm">LinkedIn</a>
+        <a href="https://www.instagram.com/_omkar_d_supe_/" target="_blank" rel="noopener" class="apple-btn-glass sm">Instagram</a>
+        <a href="https://in.pinterest.com/omkardsupe143644/" target="_blank" rel="noopener" class="apple-btn-glass sm">Pinterest</a>
+        <a href="mailto:omkardsupe143644@gmail.com" class="apple-btn-glass sm">Email</a>
+      </div>
+    </div>
+  </footer>
+
   <!-- Project Inspector Modal -->
   <div id="projectModal" class="atelier-modal hidden" role="dialog" aria-modal="true">
     <div class="modal-backdrop"></div>
@@ -401,5 +510,6 @@
   </div>
 
   <script src="/static/app.js"></script>
+  <script type="module" src="/static/exploded_3d.js"></script>
 </body>
 </html>

@@ -284,7 +284,7 @@ async function loadProjectsAndEvents() {
 }
 
 async function boot() {
-  const [res, agents, skills, workflows, integrations, demos, research] = await Promise.all([
+  const [res, agents, skills, workflows, integrations, demos, research, wpData, socialData] = await Promise.all([
     fetchJson('/api/resources'),
     fetchJson('/api/agents'),
     fetchJson('/api/skills'),
@@ -292,7 +292,125 @@ async function boot() {
     fetchJson('/api/integrations'),
     fetchJson('/api/demos'),
     fetchJson('/api/research'),
+    fetchJson('/api/wallpapers'),
+    fetchJson('/api/profile-socials'),
   ]);
+
+  // 15-Wallpaper Auto-Rotation on Every Refresh (preserving studio_wallpaper inside set)
+  const wallpapers = wpData.wallpapers || [];
+  let wpIdx = 0;
+  if (wallpapers.length) {
+    const prev = Number(localStorage.getItem('dos_wp_idx') ?? -1);
+    wpIdx = (isNaN(prev) ? 0 : (prev + 1)) % wallpapers.length;
+    localStorage.setItem('dos_wp_idx', String(wpIdx));
+    const applyWallpaper = (idx) => {
+      const url = wallpapers[idx];
+      const bg = document.getElementById('globalWallpaper');
+      const heroImg = document.getElementById('heroArtImg');
+      const cnt = document.getElementById('heroSceneCounter');
+      if (bg) bg.style.backgroundImage = `url('${url}')`;
+      if (heroImg) heroImg.src = url;
+      if (cnt) cnt.textContent = `${idx + 1}/${wallpapers.length}`;
+    };
+    applyWallpaper(wpIdx);
+    const cycBtn = document.getElementById('cycleBackdropBtn');
+    if (cycBtn) {
+      cycBtn.addEventListener('click', () => {
+        wpIdx = (wpIdx + 1) % wallpapers.length;
+        localStorage.setItem('dos_wp_idx', String(wpIdx));
+        applyWallpaper(wpIdx);
+      });
+    }
+  }
+
+  // Horizontal Scrolling Walkthrough & Intro Feature Cards
+  const WALKTHROUGH_CARDS = [
+    { tag: '01 • MULTI-AGENT ORCHESTRATION', title: '32 Specialist AI Agents', desc: 'All 32 specialists stay online—Storyboard, Character Bible, 3D Rigging, VFX, Sound & QA execute via an acyclic DAG.', tab: 'agents', cta: 'Inspect 32 Agents →' },
+    { tag: '02 • REAL PROMPT ENGINE', title: 'Dynamic Prompt-to-3D Actors', desc: 'Type any scene ("cat walking", "rocket in space", "robot in city")—our Three.js rig dynamically animates matching characters & settings.', tab: 'create', cta: 'Try Prompt Studio →' },
+    { tag: '03 • IMAGE GENERATION', title: 'Bespoke PBR Image Lab', desc: 'Generate high-res 16:9 / 4:3 / 1:1 concept frames with custom seeds & animate any image straight into a cinema video.', tab: 'imagine', cta: 'Open Image Lab →' },
+    { tag: '04 • NOISE-FREE AUDIO MATRIX', title: 'Time-Locked Voice & SFX', desc: 'Every act speaks in its exact timestamp window via Edge-TTS while pure harmonic SFX & -14 LUFS ducked music stay noise-free.', tab: 'demos', cta: 'Hear Demo Reels →' },
+    { tag: '05 • DOS HYBRID REALITY', title: '2.5D Plates + Optical HUD', desc: 'Combines hand-crafted storybook & UE5 plates with transparent Three.js astrolabe HUD telemetry & volumetric embers.', tab: 'integrations', cta: 'Run Benchmark →' },
+    { tag: '06 • AUTOMATED QUALITY GATE', title: '10-Point Verification', desc: 'Continuously inspects frame sharpness, motion delta, luminance, palette lock, A/V drift (<0.05s) and stream integrity.', tab: 'workflows', cta: 'View 20 DAGs →' },
+  ];
+  const railEl = document.getElementById('studioHorizontalRail');
+  if (railEl) {
+    railEl.innerHTML = WALKTHROUGH_CARDS.map(c => `
+      <article class="rail-card">
+        <div>
+          <span class="eyebrow">${c.tag}</span>
+          <h3>${c.title}</h3>
+          <p>${c.desc}</p>
+        </div>
+        <button type="button" class="apple-btn-glass sm" data-jump="${c.tab}">${c.cta}</button>
+      </article>
+    `).join('');
+    railEl.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => activateTab(b.dataset.jump)));
+    railEl.addEventListener('wheel', ev => {
+      if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
+        railEl.scrollLeft += ev.deltaY;
+      }
+    }, { passive: true });
+    document.getElementById('railPrevBtn')?.addEventListener('click', () => { railEl.scrollBy({ left: -360, behavior: 'smooth' }); });
+    document.getElementById('railNextBtn')?.addEventListener('click', () => { railEl.scrollBy({ left: 360, behavior: 'smooth' }); });
+  }
+
+  // 60-Frame Apple Scroll-Scrub Sequence Controller
+  const scrubCanvas = document.getElementById('scrollScrubCanvas');
+  if (scrubCanvas) {
+    const sctx = scrubCanvas.getContext('2d');
+    const TOTAL_SCRUB = 60;
+    const preloaded = new Array(TOTAL_SCRUB);
+    let drawnOnce = false;
+    for (let i = 0; i < TOTAL_SCRUB; i++) {
+      const im = new Image();
+      im.src = `/static/scroll_frames/frame_${String(i + 1).padStart(3, '0')}.jpg`;
+      im.onload = () => {
+        if (i === 0 && !drawnOnce) {
+          drawnOnce = true;
+          sctx.drawImage(im, 0, 0, scrubCanvas.width, scrubCanvas.height);
+        }
+      };
+      preloaded[i] = im;
+    }
+    const updateScrubOnScroll = () => {
+      const stage = document.getElementById('scrollCinemaStage');
+      if (!stage || !stage.offsetParent) return;
+      const rect = stage.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const raw = (vh - rect.top) / (vh + rect.height * 0.55);
+      const u = Math.max(0, Math.min(1, raw));
+      const fIdx = Math.min(TOTAL_SCRUB - 1, Math.floor(u * (TOTAL_SCRUB - 1)));
+      const img = preloaded[fIdx];
+      if (img && img.complete && img.naturalWidth > 0) {
+        sctx.drawImage(img, 0, 0, scrubCanvas.width, scrubCanvas.height);
+      }
+      const badge = document.getElementById('scrollFrameBadge');
+      const bar = document.getElementById('scrollScrubProgress');
+      if (badge) badge.textContent = `FRAME ${String(fIdx + 1).padStart(2, '0')} / ${TOTAL_SCRUB}`;
+      if (bar) bar.style.width = `${Math.round(u * 100)}%`;
+      const pct = u * 100;
+      document.querySelectorAll('#scrollMilestones .milestone-item').forEach(item => {
+        const [a, b] = item.dataset.range.split('-').map(Number);
+        item.classList.toggle('active', pct >= a && pct <= b + (b === 100 ? 1 : 0));
+      });
+    };
+    window.addEventListener('scroll', () => requestAnimationFrame(updateScrubOnScroll), { passive: true });
+    updateScrubOnScroll();
+  }
+
+  // Verified GitHub Social Media Links in Footer
+  if (socialData && socialData.socials) {
+    const fBrand = document.getElementById('footerBrand');
+    const fAvatar = document.getElementById('footerAvatar');
+    const fSocials = document.getElementById('atelierFooterSocials');
+    if (fBrand && socialData.brand) fBrand.textContent = socialData.brand;
+    if (fAvatar && socialData.avatar_url) fAvatar.src = socialData.avatar_url;
+    if (fSocials) {
+      fSocials.innerHTML = socialData.socials.map((s, i) => `
+        <a href="${s.url}" target="${s.url.startsWith('mailto:') ? '_self' : '_blank'}" rel="noopener" class="${i === 0 ? 'apple-btn-ink' : 'apple-btn-glass'} sm" title="${s.label}">${s.platform}</a>
+      `).join('');
+    }
+  }
 
   const ramUsedPct = Math.round(((res.total_ram_mb - res.available_ram_mb) / Math.max(1, res.total_ram_mb)) * 100);
   document.getElementById('topTelemetry').textContent = `${agents.active_count || agents.count}/${agents.count} Active • ${res.cpu_cores} Cores • ${res.available_ram_mb} MB Free`;
@@ -553,7 +671,7 @@ document.getElementById('produceForm').addEventListener('submit', async ev => {
               <span class="apple-chip">${job.agents_executed || 32}/32 agents</span>
               ${job.video_url ? `<a href="${job.video_url}" download="${job.project_id}.mp4" class="apple-btn-glass sm" style="margin-left:auto;text-decoration:none;">Download MP4</a>` : ''}
             </div>
-            ${job.video_url ? `<video controls playsinline src="${job.video_url}"></video>` : ''}
+            ${job.video_url ? `<video controls playsinline ${job.preview_image_url ? `poster="${job.preview_image_url}"` : ''} src="${job.video_url}"></video>` : ''}
           `;
           out.textContent = JSON.stringify({ project_id: job.project_id, agents_executed: job.agents_executed, elapsed_sec: job.elapsed_sec, qa }, null, 2);
           hint.textContent = `Completed in ${job.elapsed_sec}s`;

@@ -591,3 +591,126 @@ button.apple-chip { cursor: pointer; }
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.25);
 }
 .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+/* Studio Sections: Horizontal Rail, Scroll Scrub Canvas, 3D Exploded View & Footer */
+.studio-section { margin-top: 26px; }
+.rail-controls { display: flex; gap: 8px; }
+.rail-nav-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--glass-border);
+  background: var(--glass-pill-bg); color: var(--ink-primary); font-size: 20px; font-weight: 600;
+  cursor: pointer; backdrop-filter: blur(18px); box-shadow: var(--shadow-card);
+  transition: transform 0.2s var(--spring), background 0.2s ease;
+}
+.rail-nav-btn:hover { background: var(--ink-primary); color: #fff; transform: scale(1.06); }
+
+.horizontal-rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 6px 2px 14px;
+  scrollbar-width: thin;
+}
+.rail-card {
+  flex: 0 0 330px;
+  scroll-snap-align: start;
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.25s var(--spring);
+}
+.rail-card:hover { transform: translateY(-3px); background: var(--glass-bg-hover); }
+.rail-card h3 { font-size: 18px; font-weight: 700; margin: 4px 0 6px; }
+.rail-card p { font-size: 13px; color: var(--ink-secondary); line-height: 1.5; }
+
+/* Scroll-Scrub Cinema Canvas */
+.scroll-cinema-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 20px;
+  align-items: center;
+}
+@media (max-width: 980px) { .scroll-cinema-grid { grid-template-columns: 1fr; } }
+.scroll-canvas-wrap canvas {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  background: #141210;
+  display: block;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+}
+.scroll-milestones { display: flex; flex-direction: column; gap: 10px; }
+.milestone-item {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(28, 25, 23, 0.08);
+  transition: all 0.25s ease;
+  opacity: 0.72;
+}
+.milestone-item.active {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--accent-terracotta);
+  opacity: 1;
+  box-shadow: var(--shadow-card);
+}
+.milestone-item h4 { font-size: 15px; margin-bottom: 3px; }
+.milestone-item p { font-size: 12px; color: var(--ink-secondary); line-height: 1.45; }
+
+/* Interactive 3D Model Opening Viewport */
+.model3d-viewport {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #2b2621 0%, #161412 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  cursor: grab;
+}
+.model3d-viewport:active { cursor: grabbing; }
+.model3d-canvas-host, .model3d-labels { position: absolute; inset: 0; }
+.model3d-labels { pointer-events: none; }
+.callout-pin {
+  position: absolute;
+  top: 0; left: 0;
+  background: rgba(252, 249, 244, 0.90);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 6px 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+.callout-pin strong { display: block; font-size: 11px; color: var(--ink-primary); }
+.callout-pin span { display: block; font-size: 10px; color: var(--ink-secondary); }
+
+/* Footer & Socials */
+.atelier-footer {
+  position: relative;
+  z-index: 10;
+  max-width: 1440px;
+  margin: 26px auto 48px;
+  padding: 0 24px;
+}
+.footer-glass {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.footer-left { display: flex; align-items: center; gap: 16px; }
+.footer-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: var(--shadow-card); }
+.footer-socials { display: flex; gap: 8px; flex-wrap: wrap; }
+.footer-socials a { text-decoration: none; }
+button.atelier-badge.interactive { cursor: pointer; background: rgba(184, 68, 34, 0.65); border: 1px solid rgba(255,255,255,0.4); }

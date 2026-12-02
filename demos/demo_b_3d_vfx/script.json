@@ -27,11 +27,11 @@
           "characters": [
             "nova"
           ],
-          "dialogue": "Nova steps forward: Create a 30-second cinematic 3D animated film: a boy in his lamp-lit study gazes.",
+          "dialogue": "Long after midnight, a floating starlight orb awakens above open pages.",
           "speaker_id": "nova",
           "sfx_cues": [
-            "ambience_layer",
-            "motion_whoosh"
+            "ambience_room",
+            "magic_chime"
           ],
           "vfx_cues": [
             "atmospheric_particles"
@@ -51,11 +51,11 @@
             "nova",
             "pip"
           ],
-          "dialogue": "That changed everything.",
+          "dialogue": "Its warm glow whispers of a hidden sanctuary beyond the forest.",
           "speaker_id": "nova",
           "sfx_cues": [
-            "dialogue_room_tone",
-            "accent_chime"
+            "magic_chime",
+            "whoosh_riser"
           ],
           "vfx_cues": [
             "rim_highlight"
@@ -83,11 +83,11 @@
           "characters": [
             "nova"
           ],
-          "dialogue": null,
-          "speaker_id": null,
+          "dialogue": "Before the ancient mossy stone gate, golden runes flare to life.",
+          "speaker_id": "nova",
           "sfx_cues": [
-            "ambience_layer",
-            "motion_whoosh"
+            "stone_gate_rumble",
+            "whoosh_riser"
           ],
           "vfx_cues": [
             "atmospheric_particles"
@@ -107,11 +107,11 @@
             "nova",
             "pip"
           ],
-          "dialogue": "Ready for the next step!",
+          "dialogue": "Stone grinds against stone as sunlit wonder pours into the clearing.",
           "speaker_id": "pip",
           "sfx_cues": [
-            "dialogue_room_tone",
-            "accent_chime"
+            "boom_impact",
+            "magic_chime"
           ],
           "vfx_cues": [
             "rim_highlight"
@@ -139,11 +139,11 @@
           "characters": [
             "nova"
           ],
-          "dialogue": null,
-          "speaker_id": null,
+          "dialogue": "Three luminous glass worlds converge into a single creative horizon.",
+          "speaker_id": "nova",
           "sfx_cues": [
-            "ambience_layer",
-            "motion_whoosh"
+            "whoosh_riser",
+            "magic_chime"
           ],
           "vfx_cues": [
             "bloom_flare"
@@ -163,11 +163,11 @@
             "nova",
             "pip"
           ],
-          "dialogue": "That changed everything.",
+          "dialogue": "Welcome to DOS AI StoryCraft, where every vision comes alive.",
           "speaker_id": "nova",
           "sfx_cues": [
-            "dialogue_room_tone",
-            "accent_chime"
+            "boom_impact",
+            "magic_chime"
           ],
           "vfx_cues": [
             "rim_highlight"

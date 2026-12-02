@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="100%" height="100%" fill="none"/>
+  <rect x="64" y="570" width="540" height="86" rx="12" fill="#0F172A" opacity="0.88"/>
+  <rect x="64" y="570" width="8" height="86" rx="4" fill="#38BDF8"/>
+  <text x="92" y="612" font-size="26" font-family="sans-serif" font-weight="bold" fill="#F8FAFC">DOS AI StoryCraft</text>
+  <text x="92" y="640" font-size="14" font-family="sans-serif" fill="#94A3B8">DOS AI STORYCRAFT • 16:9</text>
+</svg>

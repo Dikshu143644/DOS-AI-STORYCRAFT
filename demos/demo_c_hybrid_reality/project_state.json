@@ -12,6 +12,9 @@
     "export_formats": [
       "mp4"
     ],
+    "activate_all_agents": true,
+    "source_image_path": null,
+    "plate_paths": [],
     "metadata": {}
   },
   "plan": {
@@ -104,7 +107,7 @@
         ]
       }
     ],
-    "created_at": "2026-11-28T15:26:33.606328+00:00"
+    "created_at": "2026-12-02T13:54:50.310278+00:00"
   },
   "script": {
     "project_id": "demo_c_hybrid_reality",
@@ -135,11 +138,11 @@
             "characters": [
               "hybrid"
             ],
-            "dialogue": "Hybrid steps forward: Create a 30-second DOS Hybrid Reality Animation combining a 2D anime character i.",
+            "dialogue": "Long after midnight, a floating starlight orb awakens above open pages.",
             "speaker_id": "hybrid",
             "sfx_cues": [
-              "ambience_layer",
-              "motion_whoosh"
+              "ambience_room",
+              "magic_chime"
             ],
             "vfx_cues": [
               "atmospheric_particles"
@@ -159,11 +162,11 @@
               "hybrid",
               "reality"
             ],
-            "dialogue": "That changed everything.",
+            "dialogue": "Its warm glow whispers of a hidden sanctuary beyond the forest.",
             "speaker_id": "hybrid",
             "sfx_cues": [
-              "dialogue_room_tone",
-              "accent_chime"
+              "magic_chime",
+              "whoosh_riser"
             ],
             "vfx_cues": [
               "rim_highlight"
@@ -191,11 +194,11 @@
             "characters": [
               "hybrid"
             ],
-            "dialogue": null,
-            "speaker_id": null,
+            "dialogue": "Before the ancient mossy stone gate, golden runes flare to life.",
+            "speaker_id": "hybrid",
             "sfx_cues": [
-              "ambience_layer",
-              "motion_whoosh"
+              "stone_gate_rumble",
+              "whoosh_riser"
             ],
             "vfx_cues": [
               "atmospheric_particles"
@@ -215,11 +218,11 @@
               "hybrid",
               "reality"
             ],
-            "dialogue": "Ready for the next step!",
+            "dialogue": "Stone grinds against stone as sunlit wonder pours into the clearing.",
             "speaker_id": "reality",
             "sfx_cues": [
-              "dialogue_room_tone",
-              "accent_chime"
+              "boom_impact",
+              "magic_chime"
             ],
             "vfx_cues": [
               "rim_highlight"
@@ -247,11 +250,11 @@
             "characters": [
               "hybrid"
             ],
-            "dialogue": null,
-            "speaker_id": null,
+            "dialogue": "Three luminous glass worlds converge into a single creative horizon.",
+            "speaker_id": "hybrid",
             "sfx_cues": [
-              "ambience_layer",
-              "motion_whoosh"
+              "whoosh_riser",
+              "magic_chime"
             ],
             "vfx_cues": [
               "bloom_flare"
@@ -271,11 +274,11 @@
               "hybrid",
               "reality"
             ],
-            "dialogue": "That changed everything.",
+            "dialogue": "Welcome to DOS AI StoryCraft, where every vision comes alive.",
             "speaker_id": "hybrid",
             "sfx_cues": [
-              "dialogue_room_tone",
-              "accent_chime"
+              "boom_impact",
+              "magic_chime"
             ],
             "vfx_cues": [
               "rim_highlight"
@@ -378,16 +381,16 @@
           "characters": [
             "hybrid"
           ],
-          "dialogue": "Hybrid steps forward: Create a 30-second DOS Hybrid Reality Animation combining a 2D anime character i.",
+          "dialogue": "Long after midnight, a floating starlight orb awakens above open pages.",
           "speaker_id": "hybrid",
           "sfx_cues": [
-            "ambience_layer",
-            "motion_whoosh"
+            "ambience_room",
+            "magic_chime"
           ],
           "vfx_cues": [
             "atmospheric_particles"
           ],
-          "render_engine": "blender_eevee",
+          "render_engine": "dos_hybrid_plate:act_1",
           "layer_outputs": {
             "anim2d_keyframes": "70f",
             "viseme_track": "71_cues",
@@ -409,11 +412,11 @@
             "hybrid",
             "reality"
           ],
-          "dialogue": "That changed everything.",
+          "dialogue": "Its warm glow whispers of a hidden sanctuary beyond the forest.",
           "speaker_id": "hybrid",
           "sfx_cues": [
-            "dialogue_room_tone",
-            "accent_chime"
+            "magic_chime",
+            "whoosh_riser"
           ],
           "vfx_cues": [
             "rim_highlight"
@@ -421,7 +424,7 @@
           "render_engine": "blender_eevee",
           "layer_outputs": {
             "anim2d_keyframes": "65f",
-            "viseme_track": "23_cues",
+            "viseme_track": "66_cues",
             "blender_scene": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.usda",
             "camera_rig": "35mm_pan",
             "vfx_pass": "rim_highlight",
@@ -448,18 +451,19 @@
           "characters": [
             "hybrid"
           ],
-          "dialogue": null,
-          "speaker_id": null,
+          "dialogue": "Before the ancient mossy stone gate, golden runes flare to life.",
+          "speaker_id": "hybrid",
           "sfx_cues": [
-            "ambience_layer",
-            "motion_whoosh"
+            "stone_gate_rumble",
+            "whoosh_riser"
           ],
           "vfx_cues": [
             "atmospheric_particles"
           ],
-          "render_engine": "blender_eevee",
+          "render_engine": "dos_hybrid_plate:act_2",
           "layer_outputs": {
             "anim2d_keyframes": "94f",
+            "viseme_track": "95_cues",
             "blender_scene": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.usda",
             "camera_rig": "50mm_orbit",
             "vfx_pass": "atmospheric_particles",
@@ -478,11 +482,11 @@
             "hybrid",
             "reality"
           ],
-          "dialogue": "Ready for the next step!",
+          "dialogue": "Stone grinds against stone as sunlit wonder pours into the clearing.",
           "speaker_id": "reality",
           "sfx_cues": [
-            "dialogue_room_tone",
-            "accent_chime"
+            "boom_impact",
+            "magic_chime"
           ],
           "vfx_cues": [
             "rim_highlight"
@@ -490,7 +494,7 @@
           "render_engine": "blender_eevee",
           "layer_outputs": {
             "anim2d_keyframes": "86f",
-            "viseme_track": "23_cues",
+            "viseme_track": "87_cues",
             "blender_scene": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.usda",
             "camera_rig": "85mm_pan",
             "vfx_pass": "rim_highlight",
@@ -517,18 +521,19 @@
           "characters": [
             "hybrid"
           ],
-          "dialogue": null,
-          "speaker_id": null,
+          "dialogue": "Three luminous glass worlds converge into a single creative horizon.",
+          "speaker_id": "hybrid",
           "sfx_cues": [
-            "ambience_layer",
-            "motion_whoosh"
+            "whoosh_riser",
+            "magic_chime"
           ],
           "vfx_cues": [
             "bloom_flare"
           ],
-          "render_engine": "blender_eevee",
+          "render_engine": "dos_hybrid_plate:act_3",
           "layer_outputs": {
             "anim2d_keyframes": "70f",
+            "viseme_track": "71_cues",
             "blender_scene": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.usda",
             "camera_rig": "24mm_crane_up",
             "vfx_pass": "bloom_flare",
@@ -547,11 +552,11 @@
             "hybrid",
             "reality"
           ],
-          "dialogue": "That changed everything.",
+          "dialogue": "Welcome to DOS AI StoryCraft, where every vision comes alive.",
           "speaker_id": "hybrid",
           "sfx_cues": [
-            "dialogue_room_tone",
-            "accent_chime"
+            "boom_impact",
+            "magic_chime"
           ],
           "vfx_cues": [
             "rim_highlight"
@@ -559,7 +564,7 @@
           "render_engine": "blender_eevee",
           "layer_outputs": {
             "anim2d_keyframes": "65f",
-            "viseme_track": "23_cues",
+            "viseme_track": "66_cues",
             "blender_scene": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.usda",
             "camera_rig": "35mm_push_in",
             "vfx_pass": "rim_highlight",
@@ -576,8 +581,8 @@
       "asset_type": "project",
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\production_plan.json",
-      "version": 1,
-      "checksum": "6cfb801568353fed",
+      "version": 4,
+      "checksum": "85734029284e1108",
       "dependencies": [],
       "tags": [
         "preproduction",
@@ -585,7 +590,7 @@
         "hybrid_reality"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:26:33.617671+00:00"
+      "created_at": "2026-12-02T13:54:50.314700+00:00"
     },
     "script_json": {
       "asset_id": "script_json",
@@ -593,15 +598,15 @@
       "asset_type": "script",
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\script.json",
-      "version": 1,
-      "checksum": "625c50841fbacfd0",
+      "version": 2,
+      "checksum": "b04c94cdc6460cd6",
       "dependencies": [],
       "tags": [
         "preproduction",
         "script"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:26:33.628591+00:00"
+      "created_at": "2026-11-28T17:55:58.767997+00:00"
     },
     "script_md": {
       "asset_id": "script_md",
@@ -609,15 +614,15 @@
       "asset_type": "script",
       "format": "md",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\script.md",
-      "version": 1,
-      "checksum": "6d04df1aa912c936",
+      "version": 2,
+      "checksum": "930673a411b65c6e",
       "dependencies": [],
       "tags": [
         "preproduction",
         "script"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:26:33.640964+00:00"
+      "created_at": "2026-11-28T17:55:58.826533+00:00"
     },
     "turnaround_hybrid": {
       "asset_id": "turnaround_hybrid",
@@ -708,15 +713,15 @@
       "asset_type": "background",
       "format": "png",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\storyboard.png",
-      "version": 1,
-      "checksum": "a9fd284b63752f10",
+      "version": 2,
+      "checksum": "b48f58a62b417584",
       "dependencies": [],
       "tags": [
         "preproduction",
         "storyboard"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:26:33.840555+00:00"
+      "created_at": "2026-11-28T17:55:59.268532+00:00"
     },
     "storyboard_json": {
       "asset_id": "storyboard_json",
@@ -724,15 +729,15 @@
       "asset_type": "project",
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\storyboard.json",
-      "version": 1,
-      "checksum": "db839367fde208be",
+      "version": 2,
+      "checksum": "118d56d5c4956afb",
       "dependencies": [],
       "tags": [
         "preproduction",
         "storyboard"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:26:33.857172+00:00"
+      "created_at": "2026-11-28T17:55:59.285130+00:00"
     },
     "continuity_lock": {
       "asset_id": "continuity_lock",
@@ -756,15 +761,15 @@
       "asset_type": "project",
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\resource_telemetry.json",
-      "version": 1,
-      "checksum": "1d1e994c2a42960e",
+      "version": 4,
+      "checksum": "7f7f7d01c7ddc61f",
       "dependencies": [],
       "tags": [
         "studio_ops",
         "resources"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:26:33.887246+00:00"
+      "created_at": "2026-12-02T13:54:50.470811+00:00"
     },
     "anim2d_keyframes": {
       "asset_id": "anim2d_keyframes",
@@ -805,15 +810,15 @@
       "asset_type": "pose",
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\viseme_cues.json",
-      "version": 1,
-      "checksum": "89b6c47505e4bcdf",
+      "version": 2,
+      "checksum": "69d267c6658d49de",
       "dependencies": [],
       "tags": [
         "post_audio",
         "lip_sync"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:26:33.954038+00:00"
+      "created_at": "2026-11-28T17:55:59.609208+00:00"
     },
     "scene_usda": {
       "asset_id": "scene_usda",
@@ -918,15 +923,15 @@
       "asset_type": "sfx",
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\dialogue_script.json",
-      "version": 1,
-      "checksum": "5800535157d0f126",
+      "version": 2,
+      "checksum": "74d870615aab5442",
       "dependencies": [],
       "tags": [
         "post_audio",
         "dialogue"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:26:34.034049+00:00"
+      "created_at": "2026-11-28T17:55:59.821926+00:00"
     },
     "subtitles_srt": {
       "asset_id": "subtitles_srt",
@@ -934,15 +939,15 @@
       "asset_type": "script",
       "format": "srt",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\subtitles.srt",
-      "version": 1,
-      "checksum": "6611faf6c69843f1",
+      "version": 2,
+      "checksum": "acda7b62d011894c",
       "dependencies": [],
       "tags": [
         "post_audio",
         "subtitles"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:26:34.038053+00:00"
+      "created_at": "2026-11-28T17:55:59.838723+00:00"
     },
     "sound_mix_sheet": {
       "asset_id": "sound_mix_sheet",
@@ -950,15 +955,15 @@
       "asset_type": "sfx",
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\sound_mix_sheet.json",
-      "version": 1,
-      "checksum": "371592017756399f",
+      "version": 2,
+      "checksum": "bbf32ad0dc1e0bb4",
       "dependencies": [],
       "tags": [
         "post_audio",
         "sound_design"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:26:34.043033+00:00"
+      "created_at": "2026-11-28T17:55:59.853287+00:00"
     },
     "music_score_plan": {
       "asset_id": "music_score_plan",
@@ -966,15 +971,15 @@
       "asset_type": "music",
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\music_score_plan.json",
-      "version": 1,
-      "checksum": "f0db7fadbd4d476a",
+      "version": 2,
+      "checksum": "661e7688d1835209",
       "dependencies": [],
       "tags": [
         "post_audio",
         "music"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:26:34.051594+00:00"
+      "created_at": "2026-11-28T17:55:59.871944+00:00"
     },
     "volumetric_sim_config": {
       "asset_id": "volumetric_sim_config",
@@ -1096,30 +1101,30 @@
       "asset_type": "project",
       "format": "json",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\qa_report.json",
-      "version": 1,
-      "checksum": "5332c30e75a90672",
+      "version": 4,
+      "checksum": "2b486354e5d846e9",
       "dependencies": [],
       "tags": [
         "studio_ops",
         "qa"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:26:34.269157+00:00"
+      "created_at": "2026-12-02T13:54:50.652777+00:00"
     },
     "audio_voice": {
       "asset_id": "audio_voice",
-      "name": "Voice Narration",
+      "name": "Time-Aligned Voice Narration",
       "asset_type": "sfx",
       "format": "wav",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\audio\\voice_master.wav",
-      "version": 1,
-      "checksum": "39b54b76cfe90b3d",
+      "version": 4,
+      "checksum": "e32884cbb43a9a50",
       "dependencies": [],
       "tags": [
         "edge_tts"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:26:41.670575+00:00"
+      "created_at": "2026-12-02T13:55:03.369249+00:00"
     },
     "audio_music": {
       "asset_id": "audio_music",
@@ -1140,15 +1145,15 @@
       "asset_type": "music",
       "format": "wav",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\audio\\master_audio.wav",
-      "version": 1,
-      "checksum": "71e91234d2a2c38a",
+      "version": 4,
+      "checksum": "d391ab34357688cc",
       "dependencies": [
         "audio_voice",
         "audio_music"
       ],
       "tags": [],
       "approved": true,
-      "created_at": "2026-11-28T15:26:41.713354+00:00"
+      "created_at": "2026-12-02T13:55:03.395357+00:00"
     },
     "final_master_video": {
       "asset_id": "final_master_video",
@@ -1156,8 +1161,8 @@
       "asset_type": "video",
       "format": "mp4",
       "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\demo_c_hybrid_reality_final.mp4",
-      "version": 1,
-      "checksum": "571f437777a38e46",
+      "version": 4,
+      "checksum": "6231ecac5af7316d",
       "dependencies": [
         "audio_master"
       ],
@@ -1166,7 +1171,267 @@
         "preview"
       ],
       "approved": true,
-      "created_at": "2026-11-28T15:45:07.188764+00:00"
+      "created_at": "2026-12-02T13:57:55.503404+00:00"
+    },
+    "cartoon_spec": {
+      "asset_id": "cartoon_spec",
+      "name": "Cartoon Animation Spec",
+      "asset_type": "project",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\cartoon_animation_spec.json",
+      "version": 1,
+      "checksum": "3cf2c5920f84f237",
+      "dependencies": [],
+      "tags": [
+        "animation",
+        "cartoon"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.204925+00:00"
+    },
+    "anime_xsheet": {
+      "asset_id": "anime_xsheet",
+      "name": "Anime Production X-Sheet",
+      "asset_type": "project",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anime_production_sheet.json",
+      "version": 1,
+      "checksum": "2e61d3b494210810",
+      "dependencies": [],
+      "tags": [
+        "animation",
+        "anime"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.224607+00:00"
+    },
+    "mocap_tracks": {
+      "asset_id": "mocap_tracks",
+      "name": "Motion Capture Tracks",
+      "asset_type": "pose",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\mocap_tracks.json",
+      "version": 1,
+      "checksum": "4d252a4fe222912a",
+      "dependencies": [],
+      "tags": [
+        "animation",
+        "mocap"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.252353+00:00"
+    },
+    "mocap_bvh": {
+      "asset_id": "mocap_bvh",
+      "name": "BVH Skeleton Clip",
+      "asset_type": "pose",
+      "format": "bvh",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\mocap_clip.bvh",
+      "version": 1,
+      "checksum": "470c6d525c2f88e5",
+      "dependencies": [],
+      "tags": [
+        "animation",
+        "mocap",
+        "bvh"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.288041+00:00"
+    },
+    "explainer_deck": {
+      "asset_id": "explainer_deck",
+      "name": "Explainer Beat Deck",
+      "asset_type": "project",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\explainer_deck.json",
+      "version": 1,
+      "checksum": "352b8c55687834d8",
+      "dependencies": [],
+      "tags": [
+        "animation",
+        "explainer"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.308849+00:00"
+    },
+    "explainer_diagram_svg": {
+      "asset_id": "explainer_diagram_svg",
+      "name": "Explainer Diagram SVG",
+      "asset_type": "background",
+      "format": "svg",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\explainer_diagram.svg",
+      "version": 1,
+      "checksum": "43aac5870e219e5d",
+      "dependencies": [],
+      "tags": [
+        "animation",
+        "explainer",
+        "diagram"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.323025+00:00"
+    },
+    "particle_systems": {
+      "asset_id": "particle_systems",
+      "name": "Particle Systems Config",
+      "asset_type": "prop",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\particle_systems.json",
+      "version": 1,
+      "checksum": "e29c3d8b8cea36d6",
+      "dependencies": [],
+      "tags": [
+        "visual_fx",
+        "particles"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.339133+00:00"
+    },
+    "procedural_materials": {
+      "asset_id": "procedural_materials",
+      "name": "Procedural Materials & Seeds",
+      "asset_type": "texture",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\procedural_materials.json",
+      "version": 1,
+      "checksum": "80266463ee8c36b9",
+      "dependencies": [],
+      "tags": [
+        "visual_fx",
+        "procedural"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.352527+00:00"
+    },
+    "procedural_texture_svg": {
+      "asset_id": "procedural_texture_svg",
+      "name": "Procedural Texture SVG",
+      "asset_type": "texture",
+      "format": "svg",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\procedural_texture.svg",
+      "version": 1,
+      "checksum": "ad05bba376accc9c",
+      "dependencies": [],
+      "tags": [
+        "visual_fx",
+        "procedural",
+        "texture"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.367102+00:00"
+    },
+    "compositing_graph": {
+      "asset_id": "compositing_graph",
+      "name": "Compositing Node Graph",
+      "asset_type": "project",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\compositing_graph.json",
+      "version": 1,
+      "checksum": "0b1e802d0a02d9ec",
+      "dependencies": [],
+      "tags": [
+        "post_audio",
+        "compositing"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.391548+00:00"
+    },
+    "render_preview_frame": {
+      "asset_id": "render_preview_frame",
+      "name": "Render Preview Frame PNG",
+      "asset_type": "video",
+      "format": "png",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\render_preview_frame.png",
+      "version": 1,
+      "checksum": "871914953eeebee4",
+      "dependencies": [],
+      "tags": [
+        "post_audio",
+        "render",
+        "preview"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.453483+00:00"
+    },
+    "render_manifest": {
+      "asset_id": "render_manifest",
+      "name": "Render Queue Manifest",
+      "asset_type": "project",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\render_manifest.json",
+      "version": 1,
+      "checksum": "4efd859e33b74b8b",
+      "dependencies": [],
+      "tags": [
+        "post_audio",
+        "render"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.467163+00:00"
+    },
+    "research_recommendations": {
+      "asset_id": "research_recommendations",
+      "name": "R&D Pipeline Recommendations",
+      "asset_type": "project",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\research_recommendations.json",
+      "version": 1,
+      "checksum": "f823f859fa75fe32",
+      "dependencies": [],
+      "tags": [
+        "studio_ops",
+        "research"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.508252+00:00"
+    },
+    "software_capabilities": {
+      "asset_id": "software_capabilities",
+      "name": "Software Capabilities Matrix",
+      "asset_type": "project",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\software_capabilities.json",
+      "version": 1,
+      "checksum": "1e62d14150245c93",
+      "dependencies": [],
+      "tags": [
+        "studio_ops",
+        "integrations"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:00.941529+00:00"
+    },
+    "publishing_manifest": {
+      "asset_id": "publishing_manifest",
+      "name": "Publishing Manifest",
+      "asset_type": "project",
+      "format": "json",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\publishing_manifest.json",
+      "version": 1,
+      "checksum": "d0f5262d78308b30",
+      "dependencies": [],
+      "tags": [
+        "studio_ops",
+        "publishing"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:01.000847+00:00"
+    },
+    "release_readme": {
+      "asset_id": "release_readme",
+      "name": "Release Notes Markdown",
+      "asset_type": "project",
+      "format": "md",
+      "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\README_RELEASE.md",
+      "version": 1,
+      "checksum": "904b7d53094eb2c2",
+      "dependencies": [],
+      "tags": [
+        "studio_ops",
+        "publishing"
+      ],
+      "approved": true,
+      "created_at": "2026-11-28T17:56:01.035329+00:00"
     }
   },
   "stage_status": {
@@ -1198,7 +1463,19 @@
     "video_editing": "completed",
     "editorial_and_mastering": "completed",
     "quality_control": "completed",
-    "qa_verification": "completed"
+    "qa_verification": "completed",
+    "cartoon": "completed",
+    "anime": "completed",
+    "motion_capture": "completed",
+    "explainer_video": "completed",
+    "particle_effects": "completed",
+    "procedural_graphics": "completed",
+    "compositing": "completed",
+    "rendering": "completed",
+    "research_innovation": "completed",
+    "software_integration": "completed",
+    "publishing_export": "completed",
+    "studio_wide_activation": "completed"
   },
   "agent_results": [
     {
@@ -1739,6 +2016,1841 @@
       ],
       "errors": [],
       "duration_sec": 0.0652
+    },
+    {
+      "agent_id": "creative_director",
+      "task_id": "creative_director_3815f6b6",
+      "status": "success",
+      "summary": "Planned hybrid_reality production (cel_in_3d_volumetric) with 21 agents and complexity 9/10.",
+      "outputs": {
+        "plan": {
+          "project_id": "demo_c_hybrid_reality",
+          "title": "Lanterns Across Two Worlds",
+          "detected_workflow": "hybrid_reality",
+          "visual_style": "cel_in_3d_volumetric",
+          "complexity_score": 9,
+          "selected_agents": [
+            "creative_director",
+            "storytelling",
+            "character_design",
+            "character_consistency",
+            "environment_design",
+            "storyboard",
+            "cinematography",
+            "hybrid_reality",
+            "motion_capture",
+            "vfx",
+            "compositing",
+            "particle_effects",
+            "sound_design",
+            "voice_dialogue",
+            "lip_sync",
+            "video_editing",
+            "color_grading",
+            "rendering",
+            "resource_management",
+            "quality_control",
+            "publishing_export"
+          ],
+          "selected_skills": [
+            "story-structuring",
+            "character-turnaround",
+            "visual-storyboard",
+            "ffmpeg-mastering"
+          ],
+          "selected_integrations": [
+            "ffmpeg",
+            "pillow",
+            "svg",
+            "edge_tts",
+            "opencv_mediapipe"
+          ],
+          "stages": [
+            {
+              "stage": "preproduction",
+              "agents": [
+                "creative_director",
+                "storytelling",
+                "character_design",
+                "character_consistency",
+                "environment_design",
+                "storyboard"
+              ]
+            },
+            {
+              "stage": "animation",
+              "agents": [
+                "hybrid_reality",
+                "motion_capture"
+              ]
+            },
+            {
+              "stage": "vfx_camera",
+              "agents": [
+                "cinematography",
+                "vfx",
+                "particle_effects"
+              ]
+            },
+            {
+              "stage": "post_audio",
+              "agents": [
+                "compositing",
+                "sound_design",
+                "voice_dialogue",
+                "lip_sync",
+                "video_editing",
+                "color_grading",
+                "rendering"
+              ]
+            },
+            {
+              "stage": "studio_ops",
+              "agents": [
+                "resource_management",
+                "quality_control",
+                "publishing_export"
+              ]
+            }
+          ],
+          "created_at": "2026-11-28T17:55:58.493551+00:00"
+        },
+        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\production_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\production_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.1331
+    },
+    {
+      "agent_id": "storytelling",
+      "task_id": "storytelling_eb0c00b0",
+      "status": "success",
+      "summary": "Authored 3 scenes and 6 shots totaling 30.0s.",
+      "outputs": {
+        "scene_count": 3,
+        "shot_count": 6,
+        "script_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\script.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\script.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\script.md"
+      ],
+      "errors": [],
+      "duration_sec": 0.2008
+    },
+    {
+      "agent_id": "character_design",
+      "task_id": "character_design_8cdeb661",
+      "status": "success",
+      "summary": "Designed 2 character bibles with SVG turnaround sheets.",
+      "outputs": {
+        "characters": [
+          "hybrid",
+          "reality"
+        ],
+        "character_bibles_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\character_bibles.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\hybrid_turnaround.svg",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\reality_turnaround.svg",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\character_bibles.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.127
+    },
+    {
+      "agent_id": "environment_design",
+      "task_id": "environment_design_48f24be8",
+      "status": "success",
+      "summary": "Designed 3 environment color scripts and parallax layout SVG.",
+      "outputs": {
+        "environments": [
+          "luminous_workshop",
+          "kinetic_sky_corridor",
+          "golden_horizon_overlook"
+        ],
+        "spec_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\environment_specs.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\environment_specs.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\environment_layout.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0272
+    },
+    {
+      "agent_id": "storyboard",
+      "task_id": "storyboard_ac0cde2b",
+      "status": "success",
+      "summary": "Rendered 6-panel storyboard PNG (1248x660).",
+      "outputs": {
+        "storyboard_png": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\storyboard.png",
+        "storyboard_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\storyboard.json",
+        "panel_count": 6
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\storyboard.png",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\storyboard.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.2683
+    },
+    {
+      "agent_id": "character_consistency",
+      "task_id": "character_consistency_97ae7a5e",
+      "status": "success",
+      "summary": "Locked identity hashes for 2 characters (valid=True, unmapped=0).",
+      "outputs": {
+        "project_id": "demo_c_hybrid_reality",
+        "validation": {
+          "valid": true,
+          "character_count": 2,
+          "issues": []
+        },
+        "repaired_characters": [],
+        "unmapped_shot_references": [],
+        "locks": {
+          "hybrid": {
+            "name": "Hybrid",
+            "consistency_hash": "8b3c38f5015d",
+            "locked_palette_hex": [
+              "#2563EB",
+              "#F59E0B",
+              "#10B981",
+              "#1E293B",
+              "#F8FAFC"
+            ],
+            "proportions": {
+              "head_to_body": 0.18,
+              "shoulder_width": 0.34,
+              "eye_scale": 1.0
+            },
+            "proportion_tolerance_pct": 5.0,
+            "max_palette_delta_e": 3.0
+          },
+          "reality": {
+            "name": "Reality",
+            "consistency_hash": "c79709a86c08",
+            "locked_palette_hex": [
+              "#EC4899",
+              "#8B5CF6",
+              "#06B6D4",
+              "#0F172A",
+              "#F1F5F9"
+            ],
+            "proportions": {
+              "head_to_body": 0.18,
+              "shoulder_width": 0.34,
+              "eye_scale": 1.0
+            },
+            "proportion_tolerance_pct": 5.0,
+            "max_palette_delta_e": 3.0
+          }
+        }
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\continuity_lock.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0465
+    },
+    {
+      "agent_id": "resource_management",
+      "task_id": "resource_management_7c587d26",
+      "status": "success",
+      "summary": "Profiled host (8 cores, 978 MB avail RAM): max_workers=1.",
+      "outputs": {
+        "requested_tier": "preview",
+        "effective_concurrency": 1,
+        "system_snapshot": {
+          "cpu_cores": 8,
+          "total_ram_mb": 7987,
+          "available_ram_mb": 978,
+          "disk_free_gb": 9.74,
+          "recommended_tier": "standard",
+          "max_render_workers": 1,
+          "queue": []
+        }
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\resource_telemetry.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0532
+    },
+    {
+      "agent_id": "animation_2d",
+      "task_id": "animation_2d_c08deb14",
+      "status": "success",
+      "summary": "Generated 2D bezier keyframe tracks for 6 shots at 15 fps.",
+      "outputs": {
+        "track_count": 6,
+        "keyframes_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anim2d_keyframes.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anim2d_keyframes.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\anim2d_preview.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0704
+    },
+    {
+      "agent_id": "lip_sync",
+      "task_id": "lip_sync_d89d44dd",
+      "status": "success",
+      "summary": "Generated Preston Blair viseme cue sheets for 6 speaking shots at 15 fps.",
+      "outputs": {
+        "speaking_shot_count": 6,
+        "viseme_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\viseme_cues.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\viseme_cues.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.084
+    },
+    {
+      "agent_id": "animation_3d",
+      "task_id": "animation_3d_37bac01d",
+      "status": "success",
+      "summary": "Exported 3D USD/glTF scene graphs and Eevee animation specs (8 samples) for 6 shots.",
+      "outputs": {
+        "usda": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.usda",
+        "gltf": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.gltf",
+        "rig_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anim3d_rig_keyframes.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.usda",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.gltf",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anim3d_rig_keyframes.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.079
+    },
+    {
+      "agent_id": "motion_graphics",
+      "task_id": "motion_graphics_e42c9af2",
+      "status": "success",
+      "summary": "Prepared motion-graphics overlay package and title card SVG (854x480).",
+      "outputs": {
+        "templates_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\motion_graphics_templates.json",
+        "title_svg": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\title_card.svg"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\motion_graphics_templates.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\title_card.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0691
+    },
+    {
+      "agent_id": "cinematography",
+      "task_id": "cinematography_bb860928",
+      "status": "success",
+      "summary": "Framed 6 shots with focal lengths, camera moves, and lighting presets.",
+      "outputs": {
+        "shot_count": 6,
+        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\cinematography_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\cinematography_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0296
+    },
+    {
+      "agent_id": "voice_dialogue",
+      "task_id": "voice_dialogue_9adbb258",
+      "status": "success",
+      "summary": "Prepared 6 Edge-TTS dialogue lines and exported timed SRT subtitles.",
+      "outputs": {
+        "line_count": 6,
+        "srt_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\subtitles.srt"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\dialogue_script.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\subtitles.srt"
+      ],
+      "errors": [],
+      "duration_sec": 0.0414
+    },
+    {
+      "agent_id": "sound_design",
+      "task_id": "sound_design_ba08487f",
+      "status": "success",
+      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
+      "outputs": {
+        "cue_count": 12,
+        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\sound_mix_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\sound_mix_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.014
+    },
+    {
+      "agent_id": "music_scoring",
+      "task_id": "music_scoring_f6abc816",
+      "status": "success",
+      "summary": "Composed adaptive 96 BPM score map with 6 dialogue ducking windows.",
+      "outputs": {
+        "bpm": 96,
+        "duck_count": 6,
+        "score_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\music_score_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\music_score_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0198
+    },
+    {
+      "agent_id": "volumetric_simulation",
+      "task_id": "volumetric_simulation_1bbf290b",
+      "status": "success",
+      "summary": "Configured 3 Eevee-safe volumetric scatter domains.",
+      "outputs": {
+        "domain_count": 3,
+        "config_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\volumetric_sim_config.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\volumetric_sim_config.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0187
+    },
+    {
+      "agent_id": "vfx",
+      "task_id": "vfx_18fdea39",
+      "status": "success",
+      "summary": "Built VFX pass specs for 6 shots.",
+      "outputs": {
+        "shot_count": 6,
+        "vfx_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\vfx_shot_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\vfx_shot_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0115
+    },
+    {
+      "agent_id": "hybrid_reality",
+      "task_id": "hybrid_reality_c6cdcd66",
+      "status": "success",
+      "summary": "Solved hybrid-reality camera intrinsics and shadow-catcher planes for 6 shots.",
+      "outputs": {
+        "shot_count": 6,
+        "tracking_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\hybrid_reality_tracking.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\hybrid_reality_tracking.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0135
+    },
+    {
+      "agent_id": "sound_design",
+      "task_id": "sound_design_ba08487f",
+      "status": "success",
+      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
+      "outputs": {
+        "cue_count": 12,
+        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\sound_mix_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\sound_mix_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0145
+    },
+    {
+      "agent_id": "color_grading",
+      "task_id": "color_grading_f08275a1",
+      "status": "success",
+      "summary": "Generated neon_cyan_amber Rec.709 color grade and 3D .cube LUT.",
+      "outputs": {
+        "look_name": "neon_cyan_amber",
+        "cube_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\studio_look.cube"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\color_grade_spec.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\studio_look.cube"
+      ],
+      "errors": [],
+      "duration_sec": 0.0244
+    },
+    {
+      "agent_id": "video_editing",
+      "task_id": "video_editing_ca3bc5ab",
+      "status": "success",
+      "summary": "Edited 6-cut timeline (30.0s @ 15fps) with CMX 3600 EDL.",
+      "outputs": {
+        "cut_count": 6,
+        "total_duration_sec": 30.0,
+        "edl_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\timeline.edl"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\timeline_edl.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\timeline.edl"
+      ],
+      "errors": [],
+      "duration_sec": 0.078
+    },
+    {
+      "agent_id": "quality_control",
+      "task_id": "quality_control_cfa01b0f",
+      "status": "success",
+      "summary": "QA audit completed: score=100.0/100, passed=True (4/4 checks).",
+      "outputs": {
+        "project_id": "demo_c_hybrid_reality",
+        "passed": true,
+        "overall_score": 100.0,
+        "checks": [
+          {
+            "check_name": "timeline_duration_alignment",
+            "passed": true,
+            "score": 100.0,
+            "details": "Scene total 30.00s vs target 30.00s.",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "character_continuity_lock",
+            "passed": true,
+            "score": 100.0,
+            "details": "Characters=2, issues=0",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "asset_file_integrity",
+            "passed": true,
+            "score": 100.0,
+            "details": "Verified 37 registered assets; missing=0.",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "hardware_ram_safety",
+            "passed": true,
+            "score": 100.0,
+            "details": "Tier=preview, concurrency=1, blender_samples=8.",
+            "remediation_agent": null,
+            "remediation_action": null
+          }
+        ],
+        "media_probe": {
+          "registered_assets": 37,
+          "scene_count": 3
+        },
+        "revision_count": 2,
+        "created_at": "2026-11-28T17:56:00.133148+00:00"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\qa_report.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0532
+    },
+    {
+      "agent_id": "cartoon",
+      "task_id": "cartoon_0a8b7b86",
+      "status": "success",
+      "summary": "Configured cartoon squash-and-stretch timing for 6 shots.",
+      "outputs": {
+        "shot_count": 6,
+        "spec_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\cartoon_animation_spec.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\cartoon_animation_spec.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0235
+    },
+    {
+      "agent_id": "anime",
+      "task_id": "anime_0c5e1c98",
+      "status": "success",
+      "summary": "Generated anime dope sheet across 6 shots (4 sakuga beats).",
+      "outputs": {
+        "shot_count": 6,
+        "xsheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anime_production_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anime_production_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0189
+    },
+    {
+      "agent_id": "motion_capture",
+      "task_id": "motion_capture_1303b6a7",
+      "status": "success",
+      "summary": "Retargeted 6 motion-capture clips and exported BVH skeleton track.",
+      "outputs": {
+        "clip_count": 6,
+        "bvh_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\mocap_clip.bvh"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\mocap_tracks.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\mocap_clip.bvh"
+      ],
+      "errors": [],
+      "duration_sec": 0.0633
+    },
+    {
+      "agent_id": "explainer_video",
+      "task_id": "explainer_video_7b15a7d4",
+      "status": "success",
+      "summary": "Built 6-beat didactic explainer deck and vector flow diagram.",
+      "outputs": {
+        "beat_count": 6,
+        "deck_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\explainer_deck.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\explainer_deck.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\explainer_diagram.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.035
+    },
+    {
+      "agent_id": "particle_effects",
+      "task_id": "particle_effects_219c0790",
+      "status": "success",
+      "summary": "Configured 6 RAM-safe particle emitters.",
+      "outputs": {
+        "emitter_count": 6,
+        "particles_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\particle_systems.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\particle_systems.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.016
+    },
+    {
+      "agent_id": "procedural_graphics",
+      "task_id": "procedural_graphics_926d3cce",
+      "status": "success",
+      "summary": "Generated procedural shader parameters (seed=60154) and tileable texture SVG.",
+      "outputs": {
+        "seed": 60154,
+        "materials_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\procedural_materials.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\procedural_materials.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\procedural_texture.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0278
+    },
+    {
+      "agent_id": "compositing",
+      "task_id": "compositing_bc07364d",
+      "status": "success",
+      "summary": "Compiled 5-layer compositing graphs across 6 shots.",
+      "outputs": {
+        "shot_count": 6,
+        "graph_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\compositing_graph.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\compositing_graph.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0249
+    },
+    {
+      "agent_id": "rendering",
+      "task_id": "rendering_3b4f8c69",
+      "status": "success",
+      "summary": "Prepared 6 throttled render jobs (concurrency=1, tier=preview) and preview PNG.",
+      "outputs": {
+        "job_count": 6,
+        "concurrency": 1,
+        "preview_png": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\render_preview_frame.png"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\render_manifest.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\render_preview_frame.png"
+      ],
+      "errors": [],
+      "duration_sec": 0.078
+    },
+    {
+      "agent_id": "research_innovation",
+      "task_id": "research_innovation_afa1cb80",
+      "status": "success",
+      "summary": "Produced 3 workflow-tailored pipeline optimization recommendations for hybrid_reality.",
+      "outputs": {
+        "workflow": "hybrid_reality",
+        "quality_tier": "preview",
+        "recommendations": [
+          {
+            "area": "render_acceleration",
+            "recommendation": "Use SVG vector rasterization + PIL frame compositing to avoid headless browser startup overhead on short shots.",
+            "expected_speedup": "2.4x"
+          },
+          {
+            "area": "audio_synthesis",
+            "recommendation": "Batch Edge-TTS dialogue lines asynchronously and normalize stems to -14 LUFS via single-pass FFmpeg loudnorm.",
+            "expected_speedup": "1.6x"
+          },
+          {
+            "area": "asset_caching",
+            "recommendation": "Reuse SHA-256 approved CharacterBible turnaround assets across revision cycles via AssetContinuityManager.",
+            "expected_speedup": "3.0x on revisions"
+          }
+        ]
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\research_recommendations.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0382
+    },
+    {
+      "agent_id": "software_integration",
+      "task_id": "software_integration_00505edf",
+      "status": "success",
+      "summary": "Probed host integration bus: 4/7 CLI tools, 8/8 Python modules.",
+      "outputs": {
+        "cli_tools": {
+          "python": "C:\\Users\\omkar\\AppData\\Local\\Programs\\Python\\Python312\\python.EXE",
+          "ffmpeg": null,
+          "ffprobe": null,
+          "blender": null,
+          "node": "C:\\Program Files\\nodejs\\node.EXE",
+          "git": "C:\\Program Files\\Git\\cmd\\git.EXE",
+          "gh": "C:\\Program Files\\GitHub CLI\\gh.EXE"
+        },
+        "python_modules": {
+          "PIL": true,
+          "pydantic": true,
+          "yaml": true,
+          "numpy": true,
+          "cv2": true,
+          "mediapipe": true,
+          "edge_tts": true,
+          "imageio_ffmpeg": true
+        },
+        "active_adapters": {
+          "3d_scene": "usda_gltf_exporter",
+          "video_mux": "ffmpeg",
+          "2d_vector": "svg_pil_opencv",
+          "external_project_exporters": [
+            "opentoonz_tnz",
+            "synfig_sif",
+            "krita_kra",
+            "natron_ntp",
+            "godot_tscn",
+            "manim_py"
+          ]
+        }
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\software_capabilities.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.4335
+    },
+    {
+      "agent_id": "publishing_export",
+      "task_id": "publishing_export_89ad08a8",
+      "status": "success",
+      "summary": "Packaged release manifest for 1 export format(s) with 51 approved assets.",
+      "outputs": {
+        "deliverable_count": 1,
+        "manifest_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\publishing_manifest.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\publishing_manifest.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\README_RELEASE.md"
+      ],
+      "errors": [],
+      "duration_sec": 0.0937
+    },
+    {
+      "agent_id": "creative_director",
+      "task_id": "creative_director_3815f6b6",
+      "status": "success",
+      "summary": "Planned hybrid_reality production (cel_in_3d_volumetric) with 21 agents and complexity 9/10.",
+      "outputs": {
+        "plan": {
+          "project_id": "demo_c_hybrid_reality",
+          "title": "Lanterns Across Two Worlds",
+          "detected_workflow": "hybrid_reality",
+          "visual_style": "cel_in_3d_volumetric",
+          "complexity_score": 9,
+          "selected_agents": [
+            "creative_director",
+            "storytelling",
+            "character_design",
+            "character_consistency",
+            "environment_design",
+            "storyboard",
+            "cinematography",
+            "hybrid_reality",
+            "motion_capture",
+            "vfx",
+            "compositing",
+            "particle_effects",
+            "sound_design",
+            "voice_dialogue",
+            "lip_sync",
+            "video_editing",
+            "color_grading",
+            "rendering",
+            "resource_management",
+            "quality_control",
+            "publishing_export"
+          ],
+          "selected_skills": [
+            "story-structuring",
+            "character-turnaround",
+            "visual-storyboard",
+            "ffmpeg-mastering"
+          ],
+          "selected_integrations": [
+            "ffmpeg",
+            "pillow",
+            "svg",
+            "edge_tts",
+            "opencv_mediapipe"
+          ],
+          "stages": [
+            {
+              "stage": "preproduction",
+              "agents": [
+                "creative_director",
+                "storytelling",
+                "character_design",
+                "character_consistency",
+                "environment_design",
+                "storyboard"
+              ]
+            },
+            {
+              "stage": "animation",
+              "agents": [
+                "hybrid_reality",
+                "motion_capture"
+              ]
+            },
+            {
+              "stage": "vfx_camera",
+              "agents": [
+                "cinematography",
+                "vfx",
+                "particle_effects"
+              ]
+            },
+            {
+              "stage": "post_audio",
+              "agents": [
+                "compositing",
+                "sound_design",
+                "voice_dialogue",
+                "lip_sync",
+                "video_editing",
+                "color_grading",
+                "rendering"
+              ]
+            },
+            {
+              "stage": "studio_ops",
+              "agents": [
+                "resource_management",
+                "quality_control",
+                "publishing_export"
+              ]
+            }
+          ],
+          "created_at": "2026-11-28T18:34:26.702210+00:00"
+        },
+        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\production_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\production_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0099
+    },
+    {
+      "agent_id": "storytelling",
+      "task_id": "storytelling_eb0c00b0",
+      "status": "success",
+      "summary": "Authored 3 scenes and 6 shots totaling 30.0s.",
+      "outputs": {
+        "scene_count": 3,
+        "shot_count": 6,
+        "script_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\script.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\script.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\script.md"
+      ],
+      "errors": [],
+      "duration_sec": 0.0247
+    },
+    {
+      "agent_id": "character_design",
+      "task_id": "character_design_8cdeb661",
+      "status": "success",
+      "summary": "Designed 2 character bibles with SVG turnaround sheets.",
+      "outputs": {
+        "characters": [
+          "hybrid",
+          "reality"
+        ],
+        "character_bibles_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\character_bibles.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\hybrid_turnaround.svg",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\reality_turnaround.svg",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\character_bibles.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0501
+    },
+    {
+      "agent_id": "environment_design",
+      "task_id": "environment_design_48f24be8",
+      "status": "success",
+      "summary": "Designed 3 environment color scripts and parallax layout SVG.",
+      "outputs": {
+        "environments": [
+          "luminous_workshop",
+          "kinetic_sky_corridor",
+          "golden_horizon_overlook"
+        ],
+        "spec_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\environment_specs.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\environment_specs.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\environment_layout.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0246
+    },
+    {
+      "agent_id": "storyboard",
+      "task_id": "storyboard_ac0cde2b",
+      "status": "success",
+      "summary": "Rendered 6-panel storyboard PNG (1248x660).",
+      "outputs": {
+        "storyboard_png": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\storyboard.png",
+        "storyboard_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\storyboard.json",
+        "panel_count": 6
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\storyboard.png",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\storyboard.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.1659
+    },
+    {
+      "agent_id": "character_consistency",
+      "task_id": "character_consistency_97ae7a5e",
+      "status": "success",
+      "summary": "Locked identity hashes for 2 characters (valid=True, unmapped=0).",
+      "outputs": {
+        "project_id": "demo_c_hybrid_reality",
+        "validation": {
+          "valid": true,
+          "character_count": 2,
+          "issues": []
+        },
+        "repaired_characters": [],
+        "unmapped_shot_references": [],
+        "locks": {
+          "hybrid": {
+            "name": "Hybrid",
+            "consistency_hash": "8b3c38f5015d",
+            "locked_palette_hex": [
+              "#2563EB",
+              "#F59E0B",
+              "#10B981",
+              "#1E293B",
+              "#F8FAFC"
+            ],
+            "proportions": {
+              "head_to_body": 0.18,
+              "shoulder_width": 0.34,
+              "eye_scale": 1.0
+            },
+            "proportion_tolerance_pct": 5.0,
+            "max_palette_delta_e": 3.0
+          },
+          "reality": {
+            "name": "Reality",
+            "consistency_hash": "c79709a86c08",
+            "locked_palette_hex": [
+              "#EC4899",
+              "#8B5CF6",
+              "#06B6D4",
+              "#0F172A",
+              "#F1F5F9"
+            ],
+            "proportions": {
+              "head_to_body": 0.18,
+              "shoulder_width": 0.34,
+              "eye_scale": 1.0
+            },
+            "proportion_tolerance_pct": 5.0,
+            "max_palette_delta_e": 3.0
+          }
+        }
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\continuity_lock.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0196
+    },
+    {
+      "agent_id": "resource_management",
+      "task_id": "resource_management_7c587d26",
+      "status": "success",
+      "summary": "Profiled host (8 cores, 861 MB avail RAM): max_workers=1.",
+      "outputs": {
+        "requested_tier": "preview",
+        "effective_concurrency": 1,
+        "system_snapshot": {
+          "cpu_cores": 8,
+          "total_ram_mb": 7987,
+          "available_ram_mb": 861,
+          "disk_free_gb": 9.68,
+          "recommended_tier": "standard",
+          "max_render_workers": 1,
+          "queue": []
+        }
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\resource_telemetry.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0128
+    },
+    {
+      "agent_id": "animation_2d",
+      "task_id": "animation_2d_c08deb14",
+      "status": "success",
+      "summary": "Generated 2D bezier keyframe tracks for 6 shots at 15 fps.",
+      "outputs": {
+        "track_count": 6,
+        "keyframes_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anim2d_keyframes.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anim2d_keyframes.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\anim2d_preview.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0215
+    },
+    {
+      "agent_id": "lip_sync",
+      "task_id": "lip_sync_d89d44dd",
+      "status": "success",
+      "summary": "Generated Preston Blair viseme cue sheets for 6 speaking shots at 15 fps.",
+      "outputs": {
+        "speaking_shot_count": 6,
+        "viseme_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\viseme_cues.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\viseme_cues.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0317
+    },
+    {
+      "agent_id": "animation_3d",
+      "task_id": "animation_3d_37bac01d",
+      "status": "success",
+      "summary": "Exported 3D USD/glTF scene graphs and Eevee animation specs (8 samples) for 6 shots.",
+      "outputs": {
+        "usda": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.usda",
+        "gltf": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.gltf",
+        "rig_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anim3d_rig_keyframes.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.usda",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.gltf",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anim3d_rig_keyframes.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0432
+    },
+    {
+      "agent_id": "motion_graphics",
+      "task_id": "motion_graphics_e42c9af2",
+      "status": "success",
+      "summary": "Prepared motion-graphics overlay package and title card SVG (854x480).",
+      "outputs": {
+        "templates_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\motion_graphics_templates.json",
+        "title_svg": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\title_card.svg"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\motion_graphics_templates.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\title_card.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0236
+    },
+    {
+      "agent_id": "cinematography",
+      "task_id": "cinematography_bb860928",
+      "status": "success",
+      "summary": "Framed 6 shots with focal lengths, camera moves, and lighting presets.",
+      "outputs": {
+        "shot_count": 6,
+        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\cinematography_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\cinematography_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0142
+    },
+    {
+      "agent_id": "voice_dialogue",
+      "task_id": "voice_dialogue_9adbb258",
+      "status": "success",
+      "summary": "Prepared 6 Edge-TTS dialogue lines and exported timed SRT subtitles.",
+      "outputs": {
+        "line_count": 6,
+        "srt_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\subtitles.srt"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\dialogue_script.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\subtitles.srt"
+      ],
+      "errors": [],
+      "duration_sec": 0.0197
+    },
+    {
+      "agent_id": "sound_design",
+      "task_id": "sound_design_ba08487f",
+      "status": "success",
+      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
+      "outputs": {
+        "cue_count": 12,
+        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\sound_mix_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\sound_mix_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0066
+    },
+    {
+      "agent_id": "music_scoring",
+      "task_id": "music_scoring_f6abc816",
+      "status": "success",
+      "summary": "Composed adaptive 96 BPM score map with 6 dialogue ducking windows.",
+      "outputs": {
+        "bpm": 96,
+        "duck_count": 6,
+        "score_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\music_score_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\music_score_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.013
+    },
+    {
+      "agent_id": "volumetric_simulation",
+      "task_id": "volumetric_simulation_1bbf290b",
+      "status": "success",
+      "summary": "Configured 3 Eevee-safe volumetric scatter domains.",
+      "outputs": {
+        "domain_count": 3,
+        "config_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\volumetric_sim_config.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\volumetric_sim_config.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0177
+    },
+    {
+      "agent_id": "vfx",
+      "task_id": "vfx_18fdea39",
+      "status": "success",
+      "summary": "Built VFX pass specs for 6 shots.",
+      "outputs": {
+        "shot_count": 6,
+        "vfx_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\vfx_shot_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\vfx_shot_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0168
+    },
+    {
+      "agent_id": "hybrid_reality",
+      "task_id": "hybrid_reality_c6cdcd66",
+      "status": "success",
+      "summary": "Solved hybrid-reality camera intrinsics and shadow-catcher planes for 6 shots.",
+      "outputs": {
+        "shot_count": 6,
+        "tracking_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\hybrid_reality_tracking.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\hybrid_reality_tracking.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0201
+    },
+    {
+      "agent_id": "sound_design",
+      "task_id": "sound_design_ba08487f",
+      "status": "success",
+      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
+      "outputs": {
+        "cue_count": 12,
+        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\sound_mix_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\sound_mix_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.016
+    },
+    {
+      "agent_id": "color_grading",
+      "task_id": "color_grading_f08275a1",
+      "status": "success",
+      "summary": "Generated neon_cyan_amber Rec.709 color grade and 3D .cube LUT.",
+      "outputs": {
+        "look_name": "neon_cyan_amber",
+        "cube_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\studio_look.cube"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\color_grade_spec.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\studio_look.cube"
+      ],
+      "errors": [],
+      "duration_sec": 0.0423
+    },
+    {
+      "agent_id": "video_editing",
+      "task_id": "video_editing_ca3bc5ab",
+      "status": "success",
+      "summary": "Edited 6-cut timeline (30.0s @ 15fps) with CMX 3600 EDL.",
+      "outputs": {
+        "cut_count": 6,
+        "total_duration_sec": 30.0,
+        "edl_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\timeline.edl"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\timeline_edl.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\timeline.edl"
+      ],
+      "errors": [],
+      "duration_sec": 0.0675
+    },
+    {
+      "agent_id": "quality_control",
+      "task_id": "quality_control_cfa01b0f",
+      "status": "success",
+      "summary": "QA audit completed: score=100.0/100, passed=True (4/4 checks).",
+      "outputs": {
+        "project_id": "demo_c_hybrid_reality",
+        "passed": true,
+        "overall_score": 100.0,
+        "checks": [
+          {
+            "check_name": "timeline_duration_alignment",
+            "passed": true,
+            "score": 100.0,
+            "details": "Scene total 30.00s vs target 30.00s.",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "character_continuity_lock",
+            "passed": true,
+            "score": 100.0,
+            "details": "Characters=2, issues=0",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "asset_file_integrity",
+            "passed": true,
+            "score": 100.0,
+            "details": "Verified 53 registered assets; missing=0.",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "hardware_ram_safety",
+            "passed": true,
+            "score": 100.0,
+            "details": "Tier=preview, concurrency=1, blender_samples=8.",
+            "remediation_agent": null,
+            "remediation_action": null
+          }
+        ],
+        "media_probe": {
+          "registered_assets": 53,
+          "scene_count": 3
+        },
+        "revision_count": 4,
+        "created_at": "2026-11-28T18:34:27.495985+00:00"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\qa_report.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0527
+    },
+    {
+      "agent_id": "creative_director",
+      "task_id": "creative_director_3815f6b6",
+      "status": "success",
+      "summary": "Planned hybrid_reality production (cel_in_3d_volumetric) with 21 agents and complexity 9/10.",
+      "outputs": {
+        "plan": {
+          "project_id": "demo_c_hybrid_reality",
+          "title": "Lanterns Across Two Worlds",
+          "detected_workflow": "hybrid_reality",
+          "visual_style": "cel_in_3d_volumetric",
+          "complexity_score": 9,
+          "selected_agents": [
+            "creative_director",
+            "storytelling",
+            "character_design",
+            "character_consistency",
+            "environment_design",
+            "storyboard",
+            "cinematography",
+            "hybrid_reality",
+            "motion_capture",
+            "vfx",
+            "compositing",
+            "particle_effects",
+            "sound_design",
+            "voice_dialogue",
+            "lip_sync",
+            "video_editing",
+            "color_grading",
+            "rendering",
+            "resource_management",
+            "quality_control",
+            "publishing_export"
+          ],
+          "selected_skills": [
+            "story-structuring",
+            "character-turnaround",
+            "visual-storyboard",
+            "ffmpeg-mastering"
+          ],
+          "selected_integrations": [
+            "ffmpeg",
+            "pillow",
+            "svg",
+            "edge_tts",
+            "opencv_mediapipe"
+          ],
+          "stages": [
+            {
+              "stage": "preproduction",
+              "agents": [
+                "creative_director",
+                "storytelling",
+                "character_design",
+                "character_consistency",
+                "environment_design",
+                "storyboard"
+              ]
+            },
+            {
+              "stage": "animation",
+              "agents": [
+                "hybrid_reality",
+                "motion_capture"
+              ]
+            },
+            {
+              "stage": "vfx_camera",
+              "agents": [
+                "cinematography",
+                "vfx",
+                "particle_effects"
+              ]
+            },
+            {
+              "stage": "post_audio",
+              "agents": [
+                "compositing",
+                "sound_design",
+                "voice_dialogue",
+                "lip_sync",
+                "video_editing",
+                "color_grading",
+                "rendering"
+              ]
+            },
+            {
+              "stage": "studio_ops",
+              "agents": [
+                "resource_management",
+                "quality_control",
+                "publishing_export"
+              ]
+            }
+          ],
+          "created_at": "2026-12-02T13:54:50.310278+00:00"
+        },
+        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\production_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\production_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0058
+    },
+    {
+      "agent_id": "storytelling",
+      "task_id": "storytelling_eb0c00b0",
+      "status": "success",
+      "summary": "Authored 3 scenes and 6 shots totaling 30.0s.",
+      "outputs": {
+        "scene_count": 3,
+        "shot_count": 6,
+        "script_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\script.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\script.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\script.md"
+      ],
+      "errors": [],
+      "duration_sec": 0.0102
+    },
+    {
+      "agent_id": "character_design",
+      "task_id": "character_design_8cdeb661",
+      "status": "success",
+      "summary": "Designed 2 character bibles with SVG turnaround sheets.",
+      "outputs": {
+        "characters": [
+          "hybrid",
+          "reality"
+        ],
+        "character_bibles_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\character_bibles.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\hybrid_turnaround.svg",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\reality_turnaround.svg",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\character_bibles.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0165
+    },
+    {
+      "agent_id": "environment_design",
+      "task_id": "environment_design_48f24be8",
+      "status": "success",
+      "summary": "Designed 3 environment color scripts and parallax layout SVG.",
+      "outputs": {
+        "environments": [
+          "luminous_workshop",
+          "kinetic_sky_corridor",
+          "golden_horizon_overlook"
+        ],
+        "spec_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\environment_specs.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\environment_specs.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\environment_layout.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0131
+    },
+    {
+      "agent_id": "storyboard",
+      "task_id": "storyboard_ac0cde2b",
+      "status": "success",
+      "summary": "Rendered 6-panel storyboard PNG (1248x660).",
+      "outputs": {
+        "storyboard_png": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\storyboard.png",
+        "storyboard_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\storyboard.json",
+        "panel_count": 6
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\storyboard.png",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\storyboard.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0861
+    },
+    {
+      "agent_id": "character_consistency",
+      "task_id": "character_consistency_97ae7a5e",
+      "status": "success",
+      "summary": "Locked identity hashes for 2 characters (valid=True, unmapped=0).",
+      "outputs": {
+        "project_id": "demo_c_hybrid_reality",
+        "validation": {
+          "valid": true,
+          "character_count": 2,
+          "issues": []
+        },
+        "repaired_characters": [],
+        "unmapped_shot_references": [],
+        "locks": {
+          "hybrid": {
+            "name": "Hybrid",
+            "consistency_hash": "8b3c38f5015d",
+            "locked_palette_hex": [
+              "#2563EB",
+              "#F59E0B",
+              "#10B981",
+              "#1E293B",
+              "#F8FAFC"
+            ],
+            "proportions": {
+              "head_to_body": 0.18,
+              "shoulder_width": 0.34,
+              "eye_scale": 1.0
+            },
+            "proportion_tolerance_pct": 5.0,
+            "max_palette_delta_e": 3.0
+          },
+          "reality": {
+            "name": "Reality",
+            "consistency_hash": "c79709a86c08",
+            "locked_palette_hex": [
+              "#EC4899",
+              "#8B5CF6",
+              "#06B6D4",
+              "#0F172A",
+              "#F1F5F9"
+            ],
+            "proportions": {
+              "head_to_body": 0.18,
+              "shoulder_width": 0.34,
+              "eye_scale": 1.0
+            },
+            "proportion_tolerance_pct": 5.0,
+            "max_palette_delta_e": 3.0
+          }
+        }
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\continuity_lock.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0088
+    },
+    {
+      "agent_id": "resource_management",
+      "task_id": "resource_management_7c587d26",
+      "status": "success",
+      "summary": "Profiled host (8 cores, 1002 MB avail RAM): max_workers=1.",
+      "outputs": {
+        "requested_tier": "preview",
+        "effective_concurrency": 1,
+        "system_snapshot": {
+          "cpu_cores": 8,
+          "total_ram_mb": 7987,
+          "available_ram_mb": 1002,
+          "disk_free_gb": 10.51,
+          "recommended_tier": "standard",
+          "max_render_workers": 1,
+          "queue": []
+        }
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\resource_telemetry.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0085
+    },
+    {
+      "agent_id": "animation_2d",
+      "task_id": "animation_2d_c08deb14",
+      "status": "success",
+      "summary": "Generated 2D bezier keyframe tracks for 6 shots at 15 fps.",
+      "outputs": {
+        "track_count": 6,
+        "keyframes_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anim2d_keyframes.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anim2d_keyframes.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\anim2d_preview.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0121
+    },
+    {
+      "agent_id": "lip_sync",
+      "task_id": "lip_sync_d89d44dd",
+      "status": "success",
+      "summary": "Generated Preston Blair viseme cue sheets for 6 speaking shots at 15 fps.",
+      "outputs": {
+        "speaking_shot_count": 6,
+        "viseme_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\viseme_cues.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\viseme_cues.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0223
+    },
+    {
+      "agent_id": "animation_3d",
+      "task_id": "animation_3d_37bac01d",
+      "status": "success",
+      "summary": "Exported 3D USD/glTF scene graphs and Eevee animation specs (8 samples) for 6 shots.",
+      "outputs": {
+        "usda": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.usda",
+        "gltf": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.gltf",
+        "rig_json": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anim3d_rig_keyframes.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.usda",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\demo_c_hybrid_reality.gltf",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\anim3d_rig_keyframes.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0162
+    },
+    {
+      "agent_id": "motion_graphics",
+      "task_id": "motion_graphics_e42c9af2",
+      "status": "success",
+      "summary": "Prepared motion-graphics overlay package and title card SVG (854x480).",
+      "outputs": {
+        "templates_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\motion_graphics_templates.json",
+        "title_svg": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\title_card.svg"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\motion_graphics_templates.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\title_card.svg"
+      ],
+      "errors": [],
+      "duration_sec": 0.0101
+    },
+    {
+      "agent_id": "cinematography",
+      "task_id": "cinematography_bb860928",
+      "status": "success",
+      "summary": "Framed 6 shots with focal lengths, camera moves, and lighting presets.",
+      "outputs": {
+        "shot_count": 6,
+        "plan_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\cinematography_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\cinematography_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0075
+    },
+    {
+      "agent_id": "voice_dialogue",
+      "task_id": "voice_dialogue_9adbb258",
+      "status": "success",
+      "summary": "Prepared 6 Edge-TTS dialogue lines and exported timed SRT subtitles.",
+      "outputs": {
+        "line_count": 6,
+        "srt_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\subtitles.srt"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\dialogue_script.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\subtitles.srt"
+      ],
+      "errors": [],
+      "duration_sec": 0.0093
+    },
+    {
+      "agent_id": "sound_design",
+      "task_id": "sound_design_ba08487f",
+      "status": "success",
+      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
+      "outputs": {
+        "cue_count": 12,
+        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\sound_mix_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\sound_mix_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0092
+    },
+    {
+      "agent_id": "music_scoring",
+      "task_id": "music_scoring_f6abc816",
+      "status": "success",
+      "summary": "Composed adaptive 96 BPM score map with 6 dialogue ducking windows.",
+      "outputs": {
+        "bpm": 96,
+        "duck_count": 6,
+        "score_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\music_score_plan.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\music_score_plan.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0049
+    },
+    {
+      "agent_id": "volumetric_simulation",
+      "task_id": "volumetric_simulation_1bbf290b",
+      "status": "success",
+      "summary": "Configured 3 Eevee-safe volumetric scatter domains.",
+      "outputs": {
+        "domain_count": 3,
+        "config_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\volumetric_sim_config.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\volumetric_sim_config.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0085
+    },
+    {
+      "agent_id": "vfx",
+      "task_id": "vfx_18fdea39",
+      "status": "success",
+      "summary": "Built VFX pass specs for 6 shots.",
+      "outputs": {
+        "shot_count": 6,
+        "vfx_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\vfx_shot_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\vfx_shot_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0046
+    },
+    {
+      "agent_id": "hybrid_reality",
+      "task_id": "hybrid_reality_c6cdcd66",
+      "status": "success",
+      "summary": "Solved hybrid-reality camera intrinsics and shadow-catcher planes for 6 shots.",
+      "outputs": {
+        "shot_count": 6,
+        "tracking_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\hybrid_reality_tracking.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\hybrid_reality_tracking.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0054
+    },
+    {
+      "agent_id": "sound_design",
+      "task_id": "sound_design_ba08487f",
+      "status": "success",
+      "summary": "Spotted 12 SFX/foley cues across 30.0s (-14 LUFS target).",
+      "outputs": {
+        "cue_count": 12,
+        "mix_sheet_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\sound_mix_sheet.json"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\sound_mix_sheet.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0041
+    },
+    {
+      "agent_id": "color_grading",
+      "task_id": "color_grading_f08275a1",
+      "status": "success",
+      "summary": "Generated neon_cyan_amber Rec.709 color grade and 3D .cube LUT.",
+      "outputs": {
+        "look_name": "neon_cyan_amber",
+        "cube_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\studio_look.cube"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\color_grade_spec.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\studio_look.cube"
+      ],
+      "errors": [],
+      "duration_sec": 0.0115
+    },
+    {
+      "agent_id": "video_editing",
+      "task_id": "video_editing_ca3bc5ab",
+      "status": "success",
+      "summary": "Edited 6-cut timeline (30.0s @ 15fps) with CMX 3600 EDL.",
+      "outputs": {
+        "cut_count": 6,
+        "total_duration_sec": 30.0,
+        "edl_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\timeline.edl"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\timeline_edl.json",
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\assets\\timeline.edl"
+      ],
+      "errors": [],
+      "duration_sec": 0.0096
+    },
+    {
+      "agent_id": "quality_control",
+      "task_id": "quality_control_cfa01b0f",
+      "status": "success",
+      "summary": "QA audit completed: score=100.0/100, passed=True (4/4 checks).",
+      "outputs": {
+        "project_id": "demo_c_hybrid_reality",
+        "passed": true,
+        "overall_score": 100.0,
+        "checks": [
+          {
+            "check_name": "timeline_duration_alignment",
+            "passed": true,
+            "score": 100.0,
+            "details": "Scene total 30.00s vs target 30.00s.",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "character_continuity_lock",
+            "passed": true,
+            "score": 100.0,
+            "details": "Characters=2, issues=0",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "asset_file_integrity",
+            "passed": true,
+            "score": 100.0,
+            "details": "Verified 53 registered assets; missing=0.",
+            "remediation_agent": null,
+            "remediation_action": null
+          },
+          {
+            "check_name": "hardware_ram_safety",
+            "passed": true,
+            "score": 100.0,
+            "details": "Tier=preview, concurrency=1, blender_samples=8.",
+            "remediation_agent": null,
+            "remediation_action": null
+          }
+        ],
+        "media_probe": {
+          "registered_assets": 53,
+          "scene_count": 3
+        },
+        "revision_count": 6,
+        "created_at": "2026-12-02T13:54:50.645341+00:00"
+      },
+      "produced_assets": [
+        "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\qa_report.json"
+      ],
+      "errors": [],
+      "duration_sec": 0.0132
     }
   ],
   "qa_reports": [
@@ -1908,9 +4020,510 @@
       },
       "revision_count": 0,
       "created_at": "2026-11-28T15:45:17.265032+00:00"
+    },
+    {
+      "project_id": "demo_c_hybrid_reality",
+      "passed": true,
+      "overall_score": 100.0,
+      "checks": [
+        {
+          "check_name": "timeline_duration_alignment",
+          "passed": true,
+          "score": 100.0,
+          "details": "Scene total 30.00s vs target 30.00s.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "character_continuity_lock",
+          "passed": true,
+          "score": 100.0,
+          "details": "Characters=2, issues=0",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "asset_file_integrity",
+          "passed": true,
+          "score": 100.0,
+          "details": "Verified 37 registered assets; missing=0.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "hardware_ram_safety",
+          "passed": true,
+          "score": 100.0,
+          "details": "Tier=preview, concurrency=1, blender_samples=8.",
+          "remediation_agent": null,
+          "remediation_action": null
+        }
+      ],
+      "media_probe": {
+        "registered_assets": 37,
+        "scene_count": 3
+      },
+      "revision_count": 2,
+      "created_at": "2026-11-28T17:56:00.133148+00:00"
+    },
+    {
+      "project_id": "demo_c_hybrid_reality",
+      "passed": true,
+      "overall_score": 99.93,
+      "checks": [
+        {
+          "check_name": "container_and_stream_integrity",
+          "passed": true,
+          "score": 100.0,
+          "details": "MP4 valid (854x480, codec=h264, size=3132469B)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "duration_and_fps_accuracy",
+          "passed": true,
+          "score": 100.0,
+          "details": "duration=30.00s (target=30.0), fps=15.00",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "brightness_and_exposure",
+          "passed": true,
+          "score": 100.0,
+          "details": "Mean luma=148.65 (allowed [18.0, 238.0])",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "contrast_dynamic_range",
+          "passed": true,
+          "score": 100.0,
+          "details": "Luma std-dev=75.07 (min=16.0)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "frame_sharpness",
+          "passed": true,
+          "score": 100.0,
+          "details": "Laplacian variance=421.47 (min=28.0)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "motion_continuity",
+          "passed": true,
+          "score": 100.0,
+          "details": "Mean frame-to-frame delta=4.500 (min=0.25)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "transition_detection",
+          "passed": true,
+          "score": 100.0,
+          "details": "Sampled 10 frame anchors; detected 2 shot transitions.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "character_palette_consistency",
+          "passed": true,
+          "score": 99.29,
+          "details": "CharacterBible palette presence=0.695 (min=0.5)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "audio_presence_and_levels",
+          "passed": true,
+          "score": 100.0,
+          "details": "RMS=-13.75 dBFS, non_silent_ratio=0.998",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "audio_clipping_and_av_sync",
+          "passed": true,
+          "score": 100.0,
+          "details": "clipped_ratio=0.00000, audio_dur=29.98s, video_dur=30.00s, drift=0.023s",
+          "remediation_agent": null,
+          "remediation_action": null
+        }
+      ],
+      "media_probe": {
+        "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\demo_c_hybrid_reality_final.mp4",
+        "exists": true,
+        "file_size": 3132469,
+        "duration": 30.0,
+        "width": 854,
+        "height": 480,
+        "fps": 15.0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_video": true,
+        "has_audio": true,
+        "probe_tool": "ffmpeg",
+        "total_frames": 450,
+        "fps_cap": 15.0,
+        "sampled_frames": 10,
+        "mean_brightness": 148.65,
+        "mean_contrast": 75.07,
+        "mean_sharpness": 421.47,
+        "mean_motion_delta": 4.5,
+        "max_motion_delta": 17.2,
+        "transitions_detected": 2,
+        "palette_match_ratio": 0.695,
+        "audio_metrics": {
+          "valid": true,
+          "duration_sec": 29.977,
+          "sample_rate": 22050,
+          "rms_db": -13.75,
+          "peak_amplitude": 0.8889,
+          "clipped_ratio": 0.0,
+          "non_silent_ratio": 0.998
+        }
+      },
+      "revision_count": 0,
+      "created_at": "2026-11-28T18:02:15.417556+00:00"
+    },
+    {
+      "project_id": "demo_c_hybrid_reality",
+      "passed": true,
+      "overall_score": 100.0,
+      "checks": [
+        {
+          "check_name": "timeline_duration_alignment",
+          "passed": true,
+          "score": 100.0,
+          "details": "Scene total 30.00s vs target 30.00s.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "character_continuity_lock",
+          "passed": true,
+          "score": 100.0,
+          "details": "Characters=2, issues=0",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "asset_file_integrity",
+          "passed": true,
+          "score": 100.0,
+          "details": "Verified 53 registered assets; missing=0.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "hardware_ram_safety",
+          "passed": true,
+          "score": 100.0,
+          "details": "Tier=preview, concurrency=1, blender_samples=8.",
+          "remediation_agent": null,
+          "remediation_action": null
+        }
+      ],
+      "media_probe": {
+        "registered_assets": 53,
+        "scene_count": 3
+      },
+      "revision_count": 4,
+      "created_at": "2026-11-28T18:34:27.495985+00:00"
+    },
+    {
+      "project_id": "demo_c_hybrid_reality",
+      "passed": true,
+      "overall_score": 100.0,
+      "checks": [
+        {
+          "check_name": "container_and_stream_integrity",
+          "passed": true,
+          "score": 100.0,
+          "details": "MP4 valid (854x480, codec=h264, size=3528856B)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "duration_and_fps_accuracy",
+          "passed": true,
+          "score": 100.0,
+          "details": "duration=30.00s (target=30.0), fps=15.00",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "brightness_and_exposure",
+          "passed": true,
+          "score": 100.0,
+          "details": "Mean luma=103.37 (allowed [18.0, 238.0])",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "contrast_dynamic_range",
+          "passed": true,
+          "score": 100.0,
+          "details": "Luma std-dev=81.59 (min=16.0)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "frame_sharpness",
+          "passed": true,
+          "score": 100.0,
+          "details": "Laplacian variance=601.59 (min=28.0)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "motion_continuity",
+          "passed": true,
+          "score": 100.0,
+          "details": "Mean frame-to-frame delta=4.227 (min=0.25)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "transition_detection",
+          "passed": true,
+          "score": 100.0,
+          "details": "Sampled 10 frame anchors; detected 0 shot transitions.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "character_palette_consistency",
+          "passed": true,
+          "score": 100.0,
+          "details": "CharacterBible palette presence=0.719 (min=0.5)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "audio_presence_and_levels",
+          "passed": true,
+          "score": 100.0,
+          "details": "RMS=-13.75 dBFS, non_silent_ratio=0.998",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "audio_clipping_and_av_sync",
+          "passed": true,
+          "score": 100.0,
+          "details": "clipped_ratio=0.00000, audio_dur=29.98s, video_dur=30.00s, drift=0.023s",
+          "remediation_agent": null,
+          "remediation_action": null
+        }
+      ],
+      "media_probe": {
+        "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\demo_c_hybrid_reality_final.mp4",
+        "exists": true,
+        "file_size": 3528856,
+        "duration": 30.0,
+        "width": 854,
+        "height": 480,
+        "fps": 15.0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_video": true,
+        "has_audio": true,
+        "probe_tool": "ffmpeg",
+        "total_frames": 450,
+        "fps_cap": 15.0,
+        "sampled_frames": 10,
+        "mean_brightness": 103.37,
+        "mean_contrast": 81.59,
+        "mean_sharpness": 601.59,
+        "mean_motion_delta": 4.227,
+        "max_motion_delta": 11.254,
+        "transitions_detected": 0,
+        "palette_match_ratio": 0.719,
+        "audio_metrics": {
+          "valid": true,
+          "duration_sec": 29.977,
+          "sample_rate": 22050,
+          "rms_db": -13.75,
+          "peak_amplitude": 0.8758,
+          "clipped_ratio": 0.0,
+          "non_silent_ratio": 0.998
+        }
+      },
+      "revision_count": 0,
+      "created_at": "2026-11-28T18:41:22.897104+00:00"
+    },
+    {
+      "project_id": "demo_c_hybrid_reality",
+      "passed": true,
+      "overall_score": 100.0,
+      "checks": [
+        {
+          "check_name": "timeline_duration_alignment",
+          "passed": true,
+          "score": 100.0,
+          "details": "Scene total 30.00s vs target 30.00s.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "character_continuity_lock",
+          "passed": true,
+          "score": 100.0,
+          "details": "Characters=2, issues=0",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "asset_file_integrity",
+          "passed": true,
+          "score": 100.0,
+          "details": "Verified 53 registered assets; missing=0.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "hardware_ram_safety",
+          "passed": true,
+          "score": 100.0,
+          "details": "Tier=preview, concurrency=1, blender_samples=8.",
+          "remediation_agent": null,
+          "remediation_action": null
+        }
+      ],
+      "media_probe": {
+        "registered_assets": 53,
+        "scene_count": 3
+      },
+      "revision_count": 6,
+      "created_at": "2026-12-02T13:54:50.645341+00:00"
+    },
+    {
+      "project_id": "demo_c_hybrid_reality",
+      "passed": true,
+      "overall_score": 100.0,
+      "checks": [
+        {
+          "check_name": "container_and_stream_integrity",
+          "passed": true,
+          "score": 100.0,
+          "details": "MP4 valid (854x480, codec=h264, size=3988885B)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "duration_and_fps_accuracy",
+          "passed": true,
+          "score": 100.0,
+          "details": "duration=30.00s (target=30.0), fps=15.00",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "brightness_and_exposure",
+          "passed": true,
+          "score": 100.0,
+          "details": "Mean luma=45.56 (allowed [18.0, 238.0])",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "contrast_dynamic_range",
+          "passed": true,
+          "score": 100.0,
+          "details": "Luma std-dev=52.32 (min=16.0)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "frame_sharpness",
+          "passed": true,
+          "score": 100.0,
+          "details": "Laplacian variance=675.09 (min=28.0)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "motion_continuity",
+          "passed": true,
+          "score": 100.0,
+          "details": "Mean frame-to-frame delta=2.759 (min=0.25)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "transition_detection",
+          "passed": true,
+          "score": 100.0,
+          "details": "Sampled 10 frame anchors; detected 0 shot transitions.",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "character_palette_consistency",
+          "passed": true,
+          "score": 100.0,
+          "details": "CharacterBible palette presence=0.810 (min=0.5)",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "audio_presence_and_levels",
+          "passed": true,
+          "score": 100.0,
+          "details": "RMS=-13.75 dBFS, non_silent_ratio=0.998",
+          "remediation_agent": null,
+          "remediation_action": null
+        },
+        {
+          "check_name": "audio_clipping_and_av_sync",
+          "passed": true,
+          "score": 100.0,
+          "details": "clipped_ratio=0.00000, audio_dur=29.98s, video_dur=30.00s, drift=0.023s",
+          "remediation_agent": null,
+          "remediation_action": null
+        }
+      ],
+      "media_probe": {
+        "path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\demo_c_hybrid_reality_final.mp4",
+        "exists": true,
+        "file_size": 3988885,
+        "duration": 30.0,
+        "width": 854,
+        "height": 480,
+        "fps": 15.0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_video": true,
+        "has_audio": true,
+        "probe_tool": "ffmpeg",
+        "total_frames": 450,
+        "fps_cap": 15.0,
+        "sampled_frames": 10,
+        "mean_brightness": 45.56,
+        "mean_contrast": 52.32,
+        "mean_sharpness": 675.09,
+        "mean_motion_delta": 2.759,
+        "max_motion_delta": 4.799,
+        "transitions_detected": 0,
+        "palette_match_ratio": 0.81,
+        "audio_metrics": {
+          "valid": true,
+          "duration_sec": 29.977,
+          "sample_rate": 22050,
+          "rms_db": -13.75,
+          "peak_amplitude": 0.8704,
+          "clipped_ratio": 0.0,
+          "non_silent_ratio": 0.998
+        }
+      },
+      "revision_count": 0,
+      "created_at": "2026-12-02T13:57:58.168228+00:00"
     }
   ],
   "final_video_path": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\projects\\demo_c_hybrid_reality\\demo_c_hybrid_reality_final.mp4",
   "status": "completed",
-  "updated_at": "2026-11-28T15:45:17.323152+00:00"
+  "updated_at": "2026-12-02T13:57:58.171753+00:00"
 }

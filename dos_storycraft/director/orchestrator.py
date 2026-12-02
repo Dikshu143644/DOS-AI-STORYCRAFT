@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import json
+import shutil
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence
 
 import cv2
 import numpy as np
@@ -39,6 +40,9 @@ from dos_storycraft.integrations import (
     build_cinematic_3d_vfx_script,
     build_hybrid_3d_backdrop_script,
 )
+from dos_storycraft.integrations.audio_adapter import write_srt_entries
+from dos_storycraft.integrations.image_gen_adapter import ImageGenerationAdapter
+from dos_storycraft.integrations.plate_motion import render_plate_cinema_frames
 from dos_storycraft.qa import QualityControlInspector
 from dos_storycraft.resources import ResourceManager
 from dos_storycraft.skills import SkillLibrary
@@ -61,8 +65,43 @@ class CentralProductionDirector:
         self.anim2d = Anim2DAdapter()
         self.web_motion = WebMotionAdapter()
         self.audio = AudioAdapter()
+        self.image_gen = ImageGenerationAdapter(self.workspace_dir)
         self.hybrid = HybridRealityCompositor(preset="cel_in_3d_volumetric")
         self.qa = QualityControlInspector()
+
+    def _activate_all_agents(
+        self,
+        state: ProjectState,
+        project_dir: Path,
+        max_workers: int,
+    ) -> List[AgentResult]:
+        """Ensure every specialist agent in the 32-agent organization is active for the project."""
+        already_ran = {r.agent_id for r in state.agent_results}
+        remaining = [aid for aid in self.agents.list_ids() if aid not in already_ran]
+        if not remaining:
+            state.stage_status["studio_wide_activation"] = "completed"
+            return []
+
+        GLOBAL_EVENT_BUS.emit(
+            "studio_wide_activation",
+            "creative_director",
+            f"Activating {len(remaining)} additional specialist agents (32/32 studio active).",
+        )
+
+        def _exec(aid: str) -> AgentResult:
+            agent = self.agents.get(aid)
+            ctx = ExecutionContext(workspace_dir=self.workspace_dir, output_dir=project_dir, state=state)
+            return agent.execute(ctx, task_id=f"studio_active_{aid}")
+
+        if max_workers > 1 and len(remaining) > 1:
+            with ThreadPoolExecutor(max_workers=min(max_workers, len(remaining))) as pool:
+                extra = list(pool.map(_exec, remaining))
+        else:
+            extra = [_exec(aid) for aid in remaining]
+
+        state.agent_results.extend(extra)
+        state.stage_status["studio_wide_activation"] = "completed"
+        return extra
 
     def build_plan(self, request: ProductionRequest) -> ProductionPlan:
         wf_type = request.workflow or classify_brief(request.brief)
@@ -138,30 +177,15 @@ class CentralProductionDirector:
         return "anim2d"
 
     def _render_audio_master(self, state: ProjectState, project_dir: Path, fps: int) -> tuple[Path, List[Dict[str, Any]]]:
+        from dos_storycraft.integrations.audio_adapter import _read_wav_mono, _write_wav_stereo
+
         audio_dir = project_dir / "audio"
         audio_dir.mkdir(parents=True, exist_ok=True)
         total_dur = max(1.0, sum(s.duration_sec for s in state.scenes))
         wf_type = state.plan.detected_workflow if state.plan else WorkflowType.CARTOON_2D
+        sr = 44100
 
-        # Dialogue / Narration stem
-        dialogue_lines = [
-            sh.dialogue.strip()
-            for sc in state.scenes
-            for sh in sc.shots
-            if sh.dialogue and sh.dialogue.strip()
-        ]
-        narration_text = " ".join(dialogue_lines) if dialogue_lines else state.request.brief
-        voice_wav = audio_dir / "voice_master.wav"
-        voice_info = self.audio.synthesize_speech(
-            text=narration_text,
-            output_path=voice_wav,
-            voice="en-US-AriaNeural",
-            duration_sec=min(total_dur * 0.85, max(2.0, total_dur - 1.0)),
-            allow_offline_fallback=True,
-        )
-        visemes = self.audio.extract_viseme_timeline(voice_wav, text=narration_text, fps=fps)
-
-        # Music bed
+        # Music bed tailored to workflow
         mood = state.scenes[0].mood if state.scenes else "emotional"
         if wf_type in (WorkflowType.SCIFI, WorkflowType.TECH_EXPLAINER, WorkflowType.GAME_CINEMATIC):
             music_mood = "scifi"
@@ -174,26 +198,107 @@ class CentralProductionDirector:
         music_wav = audio_dir / "music_bed.wav"
         self.audio.generate_music_bed(mood=music_mood, output_wav=music_wav, duration_sec=total_dur)
 
-        # SFX cues from shots
         tracks: List[Dict[str, Any]] = [
-            {"path": str(music_wav), "role": "music", "gain": 0.42, "start_sec": 0.0},
-            {"path": str(voice_wav), "role": "dialogue", "gain": 1.0, "start_sec": 0.4},
+            {"path": str(music_wav), "role": "music", "gain": 0.40, "start_sec": 0.0},
         ]
+
+        # Synthesize TIME-LOCKED per-scene voice-over stems & beat-locked SFX stems
+        voice_canvas = np.zeros((int(round(total_dur * sr)), 2), dtype=np.float32)
+        srt_entries: List[Dict[str, Any]] = []
+        voice_modes: List[str] = []
         cursor = 0.0
-        for idx, sc in enumerate(state.scenes):
+
+        for sc_idx, sc in enumerate(state.scenes):
+            sc_dur = max(0.8, float(sc.duration_sec))
+            lines = [sh.dialogue.strip() for sh in sc.shots if sh.dialogue and sh.dialogue.strip()]
+            scene_text = " ".join(lines) if lines else sc.title
+
+            # Pick character voice from bible if present
+            speaker_id = next((sh.speaker_id for sh in sc.shots if sh.speaker_id), None)
+            voice_name = (
+                state.characters[speaker_id].voice_profile
+                if speaker_id and speaker_id in state.characters
+                else ("en-US-AriaNeural" if sc_idx % 2 == 0 else "en-US-GuyNeural")
+            )
+
+            sc_voice_wav = audio_dir / f"voice_scene_{sc_idx + 1}.wav"
+            max_voice_win = max(1.0, sc_dur - 0.55)
+            vinfo = self.audio.synthesize_speech(
+                text=scene_text,
+                output_path=sc_voice_wav,
+                voice=voice_name,
+                rate="+0%",
+                duration_sec=min(max_voice_win, max(1.2, sc_dur * 0.82)),
+                allow_offline_fallback=True,
+            )
+            if float(vinfo.get("duration_sec", 0.0)) > max_voice_win and vinfo.get("mode") == "edge_tts":
+                vinfo = self.audio.synthesize_speech(
+                    text=scene_text,
+                    output_path=sc_voice_wav,
+                    voice=voice_name,
+                    rate="+22%",
+                    duration_sec=max_voice_win,
+                    allow_offline_fallback=True,
+                )
+            voice_modes.append(str(vinfo.get("mode", "tts")))
+
+            v_start = cursor + 0.28
+            tracks.append({"path": str(sc_voice_wav), "role": "dialogue", "gain": 1.15, "start_sec": v_start})
+
+            # Place stem into combined time-aligned voice canvas for accurate visemes + subtitles
+            if sc_voice_wav.exists():
+                mono_v, v_sr = _read_wav_mono(sc_voice_wav)
+                if v_sr != sr and len(mono_v) > 1:
+                    old_x = np.linspace(0.0, len(mono_v) - 1, len(mono_v), dtype=np.float32)
+                    new_n = int(round(len(mono_v) * (sr / v_sr)))
+                    mono_v = np.interp(np.linspace(0.0, len(mono_v) - 1, max(1, new_n)), old_x, mono_v).astype(np.float32)
+                max_len = min(len(mono_v), int(round(max_voice_win * sr)))
+                i0 = min(len(voice_canvas), int(round(v_start * sr)))
+                avail = min(max_len, len(voice_canvas) - i0)
+                if avail > 0:
+                    voice_canvas[i0 : i0 + avail, 0] += mono_v[:avail]
+                    voice_canvas[i0 : i0 + avail, 1] += mono_v[:avail]
+                actual_clip_dur = avail / sr
+                srt_entries.append({"start_sec": v_start, "end_sec": v_start + max(0.5, actual_clip_dur), "text": scene_text})
+
+            # Collect unique SFX cues across shots in this scene & lock to scene beat offsets
+            cues: List[str] = []
             for sh in sc.shots:
-                if sh.sfx_cues:
-                    cue = sh.sfx_cues[0]
-                    sfx_path = audio_dir / f"sfx_{sh.shot_id}.wav"
-                    self.audio.generate_sfx(cue=cue, output_wav=sfx_path, duration_sec=min(2.0, sh.duration_sec))
-                    tracks.append({"path": str(sfx_path), "role": "sfx", "gain": 0.48, "start_sec": cursor})
-                cursor += sh.duration_sec
+                for c in sh.sfx_cues:
+                    if c not in cues:
+                        cues.append(c)
+            if not cues:
+                cues = ["whoosh_riser", "magic_chime"]
+            offsets = [0.05, sc_dur * 0.42, sc_dur * 0.78]
+            for c_idx, cue in enumerate(cues[:3]):
+                sfx_path = audio_dir / f"sfx_{sc.scene_id}_{c_idx + 1}.wav"
+                sfx_dur = min(2.2, max(0.6, sc_dur * 0.35))
+                self.audio.generate_sfx(cue=cue, output_wav=sfx_path, duration_sec=sfx_dur)
+                tracks.append(
+                    {
+                        "path": str(sfx_path),
+                        "role": "sfx",
+                        "gain": 0.78,
+                        "pan": 0.35 if c_idx % 2 == 0 else 0.65,
+                        "start_sec": cursor + offsets[c_idx],
+                    }
+                )
+
+            cursor += sc_dur
+
+        voice_wav = audio_dir / "voice_master.wav"
+        _write_wav_stereo(voice_wav, voice_canvas, sample_rate=sr)
+        write_srt_entries(srt_entries, audio_dir / "voice_master.srt")
+        write_srt_entries(srt_entries, project_dir / "assets" / "subtitles.srt")
+
+        all_text = " ".join(e["text"] for e in srt_entries) or state.request.brief
+        visemes = self.audio.extract_viseme_timeline(voice_wav, text=all_text, fps=fps)
 
         master_wav = audio_dir / "master_audio.wav"
         self.audio.mix_tracks(tracks=tracks, output_wav=master_wav, duration_sec=total_dur, target_lufs=-14.0)
 
         acm = AssetContinuityManager(state, project_dir)
-        acm.register_asset("audio_voice", "Voice Narration", "sfx", voice_wav, tags=[voice_info.get("mode", "tts")])
+        acm.register_asset("audio_voice", "Time-Aligned Voice Narration", "sfx", voice_wav, tags=list(dict.fromkeys(voice_modes)))
         acm.register_asset("audio_music", "Music Score Bed", "music", music_wav)
         acm.register_asset("audio_master", "Master Mix (-14 LUFS)", "music", master_wav, dependencies=["audio_voice", "audio_music"])
         return master_wav, visemes
@@ -305,6 +410,77 @@ class CentralProductionDirector:
         )
         return sorted(upsampled_dir.glob("frame_*.png"))
 
+    def _resolve_scene_plates(
+        self,
+        state: ProjectState,
+        project_dir: Path,
+        progress_callback: Optional[Callable[[float, str, Optional[str]], None]] = None,
+    ) -> Dict[str, Path]:
+        """Resolve per-scene high-detail visual plates (explicit, Image Studio, demo plates, or generated PBR keyframe art)."""
+        plates: Dict[str, Path] = {}
+        req = state.request
+        wf_type = state.plan.detected_workflow if state.plan else WorkflowType.CARTOON_2D
+
+        if req.plate_paths:
+            for idx, sc in enumerate(state.scenes):
+                cand = Path(req.plate_paths[idx % len(req.plate_paths)])
+                if cand.exists():
+                    plates[sc.scene_id] = cand
+            return plates
+
+        if req.source_image_path and Path(req.source_image_path).exists():
+            src = Path(req.source_image_path)
+            for sc in state.scenes:
+                plates[sc.scene_id] = src
+            return plates
+
+        demo_plates_dir = self.workspace_dir / "demos" / state.project_id / "plates"
+        if demo_plates_dir.exists():
+            found = sorted(demo_plates_dir.glob("act_*.jpg")) + sorted(demo_plates_dir.glob("act_*.png"))
+            if found:
+                for idx, sc in enumerate(state.scenes):
+                    plates[sc.scene_id] = found[idx % len(found)]
+                return plates
+
+        # Auto-generate crisp PBR atmospheric plates for 3D Cinema / Hybrid / Studio non-draft projects
+        cinema_wfs = {
+            WorkflowType.STORY_3D,
+            WorkflowType.CINEMATIC_FILM,
+            WorkflowType.GAME_CINEMATIC,
+            WorkflowType.FANTASY,
+            WorkflowType.SCIFI,
+            WorkflowType.HYBRID_REALITY,
+        }
+        if wf_type in cinema_wfs or (req.quality_tier != QualityTier.DRAFT and wf_type != WorkflowType.CARTOON_2D):
+            plates_dir = project_dir / "plates"
+            plates_dir.mkdir(parents=True, exist_ok=True)
+            style_map = {
+                WorkflowType.HYBRID_REALITY: "hybrid_reality",
+                WorkflowType.SCIFI: "editorial_glass",
+                WorkflowType.FANTASY: "cinematic_film",
+                WorkflowType.CARTOON_2D: "storybook_2d",
+                WorkflowType.ANIME: "storybook_2d",
+            }
+            gen_style = style_map.get(wf_type, "cinematic_film")
+            for idx, sc in enumerate(state.scenes):
+                if progress_callback:
+                    progress_callback(0.28 + 0.05 * idx, f"Generating Act {idx + 1} keyframe art...", str(plates.get("scene_1", "")) or None)
+                act_prompt = f"{req.title} — {sc.title}: {sc.environment.replace('_', ' ')}. {req.brief[:140]}"
+                meta = self.image_gen.generate(
+                    prompt=act_prompt,
+                    style=gen_style,
+                    aspect_ratio="16:9",
+                    seed=100 + idx * 37 + (abs(hash(req.project_id)) % 900),
+                )
+                src_img = Path(meta["image_path"])
+                if src_img.exists():
+                    dst = plates_dir / f"act_{idx + 1}.jpg"
+                    shutil.copy2(src_img, dst)
+                    plates[sc.scene_id] = dst
+                    if idx == 0 and progress_callback:
+                        progress_callback(0.35, "Generated Act I hero keyframe art", str(dst))
+        return plates
+
     def _render_shot_video(
         self,
         state: ProjectState,
@@ -316,6 +492,7 @@ class CentralProductionDirector:
         preset_cfg: Any,
         blender_samples_override: Optional[int] = None,
         prerendered_3d_frames: Optional[Sequence[Path]] = None,
+        scene_plate: Optional[Path] = None,
     ) -> Path:
         wf_type = state.plan.detected_workflow if state.plan else WorkflowType.CARTOON_2D
         mode = self._select_render_mode(wf_type, shot)
@@ -326,6 +503,50 @@ class CentralProductionDirector:
 
         char_dicts = [c.model_dump() for c in state.characters.values()]
         palette = char_dicts[0]["palette_hex"] if char_dicts else ["#0F172A", "#1E3A5F", "#38BDF8", "#F59E0B", "#E2E8F0"]
+
+        if scene_plate and scene_plate.exists():
+            hud_frames: Optional[List[Path]] = None
+            if mode == "hybrid_reality":
+                hud_dir = shot_dir / "layer_hud"
+                hud_res = self.web_motion.render_motion_frames(
+                    output_dir=hud_dir,
+                    template="hud_overlay",
+                    title="HYBRID REALITY",
+                    subtitle=scene.title,
+                    width=preset_cfg.width,
+                    height=preset_cfg.height,
+                    fps=min(6, preset_cfg.fps),
+                    duration_sec=shot.duration_sec,
+                    palette=["#090B14", "#5AC8FA", "#F59E0B", "#FAF7F2"],
+                    transparent=True,
+                )
+                raw_hud = [Path(p) for p in hud_res.get("frames", [])]
+                if raw_hud:
+                    total_target = max(1, int(round(shot.duration_sec * preset_cfg.fps)))
+                    hud_frames = [raw_hud[min(len(raw_hud) - 1, int(i * len(raw_hud) / total_target))] for i in range(total_target)]
+
+            render_plate_cinema_frames(
+                plate_path=scene_plate,
+                output_dir=frames_dir,
+                width=preset_cfg.width,
+                height=preset_cfg.height,
+                fps=preset_cfg.fps,
+                duration_sec=shot.duration_sec,
+                camera_move=shot.camera_move,
+                mood=scene.mood,
+                subtitle_text=shot.dialogue,
+                overlay_frames=hud_frames,
+                seed=42 + shot_idx * 17,
+            )
+            shot.render_engine = f"{'dos_hybrid_plate' if mode == 'hybrid_reality' else 'cinema_plate'}:{scene_plate.stem}"
+            self.ffmpeg.frames_to_mp4(
+                frames_dir=frames_dir,
+                pattern="frame_%05d.png",
+                output_mp4=shot_mp4,
+                fps=preset_cfg.fps,
+                crf=preset_cfg.crf,
+            )
+            return shot_mp4
 
         if mode == "threejs_3d_cinema":
             # Choose distinct continuous 3D narrative chapter per scene (no repeated 3-4s frames!)
@@ -573,11 +794,17 @@ class CentralProductionDirector:
         request: ProductionRequest,
         max_qa_revisions: int = 2,
         render_media: bool = True,
+        progress_callback: Optional[Callable[[float, str, Optional[str]], None]] = None,
     ) -> ProjectState:
         """Execute the full autonomous production pipeline from creative brief to QA-verified MP4."""
         t0 = time.perf_counter()
         state = self.store.create_or_load(request)
         project_dir = self.store.project_dir(request.project_id)
+
+        def _notify(pct: float, msg: str, preview_path: Optional[str] = None) -> None:
+            self.resources.update_job(request.project_id, "running", pct, msg)
+            if progress_callback:
+                progress_callback(pct, msg, preview_path)
 
         GLOBAL_EVENT_BUS.emit("production_started", "creative_director", f"Starting production: {request.title}")
         plan = self.build_plan(request)
@@ -587,7 +814,8 @@ class CentralProductionDirector:
 
         preset_cfg = self.resources.get_preset(request.quality_tier)
         max_workers = self.resources.effective_concurrency(request.quality_tier)
-        render_job = self.resources.enqueue(request.project_id, request.title)
+        self.resources.enqueue(request.project_id, request.title)
+        _notify(0.08, "Planned production DAG & initialized pipeline")
 
         # Execute preproduction, animation specs, audio specs, and editorial stages via DAG order
         completed_stages: set[str] = set()
@@ -609,35 +837,46 @@ class CentralProductionDirector:
                     completed_stages.add(st["stage_id"])
                 break
 
+        if request.activate_all_agents:
+            _notify(0.20, "Activating all 32 studio specialist agents...")
+            self._activate_all_agents(state, project_dir, max_workers=max_workers)
+            self.store.save(state)
+
+        sb_preview = project_dir / "assets" / "storyboard.png"
+        _notify(0.25, "All 32 agents active • storyboard ready", str(sb_preview) if sb_preview.exists() else None)
+
         if render_media:
-            self.resources.update_job(request.project_id, "rendering_audio", 0.25, "Synthesizing voice, SFX & music")
+            _notify(0.28, "Resolving visual keyframe plates...")
+            scene_plates = self._resolve_scene_plates(state, project_dir, progress_callback=progress_callback)
+
+            _notify(0.42, "Synthesizing time-locked voice-over, beat-locked SFX & music...")
             master_wav, visemes = self._render_audio_master(state, project_dir, fps=preset_cfg.fps)
 
-            self.resources.update_job(request.project_id, "rendering_video", 0.55, "Rendering shots")
+            _notify(0.55, "Rendering cinematic motion shots...")
             wf_type = state.plan.detected_workflow if state.plan else WorkflowType.CARTOON_2D
-            batch_3d_frames: List[Path] = []
-            # Skip slow Blender CPU/iGPU batch for Three.js PBR Cinema (already rendered natively in WebGL)
-            if wf_type == WorkflowType.HYBRID_REALITY and self.blender.probe().available and False:
-                batch_3d_frames = []
 
             shot_mp4s: List[Path] = []
             shot_counter = 0
-            # For continuous Three.js 3D Cinema & Hybrid Reality, render ONE continuous shot per scene (3x 10s evolving chapters instead of 6 short cuts)
-            if wf_type in {
+            # Render 1 continuous chapter per scene when using continuous cinema / hybrid workflows OR custom image/plate mode
+            use_continuous_chapters = bool(scene_plates) or wf_type in {
                 WorkflowType.STORY_3D,
                 WorkflowType.CINEMATIC_FILM,
                 WorkflowType.GAME_CINEMATIC,
                 WorkflowType.FANTASY,
                 WorkflowType.SCIFI,
                 WorkflowType.HYBRID_REALITY,
-            }:
-                for sc in state.scenes:
+            }
+            if use_continuous_chapters:
+                total_sc = max(1, len(state.scenes))
+                for sc_i, sc in enumerate(state.scenes):
                     shot_counter += 1
+                    _notify(0.55 + 0.22 * (sc_i / total_sc), f"Rendering Act {sc_i + 1}/{total_sc}: {sc.title}...")
+                    sc_dialogue = " ".join(s.dialogue.strip() for s in sc.shots if s.dialogue and s.dialogue.strip()) or None
                     merged_shot = sc.shots[0].model_copy(
                         update={
                             "shot_id": f"{sc.scene_id}_continuous",
                             "duration_sec": sc.duration_sec,
-                            "dialogue": next((s.dialogue for s in sc.shots if s.dialogue), None),
+                            "dialogue": sc_dialogue,
                         }
                     )
                     mp4 = self._render_shot_video(
@@ -648,6 +887,7 @@ class CentralProductionDirector:
                         project_dir=project_dir,
                         visemes=visemes,
                         preset_cfg=preset_cfg,
+                        scene_plate=scene_plates.get(sc.scene_id),
                     )
                     if sc.shots:
                         sc.shots[0].render_engine = merged_shot.render_engine
@@ -668,7 +908,7 @@ class CentralProductionDirector:
                         )
                         shot_mp4s.append(mp4)
 
-            self.resources.update_job(request.project_id, "compositing_master", 0.80, "Grading & muxing final master")
+            _notify(0.80, "Color grading & muxing time-aligned audio master...")
             final_mp4 = self._assemble_and_grade(state, shot_mp4s, master_wav, project_dir)
             state.final_video_path = str(final_mp4)
 

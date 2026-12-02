@@ -13,7 +13,7 @@
       ],
       "camera_move": "push_in",
       "duration_sec": 4.68,
-      "caption": "Nova steps forward: Create a 30-second cinematic 3D animat"
+      "caption": "Long after midnight, a floating starlight orb awakens abov"
     },
     {
       "shot_id": "scene_1_shot_2",
@@ -26,7 +26,7 @@
       ],
       "camera_move": "pan",
       "duration_sec": 4.32,
-      "caption": "That changed everything."
+      "caption": "Its warm glow whispers of a hidden sanctuary beyond the fo"
     },
     {
       "shot_id": "scene_2_shot_1",
@@ -39,7 +39,7 @@
       ],
       "camera_move": "orbit",
       "duration_sec": 6.24,
-      "caption": "[Act II — Turning Point & Action] Wide/medium action: Crea"
+      "caption": "Before the ancient mossy stone gate, golden runes flare to"
     },
     {
       "shot_id": "scene_2_shot_2",
@@ -52,7 +52,7 @@
       ],
       "camera_move": "pan",
       "duration_sec": 5.76,
-      "caption": "Ready for the next step!"
+      "caption": "Stone grinds against stone as sunlit wonder pours into the"
     },
     {
       "shot_id": "scene_3_shot_1",
@@ -65,7 +65,7 @@
       ],
       "camera_move": "crane_up",
       "duration_sec": 4.68,
-      "caption": "[Act III — Climax & Resolution] Wide/medium action: Create"
+      "caption": "Three luminous glass worlds converge into a single creativ"
     },
     {
       "shot_id": "scene_3_shot_2",
@@ -78,7 +78,7 @@
       ],
       "camera_move": "push_in",
       "duration_sec": 4.32,
-      "caption": "That changed everything."
+      "caption": "Welcome to DOS AI StoryCraft, where every vision comes ali"
     }
   ]
 }

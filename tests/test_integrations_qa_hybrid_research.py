@@ -104,3 +104,19 @@ def test_dashboard_api_endpoints() -> None:
     proj_res = client.get("/api/projects")
     assert proj_res.status_code == 200
     assert "projects" in proj_res.json()
+    act_res = client.post("/api/agents/activate-all")
+    assert act_res.status_code == 200
+    assert act_res.json()["active_count"] >= 32
+    agent_run = client.post("/api/agents/creative_director/run")
+    assert agent_run.status_code == 200
+    assert agent_run.json()["status"] == "success"
+    probe_res = client.post("/api/integrations/probe")
+    assert probe_res.status_code == 200
+    assert "ffmpeg" in probe_res.json()["integrations"]
+    img_res = client.post(
+        "/api/generate-image",
+        json={"prompt": "Ancient stone temple gate with sunbeams", "style": "cinematic_film", "aspect_ratio": "16:9"},
+    )
+    assert img_res.status_code == 200
+    assert img_res.json()["image_url"].startswith("/generated-images/")
+    assert Path(img_res.json()["image_path"]).exists()

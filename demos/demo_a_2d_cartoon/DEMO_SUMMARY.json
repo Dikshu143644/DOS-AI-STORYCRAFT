@@ -5,25 +5,40 @@
   "video": "C:\\Users\\omkar\\Downloads\\DOS AI STORYCRAFT\\demos\\demo_a_2d_cartoon\\demo_a_2d_cartoon_30s.mp4",
   "duration_sec": 30.0,
   "qa_passed": true,
-  "qa_score": 100.0,
+  "qa_score": 99.25,
   "agents_used": [
     "animation_2d",
+    "animation_3d",
+    "anime",
+    "cartoon",
     "character_consistency",
     "character_design",
     "cinematography",
     "color_grading",
+    "compositing",
     "creative_director",
     "environment_design",
+    "explainer_video",
+    "hybrid_reality",
     "lip_sync",
+    "motion_capture",
+    "motion_graphics",
     "music_scoring",
+    "particle_effects",
+    "procedural_graphics",
+    "publishing_export",
     "quality_control",
+    "rendering",
+    "research_innovation",
     "resource_management",
+    "software_integration",
     "sound_design",
     "storyboard",
     "storytelling",
     "vfx",
     "video_editing",
-    "voice_dialogue"
+    "voice_dialogue",
+    "volumetric_simulation"
   ],
   "integrations_used": [
     "ffmpeg",
@@ -32,6 +47,9 @@
     "edge_tts"
   ],
   "render_engines_used": [
-    "anim2d:cartoon"
+    "anim2d",
+    "cinema_plate:act_1",
+    "cinema_plate:act_2",
+    "cinema_plate:act_3"
   ]
 }

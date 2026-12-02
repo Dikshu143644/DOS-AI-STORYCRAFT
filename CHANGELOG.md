@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [0.6.0] - 2026-12-02
+### Upgraded — Editorial Atelier UI, Image Lab, Time-Locked Audio & Feature-Grade Plates
+- **Apple Editorial Film Atelier UI (`dos_storycraft/dashboard/`):** Replaced neon dark aesthetic with a custom warm travertine architectural studio backdrop (`studio_wallpaper.jpg`), crisp ivory Apple Liquid Glass cards, tactile ink buttons, interactive **Image Lab** (`POST /api/generate-image` + `"Animate into Video →"`), non-blocking **Async Video Studio** (`POST /api/produce/start` + `/api/jobs/{id}` with live keyframe preview), interactive **32/32 Specialist Agent Runner** (`POST /api/agents/{id}/run`), interactive **Workflows**, live **Re-Probe Engines**, and live **Hybrid Reality Benchmark**.
+- **Eliminated Blocky 3D Primitives:** Generated bespoke Ghibli/UE5 Act I–III story plates + `render_plate_cinema_frames` 2.5D sub-pixel camera parallax compositor (`plate_motion.py`) and atmospheric `ImageGenerationAdapter` (`image_gen_adapter.py`).
+- **Time-Locked Per-Act Voice & SFX Sync (`orchestrator.py`, `audio_adapter.py`, `preproduction.py`):** Synthesizes per-scene Edge-TTS neural voice stems placed cleanly at each act's exact start timestamp with sentence-matched captions (`subtitles.srt`), beat-locked entrance/action/climax SFX (`clockwork`, `stone_gate_rumble`, `magic_chime`, `whoosh_riser`, `boom_impact`), and `-14 LUFS` sidechain music ducking.
+- **Full 32/32 Agent Activation:** Added `activate_all_agents=True` studio-wide activation pass and interactive UI controls so every specialist agent contributes telemetry and artifacts.
+- **Verified Demos & Tests:** Demo A (**99.25**), Demo B (**100.0**), Demo C (**100.0**), Playwright Chromium E2E (`0` errors), and `pytest -v` (**12/12 passed**).
+
 ## [0.5.0] - 2026-11-28
 ### Added — Apple iOS / visionOS Spatial Glassmorphism SaaS Web App
 - **Spatial Glassmorphism Bento SaaS UI (`dos_storycraft/dashboard/static/`):** Redesigned DOS Studio OS in Apple iOS / visionOS style with floating translucent navigation dock (`backdrop-filter: blur(32px) saturate(190%)`), 12-column Bento Grid layout, Apple-style pill buttons, segmented Quality Tier selector, interactive duration slider, searchable 32-agent/28-skill/20-workflow/13-adapter views, Demo Showcase cards with generated poster art, and Project Inspector modal.

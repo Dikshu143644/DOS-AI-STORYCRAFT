@@ -111,6 +111,22 @@ def _format_srt_ts(seconds: float) -> str:
     return f"{hrs:02d}:{mins:02d}:{secs:02d},{rem:03d}"
 
 
+def write_srt_entries(entries: Sequence[Dict[str, Any]], srt_path: Path | str) -> Path:
+    """Write pre-timed SRT caption entries [{start_sec, end_sec, text}, ...]."""
+    out = Path(srt_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    lines: List[str] = []
+    for idx, item in enumerate(entries, start=1):
+        txt = str(item.get("text", "")).strip()
+        if not txt:
+            continue
+        t0 = max(0.0, float(item.get("start_sec", 0.0)))
+        t1 = max(t0 + 0.25, float(item.get("end_sec", t0 + 2.0)))
+        lines.append(f"{idx}\n{_format_srt_ts(t0)} --> {_format_srt_ts(t1)}\n{txt}\n")
+    out.write_text("\n".join(lines), encoding="utf-8")
+    return out
+
+
 def _write_srt_from_text(text: str, duration_sec: float, srt_path: Path) -> Path:
     words = [w for w in text.strip().split() if w]
     srt_path.parent.mkdir(parents=True, exist_ok=True)
@@ -248,6 +264,32 @@ def generate_sfx(
         sub = np.sin(phase) * bell * 0.45
         left = (swept * bell * 0.65 + sub)
         right = (np.roll(swept, 220) * bell * 0.65 + sub)
+    elif "clock" in key or "gear" in key or "tick" in key:
+        left = np.zeros(n, dtype=np.float32)
+        right = np.zeros(n, dtype=np.float32)
+        tick_step = 0.25
+        for k in range(max(1, int(dur / tick_step))):
+            pos = int(k * tick_step * sample_rate)
+            seg_len = min(n - pos, int(0.08 * sample_rate))
+            if seg_len <= 8:
+                continue
+            dt = np.arange(seg_len, dtype=np.float32) / sample_rate
+            f_click = 1850.0 if k % 2 == 0 else 1420.0
+            tick = np.exp(-dt * 75.0) * (np.sin(2.0 * np.pi * f_click * dt) + 0.4 * np.sin(2.0 * np.pi * 420.0 * dt))
+            pan = 0.35 if k % 2 == 0 else 0.65
+            left[pos : pos + seg_len] += tick * (1.0 - pan) * 0.9
+            right[pos : pos + seg_len] += tick * pan * 0.9
+        brass = np.sin(2.0 * np.pi * 110.0 * t) * 0.14
+        left += brass
+        right += brass
+    elif "stone" in key or "gate" in key or "rumble" in key:
+        freq = 86.0 * np.exp(-t * 1.4) + 34.0
+        phase = 2.0 * np.pi * np.cumsum(freq) / sample_rate
+        env = np.minimum(1.0, t / 0.12) * np.minimum(1.0, (dur - t) / 0.25)
+        grind = _butter_lowpass_1pole(rng.normal(0.0, 1.0, n).astype(np.float32), 420.0, sample_rate)
+        scrape = _butter_lowpass_1pole(rng.normal(0.0, 1.0, n).astype(np.float32), 1600.0, sample_rate) * 0.25
+        left = (np.sin(phase) * 0.65 + grind * 0.55 + scrape) * env
+        right = (np.sin(phase) * 0.65 + np.roll(grind, 440) * 0.55 + np.roll(scrape, 220)) * env
     elif "boom" in key or "impact" in key or "thunder" in key:
         freq = 120.0 * np.exp(-t * 4.5) + 36.0
         phase = 2.0 * np.pi * np.cumsum(freq) / sample_rate
@@ -255,13 +297,19 @@ def generate_sfx(
         rumble = _butter_lowpass_1pole(rng.normal(0.0, 1.0, n).astype(np.float32), 240.0, sample_rate) * env * 0.6
         left = np.sin(phase) * env * 0.8 + rumble
         right = np.sin(phase) * env * 0.8 + np.roll(rumble, 320)
+    elif "ambience" in key or "room" in key:
+        air = _butter_lowpass_1pole(rng.normal(0.0, 1.0, n).astype(np.float32), 550.0, sample_rate)
+        env = np.minimum(1.0, t / 0.3) * np.minimum(1.0, (dur - t) / 0.3)
+        drone = np.sin(2.0 * np.pi * 110.0 * t) * 0.18 + np.sin(2.0 * np.pi * 164.81 * t) * 0.12
+        left = (air * 0.35 + drone) * env
+        right = (np.roll(air, 512) * 0.35 + drone) * env
     else:
-        # Subtle atmospheric swell / footstep or UI blip
-        env = np.exp(-t * 4.0) * np.minimum(1.0, t / 0.02)
-        sig = 0.5 * np.sin(2.0 * np.pi * 220.0 * t) + 0.25 * np.sin(2.0 * np.pi * 330.0 * t)
-        noise = _butter_lowpass_1pole(rng.normal(0.0, 1.0, n).astype(np.float32), 700.0, sample_rate) * 0.25
+        # Crisp cinematic accent / resonance swell
+        env = np.exp(-t * 3.5) * np.minimum(1.0, t / 0.02)
+        sig = 0.5 * np.sin(2.0 * np.pi * 246.94 * t) + 0.3 * np.sin(2.0 * np.pi * 493.88 * t)
+        noise = _butter_lowpass_1pole(rng.normal(0.0, 1.0, n).astype(np.float32), 850.0, sample_rate) * 0.25
         left = (sig + noise) * env
-        right = np.roll(left, 160)
+        right = np.roll(left, 180)
 
     stereo = _soft_limit_and_normalize(np.stack([left, right], axis=1), target_lufs=-16.0)
     return _write_wav_stereo(out, stereo, sample_rate=sample_rate)

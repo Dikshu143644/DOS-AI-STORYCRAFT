@@ -83,6 +83,9 @@ class ProductionRequest(BaseModel):
     visual_style: Optional[str] = None
     aspect_ratio: str = "16:9"
     export_formats: List[str] = Field(default_factory=lambda: ["mp4"])
+    activate_all_agents: bool = True
+    source_image_path: Optional[str] = None
+    plate_paths: List[str] = Field(default_factory=list)
     metadata: Dict[str, Any] = Field(default_factory=dict)
 
 

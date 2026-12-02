@@ -1,0 +1,52 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "DOS AI STORYCRAFT AssetContinuityManager"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "demo_a_2d_cartoon",
+      "nodes": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Char_pip",
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Char_narrator",
+      "translation": [
+        2.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "MainCamera",
+      "translation": [
+        0.0,
+        -6.5,
+        1.8
+      ]
+    },
+    {
+      "name": "KeyLight_Sun",
+      "translation": [
+        4.0,
+        -3.0,
+        6.0
+      ]
+    }
+  ]
+}

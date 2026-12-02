@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#0B1120"/>
+  <text x="48" y="64" font-size="24" font-family="sans-serif" font-weight="bold" fill="#F8FAFC">Lanterns Across Two Worlds — Concept Flow</text>
+  <rect x="48" y="130" width="240" height="140" rx="14" fill="#1D4ED8"/><text x="72" y="205" font-size="16" font-family="sans-serif" fill="#FFFFFF">1. Problem Hook</text>
+  <rect x="360" y="130" width="240" height="140" rx="14" fill="#0F766E"/><text x="384" y="205" font-size="16" font-family="sans-serif" fill="#FFFFFF">2. Core Mechanism</text>
+  <rect x="672" y="130" width="240" height="140" rx="14" fill="#7C3AED"/><text x="696" y="205" font-size="16" font-family="sans-serif" fill="#FFFFFF">3. Visual Proof</text>
+  <line x1="288" y1="200" x2="360" y2="200" stroke="#38BDF8" stroke-width="4"/>
+  <line x1="600" y1="200" x2="672" y2="200" stroke="#38BDF8" stroke-width="4"/>
+</svg>

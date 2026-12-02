@@ -1,15 +1,11 @@
 1
-00:00:00,050 --> 00:00:04,630
-Pip steps forward: Create a 30-second 2D cartoon story about Pip, a cheerful origami fox who discov.
+00:00:00,280 --> 00:00:08,152
+In a quiet lantern-lit workshop, Pip traces the blueprints of a slumbering sky. Every golden gear holds a memory waiting to turn again.
 
 2
-00:00:04,730 --> 00:00:05,990
-That changed everything.
+00:00:09,280 --> 00:00:19,624
+Across the mossy bridge, the giant bronze moon awakens under starlight. Step by step, ancient brass gears align across the midnight horizon.
 
 3
-00:00:15,290 --> 00:00:17,390
-Ready for the next step!
-
-4
-00:00:25,730 --> 00:00:26,990
-That changed everything.
+00:00:21,280 --> 00:00:28,792
+Dawn breaks in molten amber, and the whole valley sings in golden harmony. A gentle spark is all it takes to set a universe in motion.

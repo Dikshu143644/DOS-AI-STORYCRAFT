@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="220" viewBox="0 0 800 220">
+  <rect width="800" height="220" fill="#0F172A"/>
+  <path d="M 80 150 Q 400 40 720 150" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6,6"/>
+  <circle cx="80" cy="150" r="14" fill="#F59E0B"/><circle cx="400" cy="95" r="16" fill="#10B981"/><circle cx="720" cy="150" r="14" fill="#EC4899"/>
+  <text x="24" y="34" font-size="16" font-family="sans-serif" fill="#F8FAFC">2D Motion Arc Preview</text>
+</svg>

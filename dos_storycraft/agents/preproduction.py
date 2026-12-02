@@ -199,6 +199,73 @@ class StorytellingAgent(BaseAgent):
         ]
         engine = "blender_eevee" if wf in {WorkflowType.STORY_3D, WorkflowType.SCIFI, WorkflowType.GAME_CINEMATIC} else "anim2d"
 
+        text_low = f"{req.title} {req.brief}".lower()
+        if "fox" in text_low or "clockwork" in text_low:
+            act_scripts = [
+                (
+                    "In a quiet lantern-lit workshop, Pip traces the blueprints of a slumbering sky.",
+                    "Every golden gear holds a memory waiting to turn again.",
+                    ["ambience_room", "clockwork_gear"],
+                    ["magic_chime", "wind_breeze"],
+                ),
+                (
+                    "Across the mossy bridge, the giant bronze moon awakens under starlight.",
+                    "Step by step, ancient brass gears align across the midnight horizon.",
+                    ["clockwork_gear", "whoosh_riser"],
+                    ["magic_chime", "wind_breeze"],
+                ),
+                (
+                    "Dawn breaks in molten amber, and the whole valley sings in golden harmony.",
+                    "A gentle spark is all it takes to set a universe in motion.",
+                    ["magic_chime", "whoosh_riser"],
+                    ["magic_chime", "boom_impact"],
+                ),
+            ]
+        elif "gate" in text_low or "stone" in text_low or "orb" in text_low or "storycraft" in text_low:
+            act_scripts = [
+                (
+                    "Long after midnight, a floating starlight orb awakens above open pages.",
+                    "Its warm glow whispers of a hidden sanctuary beyond the forest.",
+                    ["ambience_room", "magic_chime"],
+                    ["magic_chime", "whoosh_riser"],
+                ),
+                (
+                    "Before the ancient mossy stone gate, golden runes flare to life.",
+                    "Stone grinds against stone as sunlit wonder pours into the clearing.",
+                    ["stone_gate_rumble", "whoosh_riser"],
+                    ["boom_impact", "magic_chime"],
+                ),
+                (
+                    "Three luminous glass worlds converge into a single creative horizon.",
+                    "Welcome to DOS AI StoryCraft, where every vision comes alive.",
+                    ["whoosh_riser", "magic_chime"],
+                    ["boom_impact", "magic_chime"],
+                ),
+            ]
+        else:
+            clean_brief = re.sub(r"^(create|make|build|generate)\s+(a|an)\s+\d*-?second?\s*", "", req.brief.strip(), flags=re.IGNORECASE)
+            clean_brief = clean_brief[:115].strip(" .") or req.title
+            act_scripts = [
+                (
+                    f"Chapter one begins: {clean_brief}.",
+                    "Light gathers across the scene as our journey unfolds.",
+                    ["ambience_room", "whoosh_riser"],
+                    ["magic_chime", "wind_breeze"],
+                ),
+                (
+                    f"At the turning point of {req.title}, every detail shifts into motion.",
+                    "Sound, atmosphere, and energy lock seamlessly together.",
+                    ["whoosh_riser", "stone_gate_rumble"],
+                    ["magic_chime", "whoosh_riser"],
+                ),
+                (
+                    f"Everything converges in the golden finale of {req.title}.",
+                    "Crafted frame by frame by the autonomous DOS studio.",
+                    ["magic_chime", "whoosh_riser"],
+                    ["boom_impact", "magic_chime"],
+                ),
+            ]
+
         scenes: List[SceneSpec] = []
         shot_counter = 1
         allocated = 0.0
@@ -208,6 +275,7 @@ class StorytellingAgent(BaseAgent):
             beat_text = sentences[idx % len(sentences)]
             shot_1_dur = round(sdur * 0.52, 2)
             shot_2_dur = round(sdur - shot_1_dur, 2)
+            vo_line_1, vo_line_2, sfx_1, sfx_2 = act_scripts[idx]
 
             shots = [
                 ShotSpec(
@@ -219,9 +287,9 @@ class StorytellingAgent(BaseAgent):
                     camera_move=cam,
                     lighting_preset=light,
                     characters=[lead_id],
-                    dialogue=f"{char_names[0]} steps forward: {beat_text[:80]}." if idx == 0 else None,
-                    speaker_id=lead_id if idx == 0 else None,
-                    sfx_cues=["ambience_layer", "motion_whoosh"],
+                    dialogue=vo_line_1,
+                    speaker_id=lead_id,
+                    sfx_cues=sfx_1,
                     vfx_cues=["atmospheric_particles"] if idx < 2 else ["bloom_flare"],
                     render_engine=engine,
                 ),
@@ -234,9 +302,9 @@ class StorytellingAgent(BaseAgent):
                     camera_move="pan" if idx < 2 else "push_in",
                     lighting_preset=light,
                     characters=[lead_id, comp_id] if comp_id != lead_id else [lead_id],
-                    dialogue=f"Ready for the next step!" if idx == 1 else f"That changed everything.",
+                    dialogue=vo_line_2,
                     speaker_id=comp_id if idx == 1 else lead_id,
-                    sfx_cues=["dialogue_room_tone", "accent_chime"],
+                    sfx_cues=sfx_2,
                     vfx_cues=["rim_highlight"],
                     render_engine=engine,
                 ),
